@@ -578,6 +578,11 @@
      stretched across it, and the TBA line keeps the card's text rhythm. */
   .gift-body .event-badge{align-self:flex-start;margin-bottom:2px}
   .upcoming-tba{font-weight:700;color:var(--ink)}
+  /* Homepage Upcoming Events cap: the homepage shows only the first six
+     events — the full list lives on the Events page. Cards past the sixth
+     stay in the markup but are hidden here, so the homepage always shows
+     exactly the first six in order, however many events are listed. */
+  .home-events-grid > .gift-card:nth-of-type(n+7){display:none}
   /* Events page upcoming cards: the "when" column carries the TBA
      phrase itself in place of a date, sized to fit its 150px column. */
   .event-when .mo.tba{font-size:1.08rem;line-height:1.35}
@@ -3361,7 +3366,7 @@
         <div class="rule" aria-hidden="true"></div>
         <h2>Upcoming Events</h2>
       </div>
-      <div class="gift-grid gift-grid-2">
+      <div class="gift-grid gift-grid-2 home-events-grid">
         <article class="gift-card">
           <div class="gift-body">
             <span class="event-badge event-badge-team">Team Golomboski Event</span>
@@ -3941,7 +3946,7 @@
         <div class="rule" aria-hidden="true"></div>
         <h2>Próximos eventos</h2>
       </div>
-      <div class="gift-grid gift-grid-2">
+      <div class="gift-grid gift-grid-2 home-events-grid">
         <article class="gift-card">
           <div class="gift-body">
             <span class="event-badge event-badge-team">Evento de Team Golomboski</span>
@@ -4521,7 +4526,7 @@
         <div class="rule" aria-hidden="true"></div>
         <h2>Nadchodzące wydarzenia</h2>
       </div>
-      <div class="gift-grid gift-grid-2">
+      <div class="gift-grid gift-grid-2 home-events-grid">
         <article class="gift-card">
           <div class="gift-body">
             <span class="event-badge event-badge-team">Wydarzenie Team Golomboski</span>
@@ -5101,7 +5106,7 @@
         <div class="rule" aria-hidden="true"></div>
         <h2>Próximos Eventos</h2>
       </div>
-      <div class="gift-grid gift-grid-2">
+      <div class="gift-grid gift-grid-2 home-events-grid">
         <article class="gift-card">
           <div class="gift-body">
             <span class="event-badge event-badge-team">Evento da Team Golomboski</span>
