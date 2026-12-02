@@ -488,6 +488,15 @@
   .family-band-copy{text-align:left}
   .family-band .family-band-copy p{margin-left:0;margin-right:0;text-align:left;color:var(--muted)}
   @media (max-width:900px){ .family-band{grid-template-columns:1fr;gap:26px} .family-band-photo{max-width:560px} }
+  /* Homepage "Invite Joseph to Speak" panel: the recap photo-and-copy
+     grid inside a navy .cta-band — walk speech photo beside the
+     heading, paragraph and green button. The photo column stays
+     narrow so the tall portrait reads as a feature portrait, and the
+     copy left-aligns in its column (the band centers by default).
+     Stacks photo-first on phones. */
+  .speak-grid{grid-template-columns:.75fr 1.25fr;text-align:left}
+  .speak-grid .recap-copy p{margin-left:0;margin-right:0}
+  @media (max-width:900px){ .speak-grid{grid-template-columns:1fr} }
   .prose{max-width:760px}
   .prose p{color:var(--muted);margin:0 0 16px;font-size:1.05rem}
   .prose p strong{color:var(--ink)}
@@ -3701,6 +3710,23 @@
     </div>
   </section>
 
+  <section class="section" aria-label="Invite Joseph to Speak">
+    <div class="wrap">
+      <div class="cta-band">
+        <div class="recap-grid recap-photo-grid speak-grid">
+          <figure class="recap-photo">
+            <img src="assets/walk2026-joseph-speech.jpg" alt="Joseph Golomboski speaking at the 2026 Rhode Island Optimism Walk" width="2730" height="4096" />
+          </figure>
+          <div class="recap-copy">
+            <h2>Invite Joseph to Speak</h2>
+            <p>Joseph speaks to caregiver and support groups, senior centers, and community organizations about caregiving, Parkinson's advocacy, and building a community that shows up for families living with Parkinson's.</p>
+            <a class="btn btn-green" href="#/speaking">Invite Joseph to Speak</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="section">
     <div class="wrap">
       <div class="connect">
@@ -4277,6 +4303,23 @@
             <a class="read-more" href="#/joseph-and-alicia">Leer más →</a>
           </div>
         </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-label="Invitar a Joseph a hablar">
+    <div class="wrap">
+      <div class="cta-band">
+        <div class="recap-grid recap-photo-grid speak-grid">
+          <figure class="recap-photo">
+            <img src="assets/walk2026-joseph-speech.jpg" alt="Joseph Golomboski hablando en la Rhode Island Optimism Walk 2026" width="2730" height="4096" />
+          </figure>
+          <div class="recap-copy">
+            <h2>Invitar a Joseph a hablar</h2>
+            <p>Joseph habla ante grupos de cuidadores y de apoyo, centros para personas mayores y organizaciones comunitarias acerca del cuidado, la defensa de la causa del Parkinson y la construcción de una comunidad que acompaña a las familias que viven con Parkinson.</p>
+            <a class="btn btn-green" href="#/speaking">Invitar a Joseph a hablar</a>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -4861,6 +4904,23 @@
     </div>
   </section>
 
+  <section class="section" aria-label="Zaproś Josepha jako mówcę">
+    <div class="wrap">
+      <div class="cta-band">
+        <div class="recap-grid recap-photo-grid speak-grid">
+          <figure class="recap-photo">
+            <img src="assets/walk2026-joseph-speech.jpg" alt="Joseph Golomboski przemawia na Rhode Island Optimism Walk 2026" width="2730" height="4096" />
+          </figure>
+          <div class="recap-copy">
+            <h2>Zaproś Josepha jako mówcę</h2>
+            <p>Joseph przemawia do grup opiekunów i grup wsparcia, ośrodków seniora i organizacji społecznych na temat opieki, rzecznictwa w sprawie choroby Parkinsona oraz budowania społeczności, która jest obecna dla rodzin żyjących z chorobą Parkinsona.</p>
+            <a class="btn btn-green" href="#/speaking">Zaproś Josepha jako mówcę</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="section">
     <div class="wrap">
       <div class="connect">
@@ -5437,6 +5497,23 @@
             <a class="read-more" href="#/joseph-and-alicia">Ler mais →</a>
           </div>
         </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-label="Convidar Joseph para Falar">
+    <div class="wrap">
+      <div class="cta-band">
+        <div class="recap-grid recap-photo-grid speak-grid">
+          <figure class="recap-photo">
+            <img src="assets/walk2026-joseph-speech.jpg" alt="Joseph Golomboski a falar na Rhode Island Optimism Walk 2026" width="2730" height="4096" />
+          </figure>
+          <div class="recap-copy">
+            <h2>Convidar Joseph para Falar</h2>
+            <p>Joseph fala a grupos de cuidadores e de apoio, centros de seniores e organizações comunitárias sobre o cuidado, a defesa da causa do Parkinson e a construção de uma comunidade que está presente para as famílias que vivem com Parkinson.</p>
+            <a class="btn btn-green" href="#/speaking">Convidar Joseph para Falar</a>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -18095,7 +18172,7 @@
         <a class="pathway-card pd-news-card" href="https://www.apdaparkinson.org/article/breaking-news-parkinsons-advisory-council-highlights-partnerships-to-accelerate-research-progress/" target="_blank" rel="noopener">
           <h3>Breaking News: Parkinson's Advisory Council Highlights Partnerships to Accelerate Research Progress</h3>
           <span class="pd-news-date">November 10, 2026</span>
-          <p>Takeaways from the Council's third meeting (Nov 9) and how to inform the National Plan — sign the petition, comments due Nov 30.</p>
+          <p>Takeaways from the Council's third meeting (Nov 9) and how to inform the National Plan — sign the petition.</p>
         </a>
         <a class="pathway-card pd-news-card" href="https://www.apdaparkinson.org/article/fda-approves-tavapadon-a-new-treatment-option-for-parkinsons/" target="_blank" rel="noopener">
           <h3>FDA Approves Tavapadon: A New Treatment Option for Parkinson's</h3>
@@ -18119,7 +18196,7 @@
           </div>
           <div class="fact">
             <div class="fact-num">Nov 9, 2026</div>
-            <p class="fact-text">the third Advisory Council on Parkinson's Research, Care, and Services met — public comments are due Nov 30</p>
+            <p class="fact-text">the third Advisory Council on Parkinson's Research, Care, and Services met — next meeting Dec 7, 2026</p>
             <p class="fact-source">Source: <a href="https://www.apdaparkinson.org/article/breaking-news-parkinsons-advisory-council-highlights-partnerships-to-accelerate-research-progress/" target="_blank" rel="noopener">APDA — Breaking News: Parkinson's Advisory Council Highlights Partnerships</a></p>
           </div>
           <div class="fact">
@@ -18536,6 +18613,31 @@
         <p class="pd-resources-routing">Know a Parkinson's book that belongs on this list? Our Suggest a Book form is open to any author or publisher with a Parkinson's book to suggest, and every suggestion is reviewed by Team Golomboski. Authors and publishers who send a complimentary review copy get more in return: a featured placement on this page and a mention to our community. Suggesting a book is not a guarantee it will be listed.</p>
         <p class="reading-actions reading-actions-below"><a class="btn btn-outline" href="https://docs.google.com/forms/d/e/1FAIpQLScaBqVNVJloUk9MNO6cLaSKP3TjOS-KHpG-ziBiHlJjKZFQtA/viewform" target="_blank" rel="noopener">Suggest a Book</a></p>
       </div>
+      <div class="pd-resources-block pd-resources-card">
+        <h2 class="pd-resources-subhead" style="margin-top:0">From APDA's Dr. Rebecca Gilbert</h2>
+        <p class="pd-resources-routing">Rebecca Gilbert, MD, PhD, is APDA's Chief Mission Officer. In her blog, A Closer Look, she explains Parkinson's topics in plain language, with practical tips you can use. Here are two recent posts:</p>
+        <div class="gift-grid gift-grid-2">
+          <article class="gift-card">
+            <img src="assets/gilbert-nutrition.jpg" alt="Herbs, ground herb powder and pills on bamboo spoons (APDA)" width="800" height="533" loading="lazy">
+            <div class="gift-body">
+              <h3>Smart Patient Blog Series 4 of 5: Nutrition, Supplements, and Complementary Therapies for Parkinson's</h3>
+              <p><span class="pd-news-date">November 24, 2026</span></p>
+              <p>Dr. Gilbert answers questions about nutrition, supplements, and complementary therapies, and what the evidence does and does not support.</p>
+              <p><a class="more-link" href="https://www.apdaparkinson.org/article/complementary-therapies-for-parkinsons-smart-patients-part-four/" target="_blank" rel="noopener">Read the article →</a></p>
+            </div>
+          </article>
+          <article class="gift-card">
+            <img src="assets/gilbert-veterans.jpg" alt="Two veterans smiling at a Memorial Day service (APDA)" width="800" height="533" loading="lazy">
+            <div class="gift-body">
+              <h3>Honoring Veterans with Parkinson's: APDA's Advocacy for Those Who Served</h3>
+              <p><span class="pd-news-date">November 10, 2026</span></p>
+              <p>How APDA is advocating for veterans exposed to toxins so they can access the care and benefits they have earned.</p>
+              <p><a class="more-link" href="https://www.apdaparkinson.org/article/advocacy-for-veterans-with-parkinsons-disease/" target="_blank" rel="noopener">Read the article →</a></p>
+            </div>
+          </article>
+        </div>
+        <p><a class="more-link" href="https://www.apdaparkinson.org/doctor-blogs/a-closer-look/" target="_blank" rel="noopener">More articles from Dr. Gilbert →</a></p>
+      </div>
       <p class="res-back-wrap"><a class="res-back" href="#/">&larr; Back to Home</a></p>
     </div>
   </section>
@@ -18828,6 +18930,31 @@
         <h2 class="pd-resources-subhead" style="margin-top:0">Sugerir un libro</h2>
         <p class="pd-resources-routing">¿Conoce un libro sobre el Parkinson que debería estar en esta lista? Nuestro formulario Sugerir un libro está abierto a cualquier autor o editorial con un libro sobre el Parkinson para sugerir, y Team Golomboski revisa cada sugerencia. Los autores y editoriales que envían un ejemplar de cortesía para reseña reciben más a cambio: un lugar destacado en esta página y una mención ante nuestra comunidad. Sugerir un libro no garantiza que será incluido.</p>
         <p class="reading-actions reading-actions-below"><a class="btn btn-outline" href="https://docs.google.com/forms/d/e/1FAIpQLScaBqVNVJloUk9MNO6cLaSKP3TjOS-KHpG-ziBiHlJjKZFQtA/viewform" target="_blank" rel="noopener">Sugerir un libro</a></p>
+      </div>
+      <div class="pd-resources-block pd-resources-card">
+        <h2 class="pd-resources-subhead" style="margin-top:0">De la Dra. Rebecca Gilbert, de APDA</h2>
+        <p class="pd-resources-routing">Rebecca Gilbert, MD, PhD, es la Chief Mission Officer de APDA. En su blog, A Closer Look, explica los temas del Parkinson en un lenguaje sencillo, con consejos prácticos que puede aplicar. Estos son dos de sus artículos recientes:</p>
+        <div class="gift-grid gift-grid-2">
+          <article class="gift-card">
+            <img src="assets/gilbert-nutrition.jpg" alt="Hierbas, polvo de hierbas molidas y pastillas en cucharas de bambú (APDA)" width="800" height="533" loading="lazy">
+            <div class="gift-body">
+              <h3>Smart Patient Blog Series 4 of 5: Nutrition, Supplements, and Complementary Therapies for Parkinson's</h3>
+              <p><span class="pd-news-date">24 de noviembre de 2026</span></p>
+              <p>La Dra. Gilbert responde preguntas sobre nutrición, suplementos y terapias complementarias, y lo que la evidencia respalda y lo que no.</p>
+              <p><a class="more-link" href="https://www.apdaparkinson.org/article/complementary-therapies-for-parkinsons-smart-patients-part-four/" target="_blank" rel="noopener">Leer el artículo →</a></p>
+            </div>
+          </article>
+          <article class="gift-card">
+            <img src="assets/gilbert-veterans.jpg" alt="Dos veteranos de edad avanzada sonriendo (APDA)" width="800" height="533" loading="lazy">
+            <div class="gift-body">
+              <h3>Honoring Veterans with Parkinson's: APDA's Advocacy for Those Who Served</h3>
+              <p><span class="pd-news-date">10 de noviembre de 2026</span></p>
+              <p>Cómo APDA defiende a los veteranos expuestos a toxinas para que puedan acceder a la atención y los beneficios que se han ganado.</p>
+              <p><a class="more-link" href="https://www.apdaparkinson.org/article/advocacy-for-veterans-with-parkinsons-disease/" target="_blank" rel="noopener">Leer el artículo →</a></p>
+            </div>
+          </article>
+        </div>
+        <p><a class="more-link" href="https://www.apdaparkinson.org/doctor-blogs/a-closer-look/" target="_blank" rel="noopener">Más artículos de la Dra. Gilbert →</a></p>
       </div>
       <p class="res-back-wrap"><a class="res-back" href="#/">&larr; Volver al inicio</a></p>
     </div>
@@ -19122,6 +19249,31 @@
         <p class="pd-resources-routing">Znasz książkę o chorobie Parkinsona, która należy do tej listy? Nasz formularz Zaproponuj książkę jest otwarty dla każdego autora lub wydawcy z książką o chorobie Parkinsona do zaproponowania, a każda propozycja jest sprawdzana przez Team Golomboski. Autorzy i wydawcy, którzy wyślą bezpłatny egzemplarz recenzencki, otrzymują w zamian więcej: wyróżnione miejsce na tej stronie i wzmiankę dla naszej społeczności. Zaproponowanie książki nie gwarantuje, że zostanie wymieniona.</p>
         <p class="reading-actions reading-actions-below"><a class="btn btn-outline" href="https://docs.google.com/forms/d/e/1FAIpQLScaBqVNVJloUk9MNO6cLaSKP3TjOS-KHpG-ziBiHlJjKZFQtA/viewform" target="_blank" rel="noopener">Zaproponuj książkę</a></p>
       </div>
+      <div class="pd-resources-block pd-resources-card">
+        <h2 class="pd-resources-subhead" style="margin-top:0">Od dr Rebecca Gilbert z APDA</h2>
+        <p class="pd-resources-routing">Rebecca Gilbert, MD, PhD, jest Chief Mission Officer APDA. Na swoim blogu A Closer Look wyjaśnia tematy związane z chorobą Parkinsona prostym językiem i daje praktyczne wskazówki, które można wykorzystać. Oto dwa niedawne wpisy:</p>
+        <div class="gift-grid gift-grid-2">
+          <article class="gift-card">
+            <img src="assets/gilbert-nutrition.jpg" alt="Zioła, sproszkowane zioła i tabletki na bambusowych łyżkach (APDA)" width="800" height="533" loading="lazy">
+            <div class="gift-body">
+              <h3>Smart Patient Blog Series 4 of 5: Nutrition, Supplements, and Complementary Therapies for Parkinson's</h3>
+              <p><span class="pd-news-date">24 listopada 2026</span></p>
+              <p>Dr Gilbert odpowiada na pytania o odżywianie, suplementy i terapie uzupełniające oraz o to, co potwierdzają dowody, a czego nie.</p>
+              <p><a class="more-link" href="https://www.apdaparkinson.org/article/complementary-therapies-for-parkinsons-smart-patients-part-four/" target="_blank" rel="noopener">Przeczytaj artykuł →</a></p>
+            </div>
+          </article>
+          <article class="gift-card">
+            <img src="assets/gilbert-veterans.jpg" alt="Dwóch uśmiechniętych starszych weteranów (APDA)" width="800" height="533" loading="lazy">
+            <div class="gift-body">
+              <h3>Honoring Veterans with Parkinson's: APDA's Advocacy for Those Who Served</h3>
+              <p><span class="pd-news-date">10 listopada 2026</span></p>
+              <p>Jak APDA wspiera weteranów narażonych na toksyny, aby mogli uzyskać opiekę i świadczenia, na które zasłużyli.</p>
+              <p><a class="more-link" href="https://www.apdaparkinson.org/article/advocacy-for-veterans-with-parkinsons-disease/" target="_blank" rel="noopener">Przeczytaj artykuł →</a></p>
+            </div>
+          </article>
+        </div>
+        <p><a class="more-link" href="https://www.apdaparkinson.org/doctor-blogs/a-closer-look/" target="_blank" rel="noopener">Więcej artykułów dr Gilbert →</a></p>
+      </div>
       <p class="res-back-wrap"><a class="res-back" href="#/">&larr; Powrót do strony głównej</a></p>
     </div>
   </section>
@@ -19414,6 +19566,31 @@
         <h2 class="pd-resources-subhead" style="margin-top:0">Sugerir um Livro</h2>
         <p class="pd-resources-routing">Conhece um livro sobre Parkinson que devia estar nesta lista? O nosso formulário Sugerir um Livro está aberto a qualquer autor ou editora com um livro sobre Parkinson para sugerir, e cada sugestão é revista pela Team Golomboski. Os autores e editoras que enviarem um exemplar de avaliação gratuito recebem mais em troca: um lugar em destaque nesta página e uma menção à nossa comunidade. Sugerir um livro não é garantia de que será listado.</p>
         <p class="reading-actions reading-actions-below"><a class="btn btn-outline" href="https://docs.google.com/forms/d/e/1FAIpQLScaBqVNVJloUk9MNO6cLaSKP3TjOS-KHpG-ziBiHlJjKZFQtA/viewform" target="_blank" rel="noopener">Sugerir um Livro</a></p>
+      </div>
+      <div class="pd-resources-block pd-resources-card">
+        <h2 class="pd-resources-subhead" style="margin-top:0">Da Dra. Rebecca Gilbert, da APDA</h2>
+        <p class="pd-resources-routing">Rebecca Gilbert, MD, PhD, é a Chief Mission Officer da APDA. No seu blogue, A Closer Look, explica temas sobre Parkinson em linguagem simples, com conselhos práticos que pode aplicar. Aqui estão dois artigos recentes:</p>
+        <div class="gift-grid gift-grid-2">
+          <article class="gift-card">
+            <img src="assets/gilbert-nutrition.jpg" alt="Ervas, ervas moídas em pó e comprimidos em colheres de bambu (APDA)" width="800" height="533" loading="lazy">
+            <div class="gift-body">
+              <h3>Smart Patient Blog Series 4 of 5: Nutrition, Supplements, and Complementary Therapies for Parkinson's</h3>
+              <p><span class="pd-news-date">24 de novembro de 2026</span></p>
+              <p>A Dra. Gilbert responde a perguntas sobre nutrição, suplementos e terapias complementares, e sobre o que a evidência apoia e o que não apoia.</p>
+              <p><a class="more-link" href="https://www.apdaparkinson.org/article/complementary-therapies-for-parkinsons-smart-patients-part-four/" target="_blank" rel="noopener">Ler o artigo →</a></p>
+            </div>
+          </article>
+          <article class="gift-card">
+            <img src="assets/gilbert-veterans.jpg" alt="Dois veteranos idosos a sorrir (APDA)" width="800" height="533" loading="lazy">
+            <div class="gift-body">
+              <h3>Honoring Veterans with Parkinson's: APDA's Advocacy for Those Who Served</h3>
+              <p><span class="pd-news-date">10 de novembro de 2026</span></p>
+              <p>Como a APDA defende os veteranos expostos a toxinas para que possam aceder aos cuidados e benefícios que mereceram.</p>
+              <p><a class="more-link" href="https://www.apdaparkinson.org/article/advocacy-for-veterans-with-parkinsons-disease/" target="_blank" rel="noopener">Ler o artigo →</a></p>
+            </div>
+          </article>
+        </div>
+        <p><a class="more-link" href="https://www.apdaparkinson.org/doctor-blogs/a-closer-look/" target="_blank" rel="noopener">Mais artigos da Dra. Gilbert →</a></p>
       </div>
       <p class="res-back-wrap"><a class="res-back" href="#/">&larr; Voltar ao Início</a></p>
     </div>
