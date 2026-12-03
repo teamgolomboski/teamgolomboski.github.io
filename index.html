@@ -3401,6 +3401,20 @@
   .game-card .btn{margin-top:8px}
   .game-card-icon{width:56px;height:56px;border-radius:50%;background:#e8f4ec;border:2px solid #bcd8c6;display:grid;place-items:center}
   .game-card-icon svg{width:34px;height:34px;display:block}
+  /* Famous Faces (#/famous-faces): nine profile cards in the
+     games-hub card language — photo on top at a fixed height
+     with object-fit cover, name, role line, profile text. */
+  .faces-intro{max-width:820px;font-size:1.08rem;line-height:1.65;margin:0 0 30px}
+  .faces-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  @media (max-width:1000px){ .faces-grid{grid-template-columns:1fr 1fr} }
+  @media (max-width:640px){ .faces-grid{grid-template-columns:1fr} }
+  .face-card{background:#fff;border:1px solid #d3dde7;border-radius:var(--radius);box-shadow:0 8px 24px rgba(19,36,51,.08);overflow:hidden;display:flex;flex-direction:column}
+  .face-card-photo{width:100%;height:200px;object-fit:cover;object-position:center 22%;display:block}
+  .face-card-body{padding:20px 22px 24px;display:flex;flex-direction:column;gap:8px}
+  .face-card-body h3{font-family:"Archivo",sans-serif;font-size:1.3rem;font-weight:800;color:#0a2340;margin:0}
+  .face-role{margin:0;font-size:.92rem;font-weight:700;color:#16603c}
+  .face-card-body p{margin:0;color:#33475c;line-height:1.55}
+  .faces-close{max-width:820px;font-size:1.05rem;line-height:1.65;margin:30px 0 0}
 </style>
 <script>
   // Accessibility settings — applied to <html> before the page
@@ -20748,6 +20762,11 @@
         <p>Two quick games: test your Parkinson's knowledge with our trivia quiz, then separate fact from myth.</p>
         <p><a class="btn btn-green" href="#/games">Play the Games</a></p>
       </aside>
+      <aside class="learn-more" aria-label="Famous Faces of Parkinson's">
+        <h3>Famous Faces of Parkinson's</h3>
+        <p>Meet nine well-known people who shared their Parkinson's diagnosis openly — world champions, beloved entertainers, and an Olympic cyclist.</p>
+        <p><a class="btn btn-green" href="#/famous-faces">Meet the Famous Faces</a></p>
+      </aside>
     </div>
   </section>
 
@@ -20946,6 +20965,11 @@
         <h3>Juega a nuestros juegos</h3>
         <p>Dos juegos rápidos: pon a prueba tus conocimientos sobre el Parkinson con nuestro cuestionario y luego separa la realidad del mito.</p>
         <p><a class="btn btn-green" href="#/games">Ir a los juegos</a></p>
+      </aside>
+      <aside class="learn-more" aria-label="Rostros famosos del Parkinson">
+        <h3>Rostros famosos del Parkinson</h3>
+        <p>Conozca a nueve personas conocidas que compartieron abiertamente su diagnóstico de Parkinson: campeones mundiales, artistas queridos y un ciclista olímpico.</p>
+        <p><a class="btn btn-green" href="#/famous-faces">Conocer los rostros famosos</a></p>
       </aside>
     </div>
   </section>
@@ -21146,6 +21170,11 @@
         <p>Dwie szybkie gry: sprawdź swoją wiedzę o chorobie Parkinsona w naszym quizie, a potem oddziel fakty od mitów.</p>
         <p><a class="btn btn-green" href="#/games">Zagraj w gry</a></p>
       </aside>
+      <aside class="learn-more" aria-label="Znane twarze Parkinsona">
+        <h3>Znane twarze Parkinsona</h3>
+        <p>Poznaj dziewięć znanych osób, które otwarcie podzieliły się swoją diagnozą Parkinsona — mistrzów świata, uwielbianych artystów i kolarza olimpijskiego.</p>
+        <p><a class="btn btn-green" href="#/famous-faces">Poznaj znane twarze</a></p>
+      </aside>
     </div>
   </section>
 
@@ -21344,6 +21373,11 @@
         <h3>Jogue os Nossos Jogos</h3>
         <p>Dois jogos rápidos: teste os seus conhecimentos sobre o Parkinson com o nosso questionário e depois separe os factos dos mitos.</p>
         <p><a class="btn btn-green" href="#/games">Jogar os jogos</a></p>
+      </aside>
+      <aside class="learn-more" aria-label="Rostos famosos do Parkinson">
+        <h3>Rostos famosos do Parkinson</h3>
+        <p>Conheça nove pessoas conhecidas que partilharam abertamente o seu diagnóstico de Parkinson — campeões mundiais, artistas queridos e um ciclista olímpico.</p>
+        <p><a class="btn btn-green" href="#/famous-faces">Conhecer os rostos famosos</a></p>
       </aside>
     </div>
   </section>
@@ -21829,6 +21863,7 @@
           </div>
           <ul class="sitemap-list">
             <li><a href="#/introduction-to-parkinsons">Introduction to Parkinson's</a><span>Parkinson's in plain language — what it is, the symptoms, the stages, and the questions to ask your doctor.</span></li>
+            <li><a href="#/famous-faces">Famous Faces of Parkinson's</a><span>Nine well-known people who shared their diagnosis openly.</span></li>
             <li><a href="#/trivia">Test Your Parkinson's Knowledge</a><span>Eight questions — see how much you know about Parkinson's, and learn a little along the way.</span></li>
             <li><a href="#/fact-or-myth">Fact or Myth?</a><span>Eight statements — some are real facts, some are common myths. Can you tell them apart?</span></li>
             <li><a href="#/games">Games</a><span>Both games in one place — the trivia quiz and Fact or Myth.</span></li>
@@ -21888,6 +21923,7 @@
           </div>
           <ul class="sitemap-list">
             <li><a href="#/introduction-to-parkinsons">Introducción al Parkinson</a><span>El Parkinson en lenguaje sencillo — qué es, los síntomas, las etapas y las preguntas para hacerle a su médico.</span></li>
+            <li><a href="#/famous-faces">Rostros famosos del Parkinson</a><span>Nueve personas conocidas que compartieron abiertamente su diagnóstico.</span></li>
             <li><a href="#/trivia">Pon a prueba tus conocimientos sobre el Parkinson</a><span>Ocho preguntas — comprueba cuánto sabes sobre el Parkinson y aprende un poco por el camino.</span></li>
             <li><a href="#/fact-or-myth">¿Realidad o mito?</a><span>Ocho afirmaciones — algunas son datos reales y otras son mitos comunes. ¿Puedes distinguirlas?</span></li>
             <li><a href="#/games">Juegos</a><span>Ambos juegos en un solo lugar — el cuestionario y ¿Realidad o mito?.</span></li>
@@ -21947,6 +21983,7 @@
           </div>
           <ul class="sitemap-list">
             <li><a href="#/introduction-to-parkinsons">Wprowadzenie do choroby Parkinsona</a><span>Choroba Parkinsona prostym językiem — czym jest, objawy, etapy i pytania do lekarza.</span></li>
+            <li><a href="#/famous-faces">Znane twarze Parkinsona</a><span>Dziewięć znanych osób, które otwarcie podzieliły się swoją diagnozą.</span></li>
             <li><a href="#/trivia">Sprawdź swoją wiedzę o chorobie Parkinsona</a><span>Osiem pytań — sprawdź, ile wiesz o chorobie Parkinsona, i naucz się czegoś po drodze.</span></li>
             <li><a href="#/fact-or-myth">Fakt czy mit?</a><span>Osiem stwierdzeń — niektóre to prawdziwe fakty, inne to powszechne mity. Czy potrafisz je odróżnić?</span></li>
             <li><a href="#/games">Gry</a><span>Obie gry w jednym miejscu — quiz oraz Fakt czy mit?.</span></li>
@@ -22006,6 +22043,7 @@
           </div>
           <ul class="sitemap-list">
             <li><a href="#/introduction-to-parkinsons">Introdução ao Parkinson</a><span>O Parkinson em linguagem simples — o que é, os sintomas, as fases e as perguntas a fazer ao seu médico.</span></li>
+            <li><a href="#/famous-faces">Rostos famosos do Parkinson</a><span>Nove pessoas conhecidas que partilharam abertamente o seu diagnóstico.</span></li>
             <li><a href="#/trivia">Teste os Seus Conhecimentos sobre o Parkinson</a><span>Oito perguntas — veja quanto sabe sobre o Parkinson e aprenda um pouco pelo caminho.</span></li>
             <li><a href="#/fact-or-myth">Facto ou mito?</a><span>Oito afirmações — algumas são factos reais, outras são mitos comuns. Consegue distingui-las?</span></li>
             <li><a href="#/games">Jogos</a><span>Ambos os jogos num só lugar — o questionário e Facto ou mito?.</span></li>
@@ -22912,6 +22950,425 @@
   </section>
 
 </div><!-- /page games (pt) -->
+<div class="page" data-page="famous-faces">
+
+  <section class="page-hero" aria-label="Famous Faces of Parkinson's">
+    <div class="wrap">
+      <div class="page-hero-text">
+      <div class="crumb"><a href="#/">Home</a> &middot; Famous Faces of Parkinson's</div>
+      <h1>Famous Faces of Parkinson's</h1>
+      <p>Parkinson's has touched people in every walk of life. These well-known faces shared their diagnosis openly — and showed the world that a diagnosis is not the end of the story.</p>
+      </div>
+      <figure class="page-hero-photo">
+        <img src="assets/famous-fox.jpg" alt="Michael J. Fox at the 1988 Emmy Awards" width="1043" height="695" />
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" aria-label="The famous faces">
+    <div class="wrap">
+      <p class="faces-intro">Parkinson's disease has touched people in every walk of life — world champions and beloved entertainers, public servants and Olympic athletes. The well-known faces on this page shared their diagnosis openly with the world, and in doing so helped millions of people understand the disease a little better. Their stories carry a simple message: a Parkinson's diagnosis is life-changing, but it is not the end of the story — and no one has to face it alone.</p>
+      <div class="faces-grid">
+        <article class="face-card">
+          <img class="face-card-photo" src="assets/famous-fox.jpg" alt="Michael J. Fox at the 1988 Emmy Awards" width="1043" height="695" loading="lazy" />
+          <div class="face-card-body">
+            <h3>Michael J. Fox</h3>
+            <p class="face-role">Actor · Founder, The Michael J. Fox Foundation</p>
+            <p>Michael J. Fox won hearts as Alex P. Keaton on <em>Family Ties</em> and Marty McFly in the <em>Back to the Future</em> films, becoming one of the most familiar faces in America. He was diagnosed with young-onset Parkinson's in 1991, at just 29 years old, and shared the news publicly in 1998. In 2000 he founded the Michael J. Fox Foundation for Parkinson's Research, which has grown into the world's largest nonprofit funder of Parkinson's research. For families like ours, his openness changed everything — he showed that a diagnosis in the prime of life can become a mission.</p>
+          </div>
+        </article>
+        <article class="face-card">
+          <img class="face-card-photo" src="assets/famous-ali.jpg" alt="Muhammad Ali receiving the Liberty Medal in 2012" width="1200" height="800" loading="lazy" />
+          <div class="face-card-body">
+            <h3>Muhammad Ali</h3>
+            <p class="face-role">Boxing champion · Humanitarian</p>
+            <p>Muhammad Ali was a three-time heavyweight boxing champion and one of the most admired athletes who ever lived. He was diagnosed with Parkinson's in 1984, three years after his final fight, and he carried the disease with the same courage he once carried into the ring. In 1996, before a worldwide audience, Ali — his hands trembling — lit the Olympic flame at the Atlanta Games, in one of the most unforgettable moments in sports history. He and his wife, Lonnie, went on to help found the Muhammad Ali Parkinson Center in Phoenix, and he spent his later years as a humanitarian and a quiet symbol of dignity for everyone living with the disease.</p>
+          </div>
+        </article>
+        <article class="face-card">
+          <img class="face-card-photo" src="assets/famous-alda.jpg" alt="Alan Alda in 2015" width="1005" height="670" loading="lazy" />
+          <div class="face-card-body">
+            <h3>Alan Alda</h3>
+            <p class="face-role">Actor · Science communicator</p>
+            <p>Alan Alda played Captain "Hawkeye" Pierce on <em>M*A*S*H</em> and has spent a lifetime helping people understand science and one another. He was diagnosed with Parkinson's in 2015, after noticing he was acting out his dreams in his sleep, and he told the world himself in 2018 — on his own terms, with humor and optimism. He has kept acting, writing, and hosting his podcast, and he founded the Alda Center for Communicating Science at Stony Brook University. His advice to anyone newly diagnosed is simple and worth repeating: keep moving.</p>
+          </div>
+        </article>
+        <article class="face-card">
+          <img class="face-card-photo" src="assets/famous-connolly.jpg" alt="Billy Connolly in 2016" width="1200" height="800" loading="lazy" />
+          <div class="face-card-body">
+            <h3>Billy Connolly</h3>
+            <p class="face-role">Comedian · Artist</p>
+            <p>Billy Connolly — "the Big Yin" — is Scotland's beloved comedian, a former shipyard welder and folk musician whose stand-up made audiences laugh around the world for decades. He was diagnosed with Parkinson's in 2013 and announced it publicly that same year, facing it with the same wit he brought to the stage. He continued touring for several more years before retiring from live stand-up in 2018. Since then he has poured his creativity into drawing and painting, sharing his artwork with fans — proof that when one door changes, another can open.</p>
+          </div>
+        </article>
+        <article class="face-card">
+          <img class="face-card-photo" src="assets/famous-diamond.jpg" alt="Neil Diamond performing in 2015" width="1200" height="800" loading="lazy" />
+          <div class="face-card-body">
+            <h3>Neil Diamond</h3>
+            <p class="face-role">Singer-songwriter</p>
+            <p>Neil Diamond's songs — "Sweet Caroline," "America," "Cracklin' Rosie" — have been sung along to by generations of fans. In January 2018, during his 50th anniversary tour, he announced that he had been diagnosed with Parkinson's and would retire from concert touring. He made clear he was not retiring from music itself, and planned to keep writing and recording. That same year he received a Grammy Lifetime Achievement Award, and "Sweet Caroline" still rings out in ballparks and celebrations everywhere — including, often, rooms full of people who know exactly what his announcement meant.</p>
+          </div>
+        </article>
+        <article class="face-card">
+          <img class="face-card-photo" src="assets/famous-osbourne.jpg" alt="Ozzy Osbourne performing in 2013" width="480" height="320" loading="lazy" />
+          <div class="face-card-body">
+            <h3>Ozzy Osbourne</h3>
+            <p class="face-role">Singer · Black Sabbath frontman</p>
+            <p>Ozzy Osbourne, the Birmingham-born frontman of Black Sabbath and a founding father of heavy metal, was never a man to hide who he was. He was diagnosed in 2019 with a genetic form of Parkinson's known as Parkin 2, and in January 2020 he told his fans himself, saying he felt better having "owned up" to it. He kept recording and performing for as long as his health allowed, surrounded by the family that stood beside him throughout. Ozzy passed away in 2025 at the age of 76, having shown heavy-metal fans everywhere that even the Prince of Darkness could talk honestly about Parkinson's.</p>
+          </div>
+        </article>
+        <article class="face-card">
+          <img class="face-card-photo" src="assets/famous-reno.jpg" alt="Janet Reno, official portrait" width="442" height="295" loading="lazy" />
+          <div class="face-card-body">
+            <h3>Janet Reno</h3>
+            <p class="face-role">U.S. Attorney General, 1993–2001</p>
+            <p>Janet Reno made history in 1993 as the first woman to serve as Attorney General of the United States. In 1995, after noticing a tremor in her left hand, she was diagnosed with Parkinson's — and announced it herself at her regular weekly news conference, telling the country plainly and promising it would not affect her work. It didn't: she served nearly eight years in all, the longest tenure of any attorney general of the twentieth century. In later years she helped open a movement disorders center at the University of Florida, lending her name and her example to the cause.</p>
+          </div>
+        </article>
+        <article class="face-card">
+          <img class="face-card-photo" src="assets/famous-gibson.jpg" alt="Kirk Gibson" width="1200" height="800" loading="lazy" />
+          <div class="face-card-body">
+            <h3>Kirk Gibson</h3>
+            <p class="face-role">Baseball champion · Broadcaster</p>
+            <p>Kirk Gibson gave baseball one of its most famous moments in 1988, when — injured and limping — he hit a pinch-hit, walk-off home run to win Game 1 of the World Series for the Los Angeles Dodgers; he was that season's National League MVP, and had earlier won a championship with his hometown Detroit Tigers. In April 2015, Gibson announced that he had been diagnosed with Parkinson's, meeting it, in his own words, "with the same determination and unwavering intensity" he brought to the game. He went on to establish the Kirk Gibson Foundation for Parkinson's, and in 2025 he stepped away from the broadcast booth to devote himself to Parkinson's advocacy.</p>
+          </div>
+        </article>
+        <article class="face-card">
+          <img class="face-card-photo" src="assets/famous-phinney.jpg" alt="Davis Phinney racing in 1991" width="968" height="645" loading="lazy" />
+          <div class="face-card-body">
+            <h3>Davis Phinney</h3>
+            <p class="face-role">Olympic cyclist · Foundation founder</p>
+            <p>Davis Phinney is the winningest cyclist in American history, with 328 career victories and a bronze medal from the 1984 Olympics. In 2000, at age 40, he was diagnosed with young-onset Parkinson's — a shock for an athlete whose body had always answered when he called on it. He answered the diagnosis the way he raced: in 2004 he and his wife, fellow Olympian Connie Carpenter Phinney, founded the Davis Phinney Foundation, devoted to helping people live well with Parkinson's <em>today</em>. Its motto says it all: every victory counts.</p>
+          </div>
+        </article>
+      </div>
+      <p class="faces-close">If these stories sound familiar — a diagnosis that arrives in the middle of a full life, and a family deciding what to do next — you are in the right place. Visit our <a href="#/introduction-to-parkinsons">Introduction to Parkinson's</a> page to learn more about the disease, and reach out to <a href="https://www.apdaparkinson.org/community/rhode-island/" target="_blank" rel="noopener">APDA Rhode Island</a> for support groups, programs, and a community that understands.</p>
+    </div>
+  </section>
+
+  <section class="page-foot" aria-label="Page notes">
+    <div class="wrap">
+      <p class="fineprint">Photos: Michael J. Fox by <a href="https://commons.wikimedia.org/wiki/File:Michael_J._Fox_(210968609)_(cropped).jpg" target="_blank" rel="noopener">Alan Light</a>, <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a> · Muhammad Ali by <a href="https://commons.wikimedia.org/wiki/File:Muhammad_Ali.jpg" target="_blank" rel="noopener">pete troshak</a>, <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a> · Alan Alda by <a href="https://commons.wikimedia.org/wiki/File:Alan_Alda_2015.jpg" target="_blank" rel="noopener">Moody College of Communication</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0/" target="_blank" rel="noopener">CC BY-SA 2.0</a> · Billy Connolly by <a href="https://commons.wikimedia.org/wiki/File:Billy_Connolly_(26221271743)_(cropped).jpg" target="_blank" rel="noopener">Greg2600</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0/" target="_blank" rel="noopener">CC BY-SA 2.0</a> · Neil Diamond by <a href="https://commons.wikimedia.org/wiki/File:Neil_Diamond_2015.jpg" target="_blank" rel="noopener">Alexander Gresbek</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · Ozzy Osbourne by <a href="https://commons.wikimedia.org/wiki/File:OzzyMS2013.jpg" target="_blank" rel="noopener">Mick man34</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a> · Janet Reno: U.S. Department of Justice portrait, <a href="https://commons.wikimedia.org/wiki/File:Janet_Reno-us-Portrait.jpg" target="_blank" rel="noopener">public domain</a> · Kirk Gibson by <a href="https://commons.wikimedia.org/wiki/File:Kirk_Gibson_by_Gage_Skidmore.jpg" target="_blank" rel="noopener">Gage Skidmore</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a> · Davis Phinney by <a href="https://commons.wikimedia.org/wiki/File:Davis_Phinney_1991_Thrift_Drug_Classic.jpg" target="_blank" rel="noopener">Joe Papp</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a> — via Wikimedia Commons.</p>
+      <p class="fineprint">This page shares general information drawn from publicly available sources — it isn't medical advice. Questions about symptoms or treatment belong with your own doctor or neurologist.</p>
+    </div>
+  </section>
+
+</div><!-- /page famous-faces -->
+
+<div class="page page-es" data-page="famous-faces" lang="es">
+
+  <section class="page-hero" aria-label="Rostros famosos del Parkinson">
+    <div class="wrap">
+      <div class="page-hero-text">
+      <div class="crumb"><a href="#/">Inicio</a> &middot; Rostros famosos del Parkinson</div>
+      <h1>Rostros famosos del Parkinson</h1>
+      <p>El Parkinson ha tocado a personas de todos los ámbitos de la vida. Estos rostros conocidos compartieron su diagnóstico abiertamente, y demostraron al mundo que un diagnóstico no es el final de la historia.</p>
+      </div>
+      <figure class="page-hero-photo">
+        <img src="assets/famous-fox.jpg" alt="Michael J. Fox en los premios Emmy de 1988" width="1043" height="695" />
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" aria-label="Los rostros famosos">
+    <div class="wrap">
+      <p class="faces-intro">La enfermedad de Parkinson ha tocado a personas de todos los ámbitos de la vida: campeones mundiales y artistas queridos, servidores públicos y atletas olímpicos. Los rostros conocidos de esta página compartieron su diagnóstico abiertamente con el mundo y, al hacerlo, ayudaron a millones de personas a entender un poco mejor la enfermedad. Sus historias llevan un mensaje sencillo: un diagnóstico de Parkinson cambia la vida, pero no es el final de la historia, y nadie tiene que enfrentarlo solo.</p>
+      <div class="faces-grid">
+        <article class="face-card">
+          <img class="face-card-photo" src="assets/famous-fox.jpg" alt="Michael J. Fox en los premios Emmy de 1988" width="1043" height="695" loading="lazy" />
+          <div class="face-card-body">
+            <h3>Michael J. Fox</h3>
+            <p class="face-role">Actor · Fundador de la Michael J. Fox Foundation</p>
+            <p>Michael J. Fox conquistó al público como Alex P. Keaton en <em>Family Ties</em> y como Marty McFly en las películas de <em>Back to the Future</em>, convirtiéndose en uno de los rostros más conocidos de Estados Unidos. Le diagnosticaron Parkinson de inicio temprano en 1991, con solo 29 años, y compartió la noticia públicamente en 1998. En 2000 fundó la Michael J. Fox Foundation for Parkinson's Research, que se ha convertido en la mayor organización sin fines de lucro del mundo dedicada a financiar la investigación del Parkinson. Para familias como la nuestra, su franqueza lo cambió todo: demostró que un diagnóstico en la plenitud de la vida puede convertirse en una misión.</p>
+          </div>
+        </article>
+        <article class="face-card">
+          <img class="face-card-photo" src="assets/famous-ali.jpg" alt="Muhammad Ali recibiendo la Medalla de la Libertad en 2012" width="1200" height="800" loading="lazy" />
+          <div class="face-card-body">
+            <h3>Muhammad Ali</h3>
+            <p class="face-role">Campeón de boxeo · Humanitario</p>
+            <p>Muhammad Ali fue tres veces campeón mundial de boxeo de peso pesado y uno de los deportistas más admirados de todos los tiempos. Le diagnosticaron Parkinson en 1984, tres años después de su última pelea, y llevó la enfermedad con el mismo valor que antes llevaba al ring. En 1996, ante una audiencia mundial, Ali —con las manos temblorosas— encendió la llama olímpica en los Juegos de Atlanta, en uno de los momentos más inolvidables de la historia del deporte. Él y su esposa, Lonnie, ayudaron después a fundar el Muhammad Ali Parkinson Center en Phoenix, y pasó sus últimos años como humanitario y como un símbolo sereno de dignidad para todas las personas que viven con la enfermedad.</p>
+          </div>
+        </article>
+        <article class="face-card">
+          <img class="face-card-photo" src="assets/famous-alda.jpg" alt="Alan Alda en 2015" width="1005" height="670" loading="lazy" />
+          <div class="face-card-body">
+            <h3>Alan Alda</h3>
+            <p class="face-role">Actor · Divulgador científico</p>
+            <p>Alan Alda interpretó al capitán «Hawkeye» Pierce en <em>M*A*S*H</em> y ha dedicado su vida a ayudar a las personas a entender la ciencia y a entenderse entre sí. Le diagnosticaron Parkinson en 2015, después de notar que actuaba sus sueños mientras dormía, y él mismo se lo contó al mundo en 2018, en sus propios términos, con humor y optimismo. Ha seguido actuando, escribiendo y presentando su pódcast, y fundó el Alda Center for Communicating Science en la Universidad Stony Brook. Su consejo para cualquier persona recién diagnosticada es sencillo y vale la pena repetirlo: seguir moviéndose.</p>
+          </div>
+        </article>
+        <article class="face-card">
+          <img class="face-card-photo" src="assets/famous-connolly.jpg" alt="Billy Connolly en 2016" width="1200" height="800" loading="lazy" />
+          <div class="face-card-body">
+            <h3>Billy Connolly</h3>
+            <p class="face-role">Comediante · Artista</p>
+            <p>Billy Connolly, «the Big Yin», es el comediante más querido de Escocia: un antiguo soldador de astilleros y músico folk cuyo humor hizo reír a públicos de todo el mundo durante décadas. Le diagnosticaron Parkinson en 2013 y lo anunció públicamente ese mismo año, enfrentándolo con el mismo ingenio que llevaba al escenario. Siguió de gira durante varios años más antes de retirarse del monólogo en vivo en 2018. Desde entonces ha volcado su creatividad en el dibujo y la pintura, compartiendo su obra con sus seguidores: la prueba de que cuando una puerta cambia, otra puede abrirse.</p>
+          </div>
+        </article>
+        <article class="face-card">
+          <img class="face-card-photo" src="assets/famous-diamond.jpg" alt="Neil Diamond actuando en 2015" width="1200" height="800" loading="lazy" />
+          <div class="face-card-body">
+            <h3>Neil Diamond</h3>
+            <p class="face-role">Cantautor</p>
+            <p>Las canciones de Neil Diamond —«Sweet Caroline», «America», «Cracklin' Rosie»— han sido cantadas por generaciones de seguidores. En enero de 2018, durante su gira del 50.º aniversario, anunció que le habían diagnosticado Parkinson y que se retiraba de las giras de conciertos. Dejó claro que no se retiraba de la música en sí, y que planeaba seguir componiendo y grabando. Ese mismo año recibió un premio Grammy a la trayectoria, y «Sweet Caroline» sigue sonando en estadios y celebraciones de todas partes, a menudo en salas llenas de personas que saben exactamente lo que significó su anuncio.</p>
+          </div>
+        </article>
+        <article class="face-card">
+          <img class="face-card-photo" src="assets/famous-osbourne.jpg" alt="Ozzy Osbourne actuando en 2013" width="480" height="320" loading="lazy" />
+          <div class="face-card-body">
+            <h3>Ozzy Osbourne</h3>
+            <p class="face-role">Cantante · Líder de Black Sabbath</p>
+            <p>Ozzy Osbourne, el cantante nacido en Birmingham, líder de Black Sabbath y uno de los padres fundadores del heavy metal, nunca fue un hombre que ocultara quién era. En 2019 le diagnosticaron una forma genética de Parkinson conocida como Parkin 2, y en enero de 2020 se lo contó él mismo a sus seguidores, diciendo que se sentía mejor después de haberlo «reconocido». Siguió grabando y actuando mientras su salud se lo permitió, rodeado de la familia que estuvo a su lado en todo momento. Ozzy falleció en 2025 a los 76 años, habiendo mostrado a los aficionados al heavy metal de todas partes que incluso el Príncipe de las Tinieblas podía hablar con honestidad sobre el Parkinson.</p>
+          </div>
+        </article>
+        <article class="face-card">
+          <img class="face-card-photo" src="assets/famous-reno.jpg" alt="Janet Reno, retrato oficial" width="442" height="295" loading="lazy" />
+          <div class="face-card-body">
+            <h3>Janet Reno</h3>
+            <p class="face-role">Fiscal general de EE. UU., 1993–2001</p>
+            <p>Janet Reno hizo historia en 1993 como la primera mujer en ocupar el cargo de fiscal general de los Estados Unidos. En 1995, después de notar un temblor en su mano izquierda, le diagnosticaron Parkinson, y lo anunció ella misma en su rueda de prensa semanal habitual, contándolo al país con claridad y prometiendo que no afectaría a su trabajo. Y no lo hizo: sirvió casi ocho años en total, el mandato más largo de cualquier fiscal general del siglo XX. En años posteriores ayudó a inaugurar un centro de trastornos del movimiento en la Universidad de Florida, aportando su nombre y su ejemplo a la causa.</p>
+          </div>
+        </article>
+        <article class="face-card">
+          <img class="face-card-photo" src="assets/famous-gibson.jpg" alt="Kirk Gibson" width="1200" height="800" loading="lazy" />
+          <div class="face-card-body">
+            <h3>Kirk Gibson</h3>
+            <p class="face-role">Campeón de béisbol · Comentarista deportivo</p>
+            <p>Kirk Gibson regaló al béisbol uno de sus momentos más famosos en 1988, cuando —lesionado y cojeando— conectó un jonrón como bateador emergente que dejó en el campo al rival y ganó el primer partido de la Serie Mundial para Los Angeles Dodgers; fue el Jugador Más Valioso de la Liga Nacional esa temporada, y antes había ganado un campeonato con los Detroit Tigers, el equipo de su ciudad. En abril de 2015, Gibson anunció que le habían diagnosticado Parkinson, enfrentándolo, en sus propias palabras, «con la misma determinación e intensidad inquebrantable» que llevaba al juego. Después creó la Kirk Gibson Foundation for Parkinson's, y en 2025 dejó la cabina de transmisión para dedicarse a la defensa de las personas con Parkinson.</p>
+          </div>
+        </article>
+        <article class="face-card">
+          <img class="face-card-photo" src="assets/famous-phinney.jpg" alt="Davis Phinney compitiendo en 1991" width="968" height="645" loading="lazy" />
+          <div class="face-card-body">
+            <h3>Davis Phinney</h3>
+            <p class="face-role">Ciclista olímpico · Fundador de la Davis Phinney Foundation</p>
+            <p>Davis Phinney es el ciclista con más victorias en la historia de Estados Unidos, con 328 triunfos en su carrera y una medalla de bronce en los Juegos Olímpicos de 1984. En 2000, a los 40 años, le diagnosticaron Parkinson de inicio temprano: un golpe para un atleta cuyo cuerpo siempre había respondido cuando lo necesitaba. Respondió al diagnóstico como corría: en 2004, él y su esposa, la también olímpica Connie Carpenter Phinney, fundaron la Davis Phinney Foundation, dedicada a ayudar a las personas a vivir bien con Parkinson <em>hoy</em>. Su lema lo dice todo: cada victoria cuenta.</p>
+          </div>
+        </article>
+      </div>
+      <p class="faces-close">Si estas historias le resultan familiares —un diagnóstico que llega en medio de una vida plena, y una familia que decide qué hacer a continuación— está en el lugar correcto. Visite nuestra página <a href="#/introduction-to-parkinsons">Introducción al Parkinson</a> para saber más sobre la enfermedad, y comuníquese con <a href="https://www.apdaparkinson.org/community/rhode-island/" target="_blank" rel="noopener">APDA Rhode Island</a> para conocer grupos de apoyo, programas y una comunidad que entiende.</p>
+    </div>
+  </section>
+
+  <section class="page-foot" aria-label="Notas de la página">
+    <div class="wrap">
+      <p class="fineprint">Fotos: Michael J. Fox by <a href="https://commons.wikimedia.org/wiki/File:Michael_J._Fox_(210968609)_(cropped).jpg" target="_blank" rel="noopener">Alan Light</a>, <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a> · Muhammad Ali by <a href="https://commons.wikimedia.org/wiki/File:Muhammad_Ali.jpg" target="_blank" rel="noopener">pete troshak</a>, <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a> · Alan Alda by <a href="https://commons.wikimedia.org/wiki/File:Alan_Alda_2015.jpg" target="_blank" rel="noopener">Moody College of Communication</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0/" target="_blank" rel="noopener">CC BY-SA 2.0</a> · Billy Connolly by <a href="https://commons.wikimedia.org/wiki/File:Billy_Connolly_(26221271743)_(cropped).jpg" target="_blank" rel="noopener">Greg2600</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0/" target="_blank" rel="noopener">CC BY-SA 2.0</a> · Neil Diamond by <a href="https://commons.wikimedia.org/wiki/File:Neil_Diamond_2015.jpg" target="_blank" rel="noopener">Alexander Gresbek</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · Ozzy Osbourne by <a href="https://commons.wikimedia.org/wiki/File:OzzyMS2013.jpg" target="_blank" rel="noopener">Mick man34</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a> · Janet Reno: U.S. Department of Justice portrait, <a href="https://commons.wikimedia.org/wiki/File:Janet_Reno-us-Portrait.jpg" target="_blank" rel="noopener">dominio público</a> · Kirk Gibson by <a href="https://commons.wikimedia.org/wiki/File:Kirk_Gibson_by_Gage_Skidmore.jpg" target="_blank" rel="noopener">Gage Skidmore</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a> · Davis Phinney by <a href="https://commons.wikimedia.org/wiki/File:Davis_Phinney_1991_Thrift_Drug_Classic.jpg" target="_blank" rel="noopener">Joe Papp</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a> — vía Wikimedia Commons.</p>
+      <p class="fineprint">Esta página comparte información general tomada de fuentes públicas — no es un consejo médico. Las preguntas sobre síntomas o tratamiento corresponden a su propio médico o neurólogo.</p>
+    </div>
+  </section>
+
+</div><!-- /page famous-faces (es) -->
+
+<div class="page page-pl" data-page="famous-faces" lang="pl">
+
+  <section class="page-hero" aria-label="Znane twarze Parkinsona">
+    <div class="wrap">
+      <div class="page-hero-text">
+      <div class="crumb"><a href="#/">Strona główna</a> &middot; Znane twarze Parkinsona</div>
+      <h1>Znane twarze Parkinsona</h1>
+      <p>Parkinson dotknął ludzi ze wszystkich środowisk. Te znane twarze otwarcie podzieliły się swoją diagnozą — i pokazały światu, że diagnoza nie jest końcem historii.</p>
+      </div>
+      <figure class="page-hero-photo">
+        <img src="assets/famous-fox.jpg" alt="Michael J. Fox na gali Emmy w 1988 roku" width="1043" height="695" />
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" aria-label="Znane twarze">
+    <div class="wrap">
+      <p class="faces-intro">Choroba Parkinsona dotknęła ludzi ze wszystkich środowisk — mistrzów świata i uwielbianych artystów, urzędników państwowych i sportowców olimpijskich. Znane twarze na tej stronie otwarcie podzieliły się swoją diagnozą ze światem i w ten sposób pomogły milionom ludzi nieco lepiej zrozumieć tę chorobę. Ich historie niosą proste przesłanie: diagnoza Parkinsona zmienia życie, ale nie jest końcem historii — i nikt nie musi mierzyć się z nią sam.</p>
+      <div class="faces-grid">
+        <article class="face-card">
+          <img class="face-card-photo" src="assets/famous-fox.jpg" alt="Michael J. Fox na gali Emmy w 1988 roku" width="1043" height="695" loading="lazy" />
+          <div class="face-card-body">
+            <h3>Michael J. Fox</h3>
+            <p class="face-role">Aktor · Założyciel Michael J. Fox Foundation</p>
+            <p>Michael J. Fox podbił serca widzów jako Alex P. Keaton w serialu <em>Family Ties</em> i Marty McFly w filmach z serii <em>Powrót do przyszłości</em>, stając się jedną z najbardziej rozpoznawalnych twarzy Ameryki. W 1991 roku, w wieku zaledwie 29 lat, zdiagnozowano u niego Parkinsona o wczesnym początku, a w 1998 roku podzielił się tą wiadomością publicznie. W 2000 roku założył Michael J. Fox Foundation for Parkinson's Research, która stała się największą na świecie organizacją non-profit finansującą badania nad Parkinsonem. Dla rodzin takich jak nasza jego otwartość zmieniła wszystko — pokazał, że diagnoza w kwiecie wieku może stać się misją.</p>
+          </div>
+        </article>
+        <article class="face-card">
+          <img class="face-card-photo" src="assets/famous-ali.jpg" alt="Muhammad Ali odbierający Medal Wolności w 2012 roku" width="1200" height="800" loading="lazy" />
+          <div class="face-card-body">
+            <h3>Muhammad Ali</h3>
+            <p class="face-role">Mistrz boksu · Działacz humanitarny</p>
+            <p>Muhammad Ali był trzykrotnym mistrzem świata w boksie wagi ciężkiej i jednym z najbardziej podziwianych sportowców w historii. Parkinsona zdiagnozowano u niego w 1984 roku, trzy lata po jego ostatniej walce, a chorobę znosił z tą samą odwagą, z jaką wcześniej wchodził na ring. W 1996 roku, na oczach widzów na całym świecie, Ali — z drżącymi rękami — zapalił znicz olimpijski na igrzyskach w Atlancie, w jednym z najbardziej niezapomnianych momentów w historii sportu. Wraz z żoną Lonnie pomógł później założyć Muhammad Ali Parkinson Center w Phoenix, a ostatnie lata spędził jako działacz humanitarny i cichy symbol godności dla wszystkich osób żyjących z tą chorobą.</p>
+          </div>
+        </article>
+        <article class="face-card">
+          <img class="face-card-photo" src="assets/famous-alda.jpg" alt="Alan Alda w 2015 roku" width="1005" height="670" loading="lazy" />
+          <div class="face-card-body">
+            <h3>Alan Alda</h3>
+            <p class="face-role">Aktor · Popularyzator nauki</p>
+            <p>Alan Alda zagrał kapitana „Hawkeye'a" Pierce'a w serialu <em>M*A*S*H</em> i całe życie pomagał ludziom rozumieć naukę i siebie nawzajem. Parkinsona zdiagnozowano u niego w 2015 roku, po tym jak zauważył, że odgrywa swoje sny podczas snu, a w 2018 roku sam powiedział o tym światu — na własnych warunkach, z humorem i optymizmem. Nadal gra, pisze i prowadzi swój podcast, a także założył Alda Center for Communicating Science na Uniwersytecie Stony Brook. Jego rada dla każdego, kto właśnie usłyszał diagnozę, jest prosta i warta powtarzania: nie przestawaj się ruszać.</p>
+          </div>
+        </article>
+        <article class="face-card">
+          <img class="face-card-photo" src="assets/famous-connolly.jpg" alt="Billy Connolly w 2016 roku" width="1200" height="800" loading="lazy" />
+          <div class="face-card-body">
+            <h3>Billy Connolly</h3>
+            <p class="face-role">Komik · Artysta</p>
+            <p>Billy Connolly — „the Big Yin" — to ukochany szkocki komik, były spawacz stoczniowy i muzyk folkowy, którego występy przez dekady rozśmieszały publiczność na całym świecie. Parkinsona zdiagnozowano u niego w 2013 roku i jeszcze w tym samym roku ogłosił to publicznie, mierząc się z chorobą z tym samym dowcipem, który wnosił na scenę. Przez kilka kolejnych lat nadal występował, zanim w 2018 roku wycofał się z występów na żywo. Od tego czasu swoją kreatywność przelewa w rysunek i malarstwo, dzieląc się swoimi pracami z fanami — to dowód, że gdy jedne drzwi się zmieniają, inne mogą się otworzyć.</p>
+          </div>
+        </article>
+        <article class="face-card">
+          <img class="face-card-photo" src="assets/famous-diamond.jpg" alt="Neil Diamond podczas występu w 2015 roku" width="1200" height="800" loading="lazy" />
+          <div class="face-card-body">
+            <h3>Neil Diamond</h3>
+            <p class="face-role">Piosenkarz i autor piosenek</p>
+            <p>Piosenki Neila Diamonda — „Sweet Caroline", „America", „Cracklin' Rosie" — śpiewały całe pokolenia fanów. W styczniu 2018 roku, podczas trasy z okazji 50-lecia, ogłosił, że zdiagnozowano u niego Parkinsona i wycofuje się z tras koncertowych. Wyraźnie zaznaczył, że nie rezygnuje z samej muzyki i planuje nadal pisać i nagrywać. W tym samym roku otrzymał nagrodę Grammy za całokształt twórczości, a „Sweet Caroline" wciąż rozbrzmiewa na stadionach i uroczystościach na całym świecie — często w salach pełnych ludzi, którzy dokładnie wiedzą, co znaczyło jego ogłoszenie.</p>
+          </div>
+        </article>
+        <article class="face-card">
+          <img class="face-card-photo" src="assets/famous-osbourne.jpg" alt="Ozzy Osbourne podczas występu w 2013 roku" width="480" height="320" loading="lazy" />
+          <div class="face-card-body">
+            <h3>Ozzy Osbourne</h3>
+            <p class="face-role">Wokalista · Lider Black Sabbath</p>
+            <p>Ozzy Osbourne, urodzony w Birmingham wokalista Black Sabbath i jeden z ojców założycieli heavy metalu, nigdy nie ukrywał, kim jest. W 2019 roku zdiagnozowano u niego genetyczną formę Parkinsona znaną jako Parkin 2, a w styczniu 2020 roku sam powiedział o tym swoim fanom, mówiąc, że poczuł się lepiej, gdy się do tego „przyznał". Nagrywał i występował tak długo, jak pozwalało mu zdrowie, otoczony rodziną, która stała przy nim przez cały czas. Ozzy zmarł w 2025 roku w wieku 76 lat, pokazując fanom heavy metalu na całym świecie, że nawet Książę Ciemności potrafi szczerze mówić o Parkinsonie.</p>
+          </div>
+        </article>
+        <article class="face-card">
+          <img class="face-card-photo" src="assets/famous-reno.jpg" alt="Janet Reno, oficjalny portret" width="442" height="295" loading="lazy" />
+          <div class="face-card-body">
+            <h3>Janet Reno</h3>
+            <p class="face-role">Prokurator generalna USA, 1993–2001</p>
+            <p>Janet Reno przeszła do historii w 1993 roku jako pierwsza kobieta na stanowisku prokuratora generalnego Stanów Zjednoczonych. W 1995 roku, po zauważeniu drżenia lewej ręki, zdiagnozowano u niej Parkinsona — a ogłosiła to sama na swojej regularnej cotygodniowej konferencji prasowej, mówiąc o tym krajowi wprost i obiecując, że nie wpłynie to na jej pracę. I nie wpłynęło: pełniła urząd łącznie przez niemal osiem lat, najdłużej ze wszystkich prokuratorów generalnych XX wieku. W późniejszych latach pomogła otworzyć centrum zaburzeń ruchu na Uniwersytecie Florydy, wspierając sprawę swoim nazwiskiem i przykładem.</p>
+          </div>
+        </article>
+        <article class="face-card">
+          <img class="face-card-photo" src="assets/famous-gibson.jpg" alt="Kirk Gibson" width="1200" height="800" loading="lazy" />
+          <div class="face-card-body">
+            <h3>Kirk Gibson</h3>
+            <p class="face-role">Mistrz baseballu · Komentator sportowy</p>
+            <p>Kirk Gibson dał baseballowi jeden z jego najsłynniejszych momentów w 1988 roku, gdy — kontuzjowany i utykający — jako zmiennik odbił piłkę na home run, który rozstrzygnął pierwszy mecz World Series na korzyść Los Angeles Dodgers; w tym sezonie został MVP Ligi Narodowej, a wcześniej zdobył mistrzostwo z Detroit Tigers, drużyną ze swojego rodzinnego miasta. W kwietniu 2015 roku Gibson ogłosił, że zdiagnozowano u niego Parkinsona, i że mierzy się z nim — jego własnymi słowami — „z tą samą determinacją i niezachwianą intensywnością", jaką wnosił do gry. Później założył Kirk Gibson Foundation for Parkinson's, a w 2025 roku odszedł z kabiny komentatorskiej, aby poświęcić się działaniom na rzecz osób z Parkinsonem.</p>
+          </div>
+        </article>
+        <article class="face-card">
+          <img class="face-card-photo" src="assets/famous-phinney.jpg" alt="Davis Phinney podczas wyścigu w 1991 roku" width="968" height="645" loading="lazy" />
+          <div class="face-card-body">
+            <h3>Davis Phinney</h3>
+            <p class="face-role">Kolarz olimpijski · Założyciel Davis Phinney Foundation</p>
+            <p>Davis Phinney to kolarz z największą liczbą zwycięstw w historii Ameryki — 328 wygranych w karierze i brązowy medal igrzysk olimpijskich z 1984 roku. W 2000 roku, w wieku 40 lat, zdiagnozowano u niego Parkinsona o wczesnym początku — szok dla sportowca, którego ciało zawsze odpowiadało, gdy tego potrzebował. Na diagnozę odpowiedział tak, jak się ścigał: w 2004 roku wraz z żoną, również olimpijką Connie Carpenter Phinney, założył Davis Phinney Foundation, pomagającą ludziom dobrze żyć z Parkinsonem <em>dziś</em>. Jej motto mówi wszystko: każde zwycięstwo się liczy.</p>
+          </div>
+        </article>
+      </div>
+      <p class="faces-close">Jeśli te historie brzmią znajomo — diagnoza, która przychodzi w środku pełnego życia, i rodzina zastanawiająca się, co dalej — jesteś we właściwym miejscu. Odwiedź naszą stronę <a href="#/introduction-to-parkinsons">Wprowadzenie do choroby Parkinsona</a>, aby dowiedzieć się więcej o chorobie, i skontaktuj się z <a href="https://www.apdaparkinson.org/community/rhode-island/" target="_blank" rel="noopener">APDA Rhode Island</a> w sprawie grup wsparcia, programów i społeczności, która rozumie.</p>
+    </div>
+  </section>
+
+  <section class="page-foot" aria-label="Uwagi do strony">
+    <div class="wrap">
+      <p class="fineprint">Zdjęcia: Michael J. Fox by <a href="https://commons.wikimedia.org/wiki/File:Michael_J._Fox_(210968609)_(cropped).jpg" target="_blank" rel="noopener">Alan Light</a>, <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a> · Muhammad Ali by <a href="https://commons.wikimedia.org/wiki/File:Muhammad_Ali.jpg" target="_blank" rel="noopener">pete troshak</a>, <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a> · Alan Alda by <a href="https://commons.wikimedia.org/wiki/File:Alan_Alda_2015.jpg" target="_blank" rel="noopener">Moody College of Communication</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0/" target="_blank" rel="noopener">CC BY-SA 2.0</a> · Billy Connolly by <a href="https://commons.wikimedia.org/wiki/File:Billy_Connolly_(26221271743)_(cropped).jpg" target="_blank" rel="noopener">Greg2600</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0/" target="_blank" rel="noopener">CC BY-SA 2.0</a> · Neil Diamond by <a href="https://commons.wikimedia.org/wiki/File:Neil_Diamond_2015.jpg" target="_blank" rel="noopener">Alexander Gresbek</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · Ozzy Osbourne by <a href="https://commons.wikimedia.org/wiki/File:OzzyMS2013.jpg" target="_blank" rel="noopener">Mick man34</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a> · Janet Reno: U.S. Department of Justice portrait, <a href="https://commons.wikimedia.org/wiki/File:Janet_Reno-us-Portrait.jpg" target="_blank" rel="noopener">domena publiczna</a> · Kirk Gibson by <a href="https://commons.wikimedia.org/wiki/File:Kirk_Gibson_by_Gage_Skidmore.jpg" target="_blank" rel="noopener">Gage Skidmore</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a> · Davis Phinney by <a href="https://commons.wikimedia.org/wiki/File:Davis_Phinney_1991_Thrift_Drug_Classic.jpg" target="_blank" rel="noopener">Joe Papp</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a> — za pośrednictwem Wikimedia Commons.</p>
+      <p class="fineprint">Ta strona zawiera ogólne informacje pochodzące z publicznie dostępnych źródeł — nie jest to porada medyczna. Pytania dotyczące objawów lub leczenia należy kierować do własnego lekarza lub neurologa.</p>
+    </div>
+  </section>
+
+</div><!-- /page famous-faces (pl) -->
+
+<div class="page page-pt" data-page="famous-faces" lang="pt">
+
+  <section class="page-hero" aria-label="Rostos famosos do Parkinson">
+    <div class="wrap">
+      <div class="page-hero-text">
+      <div class="crumb"><a href="#/">Início</a> &middot; Rostos famosos do Parkinson</div>
+      <h1>Rostos famosos do Parkinson</h1>
+      <p>O Parkinson tocou pessoas de todos os meios. Estes rostos conhecidos partilharam o seu diagnóstico abertamente — e mostraram ao mundo que um diagnóstico não é o fim da história.</p>
+      </div>
+      <figure class="page-hero-photo">
+        <img src="assets/famous-fox.jpg" alt="Michael J. Fox nos prémios Emmy de 1988" width="1043" height="695" />
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" aria-label="Os rostos famosos">
+    <div class="wrap">
+      <p class="faces-intro">A doença de Parkinson tocou pessoas de todos os meios — campeões mundiais e artistas queridos, servidores públicos e atletas olímpicos. Os rostos conhecidos desta página partilharam o seu diagnóstico abertamente com o mundo e, ao fazê-lo, ajudaram milhões de pessoas a compreender um pouco melhor a doença. As suas histórias transmitem uma mensagem simples: um diagnóstico de Parkinson muda a vida, mas não é o fim da história — e ninguém tem de o enfrentar sozinho.</p>
+      <div class="faces-grid">
+        <article class="face-card">
+          <img class="face-card-photo" src="assets/famous-fox.jpg" alt="Michael J. Fox nos prémios Emmy de 1988" width="1043" height="695" loading="lazy" />
+          <div class="face-card-body">
+            <h3>Michael J. Fox</h3>
+            <p class="face-role">Ator · Fundador da Michael J. Fox Foundation</p>
+            <p>Michael J. Fox conquistou o público como Alex P. Keaton em <em>Family Ties</em> e Marty McFly nos filmes <em>Back to the Future</em>, tornando-se um dos rostos mais conhecidos da América. Foi diagnosticado com Parkinson de início precoce em 1991, com apenas 29 anos, e partilhou a notícia publicamente em 1998. Em 2000, fundou a Michael J. Fox Foundation for Parkinson's Research, que se tornou a maior organização sem fins lucrativos do mundo no financiamento da investigação sobre o Parkinson. Para famílias como a nossa, a sua franqueza mudou tudo — mostrou que um diagnóstico na flor da idade pode transformar-se numa missão.</p>
+          </div>
+        </article>
+        <article class="face-card">
+          <img class="face-card-photo" src="assets/famous-ali.jpg" alt="Muhammad Ali a receber a Medalha da Liberdade em 2012" width="1200" height="800" loading="lazy" />
+          <div class="face-card-body">
+            <h3>Muhammad Ali</h3>
+            <p class="face-role">Campeão de boxe · Humanitário</p>
+            <p>Muhammad Ali foi três vezes campeão mundial de boxe de pesos pesados e um dos desportistas mais admirados de sempre. Foi diagnosticado com Parkinson em 1984, três anos depois do seu último combate, e enfrentou a doença com a mesma coragem que antes levava para o ringue. Em 1996, perante uma audiência mundial, Ali — com as mãos a tremer — acendeu a chama olímpica nos Jogos de Atlanta, num dos momentos mais inesquecíveis da história do desporto. Ele e a sua mulher, Lonnie, ajudaram depois a fundar o Muhammad Ali Parkinson Center em Phoenix, e passou os seus últimos anos como humanitário e símbolo sereno de dignidade para todas as pessoas que vivem com a doença.</p>
+          </div>
+        </article>
+        <article class="face-card">
+          <img class="face-card-photo" src="assets/famous-alda.jpg" alt="Alan Alda em 2015" width="1005" height="670" loading="lazy" />
+          <div class="face-card-body">
+            <h3>Alan Alda</h3>
+            <p class="face-role">Ator · Comunicador de ciência</p>
+            <p>Alan Alda interpretou o Capitão «Hawkeye» Pierce em <em>M*A*S*H</em> e passou a vida a ajudar as pessoas a compreender a ciência e umas às outras. Foi diagnosticado com Parkinson em 2015, depois de notar que representava os seus sonhos enquanto dormia, e foi ele próprio que o contou ao mundo em 2018 — nos seus próprios termos, com humor e otimismo. Continuou a representar, a escrever e a apresentar o seu podcast, e fundou o Alda Center for Communicating Science na Universidade de Stony Brook. O seu conselho para quem acaba de ser diagnosticado é simples e vale a pena repetir: continuar a mexer-se.</p>
+          </div>
+        </article>
+        <article class="face-card">
+          <img class="face-card-photo" src="assets/famous-connolly.jpg" alt="Billy Connolly em 2016" width="1200" height="800" loading="lazy" />
+          <div class="face-card-body">
+            <h3>Billy Connolly</h3>
+            <p class="face-role">Comediante · Artista</p>
+            <p>Billy Connolly — «the Big Yin» — é o comediante mais querido da Escócia, um antigo soldador de estaleiros navais e músico folk cujo humor fez rir públicos em todo o mundo durante décadas. Foi diagnosticado com Parkinson em 2013 e anunciou-o publicamente nesse mesmo ano, enfrentando a doença com o mesmo humor que levava para o palco. Continuou em digressão durante mais alguns anos, antes de se retirar dos espetáculos ao vivo em 2018. Desde então, tem dedicado a sua criatividade ao desenho e à pintura, partilhando a sua arte com os fãs — a prova de que, quando uma porta muda, outra pode abrir-se.</p>
+          </div>
+        </article>
+        <article class="face-card">
+          <img class="face-card-photo" src="assets/famous-diamond.jpg" alt="Neil Diamond a atuar em 2015" width="1200" height="800" loading="lazy" />
+          <div class="face-card-body">
+            <h3>Neil Diamond</h3>
+            <p class="face-role">Cantor e compositor</p>
+            <p>As canções de Neil Diamond — «Sweet Caroline», «America», «Cracklin' Rosie» — foram cantadas por gerações de fãs. Em janeiro de 2018, durante a sua digressão do 50.º aniversário, anunciou que tinha sido diagnosticado com Parkinson e que se retirava das digressões de concertos. Deixou claro que não se retirava da música em si e que planeava continuar a escrever e a gravar. Nesse mesmo ano, recebeu um Grammy de Carreira, e «Sweet Caroline» continua a ecoar em estádios e celebrações por todo o lado — muitas vezes em salas cheias de pessoas que sabem exatamente o que o seu anúncio significou.</p>
+          </div>
+        </article>
+        <article class="face-card">
+          <img class="face-card-photo" src="assets/famous-osbourne.jpg" alt="Ozzy Osbourne a atuar em 2013" width="480" height="320" loading="lazy" />
+          <div class="face-card-body">
+            <h3>Ozzy Osbourne</h3>
+            <p class="face-role">Cantor · Vocalista dos Black Sabbath</p>
+            <p>Ozzy Osbourne, o vocalista nascido em Birmingham, líder dos Black Sabbath e um dos fundadores do heavy metal, nunca foi homem de esconder quem era. Em 2019, foi diagnosticado com uma forma genética de Parkinson conhecida como Parkin 2 e, em janeiro de 2020, foi ele próprio que o contou aos seus fãs, dizendo que se sentia melhor por o ter «admitido». Continuou a gravar e a atuar enquanto a sua saúde o permitiu, rodeado pela família que esteve sempre ao seu lado. Ozzy faleceu em 2025, aos 76 anos, tendo mostrado aos fãs de heavy metal de todo o mundo que até o Príncipe das Trevas podia falar honestamente sobre o Parkinson.</p>
+          </div>
+        </article>
+        <article class="face-card">
+          <img class="face-card-photo" src="assets/famous-reno.jpg" alt="Janet Reno, retrato oficial" width="442" height="295" loading="lazy" />
+          <div class="face-card-body">
+            <h3>Janet Reno</h3>
+            <p class="face-role">Procuradora-Geral dos EUA, 1993–2001</p>
+            <p>Janet Reno fez história em 1993 como a primeira mulher a ocupar o cargo de Procuradora-Geral dos Estados Unidos. Em 1995, depois de notar um tremor na mão esquerda, foi diagnosticada com Parkinson — e anunciou-o ela própria na sua habitual conferência de imprensa semanal, contando-o ao país com clareza e prometendo que isso não afetaria o seu trabalho. E não afetou: serviu quase oito anos no total, o mandato mais longo de qualquer procurador-geral do século XX. Nos anos seguintes, ajudou a inaugurar um centro de distúrbios do movimento na Universidade da Flórida, emprestando o seu nome e o seu exemplo à causa.</p>
+          </div>
+        </article>
+        <article class="face-card">
+          <img class="face-card-photo" src="assets/famous-gibson.jpg" alt="Kirk Gibson" width="1200" height="800" loading="lazy" />
+          <div class="face-card-body">
+            <h3>Kirk Gibson</h3>
+            <p class="face-role">Campeão de basebol · Comentador desportivo</p>
+            <p>Kirk Gibson deu ao basebol um dos seus momentos mais famosos em 1988, quando — lesionado e a coxear — bateu um home run como suplente que venceu o primeiro jogo da World Series para os Los Angeles Dodgers; foi o MVP da Liga Nacional nessa época e, antes disso, tinha ganho um campeonato com os Detroit Tigers, a equipa da sua cidade. Em abril de 2015, Gibson anunciou que tinha sido diagnosticado com Parkinson, enfrentando-o, nas suas próprias palavras, «com a mesma determinação e intensidade inabalável» que levava para o jogo. Depois, criou a Kirk Gibson Foundation for Parkinson's e, em 2025, deixou a cabine de transmissão para se dedicar à defesa das pessoas com Parkinson.</p>
+          </div>
+        </article>
+        <article class="face-card">
+          <img class="face-card-photo" src="assets/famous-phinney.jpg" alt="Davis Phinney a competir em 1991" width="968" height="645" loading="lazy" />
+          <div class="face-card-body">
+            <h3>Davis Phinney</h3>
+            <p class="face-role">Ciclista olímpico · Fundador da Davis Phinney Foundation</p>
+            <p>Davis Phinney é o ciclista com mais vitórias na história americana, com 328 triunfos na carreira e uma medalha de bronze nos Jogos Olímpicos de 1984. Em 2000, aos 40 anos, foi diagnosticado com Parkinson de início precoce — um choque para um atleta cujo corpo sempre respondera quando ele precisava. Respondeu ao diagnóstico como corria: em 2004, ele e a sua mulher, a também olímpica Connie Carpenter Phinney, fundaram a Davis Phinney Foundation, dedicada a ajudar as pessoas a viver bem com o Parkinson <em>hoje</em>. O seu lema diz tudo: cada vitória conta.</p>
+          </div>
+        </article>
+      </div>
+      <p class="faces-close">Se estas histórias lhe soam familiares — um diagnóstico que chega a meio de uma vida plena e uma família a decidir o que fazer a seguir — está no sítio certo. Visite a nossa página <a href="#/introduction-to-parkinsons">Introdução ao Parkinson</a> para saber mais sobre a doença e contacte a <a href="https://www.apdaparkinson.org/community/rhode-island/" target="_blank" rel="noopener">APDA Rhode Island</a> para grupos de apoio, programas e uma comunidade que compreende.</p>
+    </div>
+  </section>
+
+  <section class="page-foot" aria-label="Notas da página">
+    <div class="wrap">
+      <p class="fineprint">Fotografias: Michael J. Fox by <a href="https://commons.wikimedia.org/wiki/File:Michael_J._Fox_(210968609)_(cropped).jpg" target="_blank" rel="noopener">Alan Light</a>, <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a> · Muhammad Ali by <a href="https://commons.wikimedia.org/wiki/File:Muhammad_Ali.jpg" target="_blank" rel="noopener">pete troshak</a>, <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a> · Alan Alda by <a href="https://commons.wikimedia.org/wiki/File:Alan_Alda_2015.jpg" target="_blank" rel="noopener">Moody College of Communication</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0/" target="_blank" rel="noopener">CC BY-SA 2.0</a> · Billy Connolly by <a href="https://commons.wikimedia.org/wiki/File:Billy_Connolly_(26221271743)_(cropped).jpg" target="_blank" rel="noopener">Greg2600</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0/" target="_blank" rel="noopener">CC BY-SA 2.0</a> · Neil Diamond by <a href="https://commons.wikimedia.org/wiki/File:Neil_Diamond_2015.jpg" target="_blank" rel="noopener">Alexander Gresbek</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · Ozzy Osbourne by <a href="https://commons.wikimedia.org/wiki/File:OzzyMS2013.jpg" target="_blank" rel="noopener">Mick man34</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a> · Janet Reno: U.S. Department of Justice portrait, <a href="https://commons.wikimedia.org/wiki/File:Janet_Reno-us-Portrait.jpg" target="_blank" rel="noopener">domínio público</a> · Kirk Gibson by <a href="https://commons.wikimedia.org/wiki/File:Kirk_Gibson_by_Gage_Skidmore.jpg" target="_blank" rel="noopener">Gage Skidmore</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a> · Davis Phinney by <a href="https://commons.wikimedia.org/wiki/File:Davis_Phinney_1991_Thrift_Drug_Classic.jpg" target="_blank" rel="noopener">Joe Papp</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a> — via Wikimedia Commons.</p>
+      <p class="fineprint">Esta página partilha informações gerais retiradas de fontes públicas — não é aconselhamento médico. As perguntas sobre sintomas ou tratamento devem ser colocadas ao seu próprio médico ou neurologista.</p>
+    </div>
+  </section>
+
+</div><!-- /page famous-faces (pt) -->
 
 </main>
 
@@ -23420,7 +23877,8 @@
     "site-map": { path: "site-map", title: "Site Map | Team Golomboski", description: "Every page on the Team Golomboski site in one place: our story, events, photo galleries, and recommended reading for Rhode Island Parkinson's families.", image: "hero-walk-2026.jpg" },
     "trivia": { path: "trivia", title: "Test Your Parkinson's Knowledge | Team Golomboski", description: "Test your Parkinson's knowledge: an 8-question quiz from Team Golomboski, built from APDA facts — how many people live with Parkinson's, the main motor signs, young onset, and more.", image: "trivia-hero.jpg" },
     "fact-or-myth": { path: "fact-or-myth", title: "Fact or Myth? | Team Golomboski", description: "Fact or Myth? A Team Golomboski game: eight Parkinson's statements — some are real facts from APDA information, some are common myths. Can you tell them apart?", image: "fact-or-myth-hero.jpg" },
-    "games": { path: "games", title: "Games | Team Golomboski", description: "Play Team Golomboski's two Parkinson's games: the Test Your Parkinson's Knowledge trivia quiz and Fact or Myth — two quick games that teach while you play.", image: "trivia-hero.jpg" }
+    "games": { path: "games", title: "Games | Team Golomboski", description: "Play Team Golomboski's two Parkinson's games: the Test Your Parkinson's Knowledge trivia quiz and Fact or Myth — two quick games that teach while you play.", image: "trivia-hero.jpg" },
+    "famous-faces": { path: "famous-faces", title: "Famous Faces of Parkinson's | Team Golomboski", description: "Meet nine well-known people who shared their Parkinson's diagnosis openly — Michael J. Fox, Muhammad Ali, Alan Alda, Billy Connolly, Neil Diamond, Ozzy Osbourne, Janet Reno, Kirk Gibson, and Davis Phinney.", image: "famous-fox.jpg" }
   };
   (function () {
     var TITLES = {
@@ -23451,7 +23909,8 @@
       "site-map": "Site Map | Team Golomboski",
       "trivia": "Test Your Parkinson's Knowledge | Team Golomboski",
       "fact-or-myth": "Fact or Myth? | Team Golomboski",
-      "games": "Games | Team Golomboski"
+      "games": "Games | Team Golomboski",
+      "famous-faces": "Famous Faces of Parkinson's | Team Golomboski"
     };
     function parseHash() {
       var parts = window.location.hash.split("#");
