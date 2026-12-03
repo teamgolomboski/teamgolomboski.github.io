@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Team Golomboski//Apponaug Winterfest 2026//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:apponaug-winterfest-20261205@teamgolomboski.com
+DTSTAMP:20261203T120000Z
+DTSTART;VALUE=DATE:20261205
+DTEND;VALUE=DATE:20261206
+SUMMARY:Fourth Annual Strolling Rolling Apponaug Winterfest
+LOCATION:Apponaug Village\, Warwick\, RI
+DESCRIPTION:Warwick's holiday festival — APDA Rhode Island will have a table. Event page: https://teamgolomboski.com/#/events
+END:VEVENT
+END:VCALENDAR
