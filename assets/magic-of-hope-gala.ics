@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Team Golomboski//Magic of Hope Gala 2027//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:magic-of-hope-gala-20270312@teamgolomboski.com
+DTSTAMP:20261203T120000Z
+DTSTART;VALUE=DATE:20270312
+DTEND;VALUE=DATE:20270313
+SUMMARY:2027 Rhode Island Parkinson’s Magic of Hope Gala & Auction
+LOCATION:Omni Providence\, 1 West Exchange Street\, Providence\, RI
+DESCRIPTION:The APDA RI Chapter's 3rd Annual Magic of Hope Gala & Auction. Event page: https://teamgolomboski.com/#/events
+END:VEVENT
+END:VCALENDAR
