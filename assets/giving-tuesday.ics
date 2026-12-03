@@ -1,0 +1,14 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Team Golomboski//Giving Tuesday 2026//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:giving-tuesday-20261201@teamgolomboski.com
+DTSTAMP:20261203T120000Z
+DTSTART;VALUE=DATE:20261201
+DTEND;VALUE=DATE:20261202
+SUMMARY:Giving Tuesday
+DESCRIPTION:Support APDA Rhode Island through Team Golomboski on Giving Tuesday. Event page: https://teamgolomboski.com/#/events
+END:VEVENT
+END:VCALENDAR
