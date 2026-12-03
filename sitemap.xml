@@ -70,6 +70,16 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://teamgolomboski.com/fact-or-myth</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://teamgolomboski.com/games</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://teamgolomboski.com/press-kit</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
