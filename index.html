@@ -3020,54 +3020,299 @@
 </style>
 <style>
   /* ==========================================================
-     GALA SPOTLIGHT STRIP (homepage) + STICKY DONATE BAR
-     (phones only) — Dec 2, 2026, purely additive.
+     GALA SPOTLIGHT STRIP (homepage) — Dec 2, 2026, purely additive.
      The strip sits directly under the homepage hero and above
      the green impact band in all four language twins of the
-     homepage. It wears APDA blue (#005eb8) so it reads as its
-     own band between the navy hero photo above and the green
-     numbers band below; its button uses the site's standard
-     outline-button treatment for dark surfaces — orange stays
+     homepage. It wears a light gray background (#e9edf1) with
+     dark navy text so it reads as its own band between the navy
+     hero photo above and the green numbers band below; its
+     "Tickets & Details" button uses a filled navy treatment
+     (white text) for contrast on the light gray — orange stays
      reserved for Donate actions only.
-     The sticky bar is fixed to the bottom of the screen at
-     phone widths only (max-width 640px), on every page/route,
-     in the active language (Donate / Donar / Wesprzyj / Doar —
-     the site's existing menu labels). Orange is correct here
-     because it IS the Donate action. Extra footer bottom
-     padding at phone widths keeps the footer language bar and
-     translation note fully reachable above the bar.
      ========================================================== */
-  .gala-strip{background:#005eb8;color:#fff}
+  .gala-strip{background:#e9edf1;color:#0a2340}
   .gala-strip-inner{display:flex;align-items:center;gap:16px;padding:14px 0;max-width:1320px}
-  .gala-strip-text{margin:0;flex:1 1 auto;min-width:0;font-size:.92rem;line-height:1.45;color:#fff}
-  .gala-strip-text strong{color:#fff;font-weight:800}
-  .gala-strip .btn{flex:none;padding:9px 18px;font-size:.92rem;justify-content:center}
+  .gala-strip-text{margin:0;flex:1 1 auto;min-width:0;font-size:.92rem;line-height:1.45;color:#0a2340}
+  .gala-strip-text strong{color:#0a2340;font-weight:800}
+  .gala-strip .btn{flex:none;padding:9px 18px;font-size:.92rem;justify-content:center;background:#0a2340;color:#fff;border-color:#0a2340}
+  .gala-strip .btn:hover{background:#0e2f56;border-color:#0e2f56;color:#fff}
   @media (max-width:640px){
     .gala-strip-inner{flex-direction:column;align-items:stretch;text-align:center;gap:12px;padding:16px 0}
     .gala-strip .btn{width:100%}
   }
-  .sticky-donate{display:none}
-  @media (min-width:641px){
-    body.lang-es .sticky-donate.es-chrome,
-    body.lang-pl .sticky-donate.pl-chrome,
-    body.lang-pt .sticky-donate.pt-chrome{display:none}
-  }
-  @media (max-width:640px){
-    footer{padding-bottom:calc(102px + env(safe-area-inset-bottom,0px))}
-    .sticky-donate{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:90;background:var(--navy-deep);border-top:1px solid rgba(255,255,255,.22);box-shadow:0 -6px 20px rgba(0,0,0,.28);padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px))}
-    body.lang-es .sticky-donate.es-chrome,
-    body.lang-pl .sticky-donate.pl-chrome,
-    body.lang-pt .sticky-donate.pt-chrome{display:flex}
-    .sticky-donate-btn{flex:1 1 auto;display:inline-flex;align-items:center;justify-content:center;min-height:48px;background:var(--orange);color:#fff;font-weight:700;font-size:1.02rem;text-decoration:none;border-radius:10px;padding:10px 18px}
-    .sticky-donate-btn:hover{background:var(--orange-dark)}
-    body.lang-es .sticky-donate:not(.es-chrome),
-    body.lang-pl .sticky-donate:not(.pl-chrome),
-    body.lang-pt .sticky-donate:not(.pt-chrome){display:none}
-    body:not(.lang-es) .sticky-donate.es-chrome,
-    body:not(.lang-pl) .sticky-donate.pl-chrome,
-    body:not(.lang-pt) .sticky-donate.pt-chrome{display:none}
-  }
 </style>
+<style>
+  /* ==========================================================
+     ACCESSIBILITY CONTROLS + TRIVIA (Dec 3, 2026) — purely
+     additive; this block sits after every other stylesheet so
+     its rules win ties against the base and scheme rules.
+     Three visitor settings live in the language bar above the
+     footer on every page: Text size (Normal / Large / Extra
+     Large), High contrast, and Calm motion. State rides on
+     <html> classes (tg-text-lg / tg-text-xl / tg-contrast /
+     tg-motion), applied before first paint by the script right
+     after this block and persisted in localStorage (tg-text /
+     tg-contrast / tg-motion — the tg-lang pattern), each
+     independent of the language and of each other.
+     ========================================================== */
+
+  /* ---- Text size: root font scaling. The site's type is set
+     entirely in rem, so scaling the root font scales the page's
+     text (and its rem-based layout) proportionally:
+     Large = 115%, Extra Large = 130%. ---- */
+  html.tg-text-lg{font-size:115%}
+  html.tg-text-xl{font-size:130%}
+
+  /* The language bar itself never scales: its label, buttons
+     and note keep their exact Normal sizes at every setting
+     (the new accessibility controls below are sized in px, so
+     they are constant by construction). */
+  html.tg-text-lg .lang-bar-label,html.tg-text-xl .lang-bar-label{font-size:14.72px}
+  html.tg-text-lg .lang-btn,html.tg-text-xl .lang-btn{font-size:12.48px}
+  html.tg-text-lg .lang-sep,html.tg-text-xl .lang-sep{font-size:12.48px}
+  html.tg-text-lg .lang-note,html.tg-text-xl .lang-note{font-size:12.8px}
+
+  /* The header scales with the root font like everything
+     else. Its desktop row is precision-fitted at Normal sizes,
+     so while a text setting is on the row is allowed to wrap
+     instead of overflowing: the wordmark and the pinned
+     actions hold the first row and the link row wraps beneath
+     them (and wraps within itself) at widths where the scaled
+     type no longer fits the 1120px column on one line. Only
+     the language/accessibility bar above the footer is exempt
+     from scaling (pinned in px, above). */
+  html.tg-text-lg .nav-inner,html.tg-text-xl .nav-inner{flex-wrap:wrap;row-gap:6px}
+  html.tg-text-lg .nav-links,html.tg-text-xl .nav-links{flex-wrap:wrap;row-gap:4px}
+
+  /* ---- The language bar's new control groups. The bar wraps
+     to a second line when the groups no longer fit one row
+     (narrow phones); every size here is px, so the whole bar
+     renders at one constant size at every text setting. ---- */
+  .lang-bar{flex-wrap:wrap;row-gap:12px}
+  .a11y-group{display:flex;align-items:center;gap:9px}
+  .a11y-label{color:#c9d6e4;font-size:14px;font-weight:600;white-space:nowrap}
+  .a11y-seg{display:flex;align-items:center;gap:2px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.25);border-radius:10px;padding:3px}
+  .a11y-btn{font:inherit;font-weight:700;font-size:13px;line-height:1;color:#dbe7f3;background:transparent;border:0;border-radius:7px;padding:0 10px;cursor:pointer;min-height:44px;min-width:40px;display:inline-flex;align-items:center;justify-content:center}
+  .a11y-btn:hover{color:#fff}
+  .a11y-btn:focus-visible{outline:3px solid #8ec5ff;outline-offset:2px}
+  .a11y-seg .a11y-btn[data-settext="normal"]{font-size:12px}
+  .a11y-seg .a11y-btn[data-settext="large"]{font-size:14px}
+  .a11y-seg .a11y-btn[data-settext="xl"]{font-size:16px}
+  .a11y-btn[aria-pressed="true"]{background:#fff;color:#0a2340}
+  .a11y-btn[aria-pressed="true"]:hover{color:#0a2340}
+  .a11y-pill{border:1.5px solid rgba(255,255,255,.45);border-radius:999px;padding:0 16px}
+
+  /* ---- High contrast: secondary text darkens on the light
+     sections and lightens on the navy bands; headings, links
+     and accent labels deepen; card edges firm up. The brand
+     palette itself is untouched — navy stays navy, the Donate
+     orange and the help green keep their fills. ---- */
+  html.tg-contrast{--muted:#d3e0ee;--footer-text:#eef3f8}
+  html.tg-contrast body{color:#1c2b3a}
+  html.tg-contrast .section p,
+  html.tg-contrast .section li,
+  html.tg-contrast .section figcaption,
+  html.tg-contrast .section .fineprint,
+  html.tg-contrast .start-here .start-sub,
+  html.tg-contrast .start-here .fineprint,
+  html.tg-contrast .section .event-when .yr,
+  html.tg-contrast .section .event-when .where,
+  html.tg-contrast .section .timeline-desc,
+  html.tg-contrast .section .story-chapters .ch-text,
+  html.tg-contrast .section .chapter-address,
+  html.tg-contrast .section .sponsor-tile-soon,
+  html.tg-contrast .section .honor p.desc,
+  html.tg-contrast .section .media-feature .feature-text,
+  html.tg-contrast .section .fact-source,
+  html.tg-contrast .filmstrip-caption,
+  html.tg-contrast .finder-section .listing-detail,
+  html.tg-contrast .finder-section .finder-note,
+  html.tg-contrast .finder-section .disclaimer,
+  html.tg-contrast .finder-section .national-card p,
+  html.tg-contrast .finder-section .national-card .national-helpline,
+  html.tg-contrast .finder-section .symposium-photo figcaption,
+  html.tg-contrast .page-foot .disclaimer,
+  html.tg-contrast .page-foot .fineprint{color:#1c2b3a}
+  html.tg-contrast .section p[style*="--muted"]{color:#1c2b3a !important}
+  html.tg-contrast .section a:not(.btn):not(.start-btn):not(.founder):not(.sponsor-tile-invite),
+  html.tg-contrast .start-here a:not(.btn):not(.start-btn):not(.founder):not(.sponsor-tile-invite),
+  html.tg-contrast .finder-section .disclaimer a,
+  html.tg-contrast .finder-section .listing-card a:not(.btn),
+  html.tg-contrast .finder-section .national-card a:not(.btn),
+  html.tg-contrast .page-foot a,
+  html.tg-contrast .section .person .role,
+  html.tg-contrast .section .team-card .role,
+  html.tg-contrast .section .profile-head .role,
+  html.tg-contrast .section .honor .issuer,
+  html.tg-contrast .section .media-feature .byline,
+  html.tg-contrast .section .memory-card .memory-name,
+  html.tg-contrast .founder-role,
+  html.tg-contrast .section .timeline-toggle,
+  html.tg-contrast .section .story-timeline .timeline-year,
+  html.tg-contrast .section .story-chapters .ch-year{color:#004a87}
+  html.tg-contrast .section .media-feature .source-line,
+  html.tg-contrast .section .pd-news-date,
+  html.tg-contrast .section .sponsor-tier,
+  html.tg-contrast .section .timeline h4,
+  html.tg-contrast .section .honors h4,
+  html.tg-contrast .book-author,
+  html.tg-contrast .finder-section .listing-meta,
+  html.tg-contrast .trivia-progress{color:#0d4d2a}
+  html.tg-contrast .section .gift-card,
+  html.tg-contrast .section .involved-card,
+  html.tg-contrast .section .person,
+  html.tg-contrast .section .team-card,
+  html.tg-contrast .section .media-card,
+  html.tg-contrast .section .media-feature,
+  html.tg-contrast .section .pathway-card,
+  html.tg-contrast .section .pd-family-note,
+  html.tg-contrast .section .res-card,
+  html.tg-contrast .section .info-box,
+  html.tg-contrast .section .shared-card,
+  html.tg-contrast .section .profile-card,
+  html.tg-contrast .section .event-card,
+  html.tg-contrast .section .spotify-card,
+  html.tg-contrast .section .sponsor-tile,
+  html.tg-contrast .section .value-card,
+  html.tg-contrast .section .placeholder-box,
+  html.tg-contrast .section .memory-card,
+  html.tg-contrast .section .story-chapters li,
+  html.tg-contrast .section .stat-list li,
+  html.tg-contrast .section .uniform-gallery figure.gallery-tile,
+  html.tg-contrast .section .impact-gallery figure,
+  html.tg-contrast .finder-section .listing-card,
+  html.tg-contrast .finder-section .national-card,
+  html.tg-contrast .section .learn-more,
+  html.tg-contrast .trivia-card{border-color:#8fa6bf}
+  html.tg-contrast .section .memorial p,
+  html.tg-contrast .section .cta-band p,
+  html.tg-contrast .section .decade-band p,
+  html.tg-contrast .section .circle-panel p,
+  html.tg-contrast .section .sponsor-card p,
+  html.tg-contrast .section .hub-finder-panel p{color:#eef3f8}
+  html.tg-contrast .section .memorial .in-memory,
+  html.tg-contrast .section .memorial .chapter-eyebrow{color:#d7e3ef}
+  html.tg-contrast .section .story-pullquote p[style*="--muted"]{color:#d7e3ef !important}
+  html.tg-contrast .brand-sub{color:#c9d6e4}
+  html.tg-contrast .nav-links a{color:#fff}
+  html.tg-contrast .foot-bottom{color:#c9d6e4}
+  html.tg-contrast .lang-bar-label,
+  html.tg-contrast .a11y-label{color:#fff}
+  html.tg-contrast .lang-note{color:#d7e3ef}
+  html.tg-contrast .a11y-pill{border-color:rgba(255,255,255,.75)}
+
+  /* ---- Calm motion: the same end-state the site's own
+     prefers-reduced-motion rules aim for — every CSS animation
+     and transition completes instantly, smooth scrolling is
+     off, and the staged fundraising bars simply show full.
+     The filmstrip's JS auto-scroll and the stats count-up
+     check the tg-motion class themselves (see their scripts). ---- */
+  html.tg-motion{scroll-behavior:auto}
+  html.tg-motion *,html.tg-motion *::before,html.tg-motion *::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;animation-delay:0s !important;transition-duration:.01ms !important;transition-delay:0s !important}
+  html.tg-motion .goal-fill.is-pending,
+  html.tg-motion .team-progress-fill.is-pending{width:100%}
+  html.tg-motion .goal-fill.is-animating,
+  html.tg-motion .team-progress-fill.is-animating{transition:none}
+
+  /* ---- Bigger tap targets (always on, not a toggle):
+     buttons, nav and menu items, card CTAs and list links get
+     a ~44px minimum touch height and a little more air between
+     neighbours. Most controls already pass (site buttons 48px+,
+     selects 48px, share menu 44px); these rules lift the rest. ---- */
+  .lang-btn{min-height:44px;min-width:40px}
+  .nav-links a{min-height:44px}
+  .nav-drop-menu a{min-height:44px}
+  .foot-nav{gap:10px}
+  .foot-nav a{display:inline-flex;align-items:center;min-height:44px}
+  .timeline-toggle{min-height:44px}
+  .read-more{display:inline-flex;align-items:center;min-height:44px}
+  .sitemap-list a{display:inline-flex;align-items:center;min-height:44px}
+  .learn-more li a{display:inline-flex;align-items:center;min-height:44px}
+  .page-hero .crumb a{display:inline-flex;align-items:center;min-height:44px}
+  .event-actions a,.event-actions .event-share-btn{min-height:44px;display:inline-flex;align-items:center}
+  /* Standalone card/section links (a .more-link that is its
+     paragraph's only element — "Donate →", "Tickets &
+     Details →", "View photos →", "See all events →") get the
+     same 44px target; mid-sentence links and the two-link
+     calendar lines are not only-children and stay inline. */
+  p > a.more-link:only-child{display:inline-flex;align-items:center;min-height:44px}
+
+  /* ---- Events page card actions (Dec 3, 2026): a quiet row
+     of small text links at the foot of each Events-page card —
+     Add to Calendar in the site's Rock the Resort pattern
+     (Google Calendar template link + Apple/Outlook .ics),
+     Get Directions, and Share (the footer Share This Page
+     mechanism, aimed at the event's own page). The row is
+     built by the script at the end of <body> from each card's
+     own printed date, place and title; homepage event cards
+     are not Events-page .event-cards and stay untouched.
+     The share menu opens in flow under the row (the events
+     .event-body clips overflow, so an overlay would be cut). ---- */
+  .event-actions{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;margin:16px 0 0;font-size:.92rem}
+  .event-actions-sep{color:#8fa6bf}
+  .event-share-btn{font:inherit;font-weight:700;color:#005eb8;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline}
+  .event-share-btn:focus-visible{outline:3px solid #005eb8;outline-offset:2px}
+  .event-share-menu{margin-top:10px;max-width:320px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:8px;display:flex;flex-direction:column}
+  .event-share-menu[hidden]{display:none}
+  .event-share-menu a{display:flex;align-items:center;min-height:44px;padding:10px 14px;border-radius:8px;color:var(--ink);text-decoration:none;font-weight:600;font-size:.98rem;border-bottom:none}
+  .event-share-menu a:hover{background:rgba(255,255,255,.08);border-bottom:none}
+  .event-share-menu a:focus-visible{outline:3px solid #8ec5ff;outline-offset:2px}
+
+  /* ---- Parkinson's trivia quiz (#/trivia): the site's card
+     treatment on light sections — white card, blue-gray edge,
+     soft shadow, navy headings, green primary actions. Answer
+     buttons are large tap targets (56px) with generous spacing;
+     right/wrong marking reuses the palette's green and burnt
+     orange families. No animations anywhere in the quiz. ---- */
+  .trivia-card{background:#fff;border:1px solid #d3dde7;border-radius:var(--radius);box-shadow:0 8px 24px rgba(19,36,51,.08);padding:30px 30px 34px;max-width:780px}
+  @media (max-width:640px){ .trivia-card{padding:22px 18px 26px} }
+  .trivia-start{text-align:center;padding:16px 0 8px}
+  .trivia-progress{font-weight:700;color:#16603c;margin:0 0 10px}
+  .trivia-q{font-size:1.32rem;line-height:1.35;color:#0a2340;margin:0}
+  .trivia-q:focus{outline:none}
+  .trivia-answers{display:flex;flex-direction:column;gap:12px;margin-top:22px}
+  .trivia-answer{display:flex;align-items:center;gap:10px;width:100%;text-align:left;font:inherit;font-size:1.05rem;font-weight:600;line-height:1.4;color:#132433;background:#fff;border:2px solid #0a2340;border-radius:10px;padding:14px 18px;min-height:56px;cursor:pointer}
+  .trivia-answer:hover:not(:disabled){background:#eef3f8}
+  .trivia-answer:focus-visible{outline:3px solid #005eb8;outline-offset:2px}
+  .trivia-answer:disabled{cursor:default}
+  .trivia-answer.is-correct{border-color:#16603c;background:#e8f4ec;font-weight:700}
+  .trivia-answer.is-wrong{border-color:#b34a12;background:#fde8dc}
+  .trivia-mark{margin-left:auto;font-weight:900;flex:none}
+  .trivia-answer.is-correct .trivia-mark{color:#16603c}
+  .trivia-answer.is-wrong .trivia-mark{color:#b34a12}
+  .trivia-feedback{margin-top:22px;border-top:1px solid #d3dde7;padding-top:20px}
+  .trivia-verdict{font-size:1.12rem;font-weight:800;color:#0a2340;margin:0 0 6px}
+  .trivia-note{margin:0 0 18px}
+  .trivia-end{text-align:center;padding:12px 0 6px}
+  .trivia-score{font-family:"Archivo",sans-serif;font-size:1.7rem;font-weight:900;color:#0a2340;margin:0 0 8px}
+  .trivia-score:focus{outline:none}
+  .trivia-message{font-size:1.08rem;margin:0 0 22px}
+  .trivia-end-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+</style>
+<script>
+  // Accessibility settings — applied to <html> before the page
+  // paints, so a returning visitor never sees the page flash at
+  // the wrong text size, contrast, or motion setting. The keys
+  // follow the tg-lang pattern (tg-text / tg-contrast /
+  // tg-motion); the buttons in the language bar (wired by the
+  // script at the end of <body>) keep them in step. Calm motion
+  // defaults ON when the visitor's system prefers reduced
+  // motion, until they choose otherwise in the bar.
+  (function () {
+    var root = document.documentElement;
+    var text = null, contrast = null, motion = null;
+    try {
+      text = window.localStorage.getItem("tg-text");
+      contrast = window.localStorage.getItem("tg-contrast");
+      motion = window.localStorage.getItem("tg-motion");
+    } catch (e) { /* storage unavailable: defaults apply */ }
+    if (text === "large") { root.classList.add("tg-text-lg"); }
+    else if (text === "xl") { root.classList.add("tg-text-xl"); }
+    if (contrast === "on") { root.classList.add("tg-contrast"); }
+    var prefersCalm = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    if (motion === "on" || (motion !== "off" && prefersCalm)) { root.classList.add("tg-motion"); }
+  })();
+</script>
 </head>
 <body>
 <a class="skip-link" href="#app">Skip to content</a>
@@ -20385,6 +20630,11 @@
         <a class="btn btn-outline" href="https://www.apdaparkinson.org/what-is-parkinsons/" target="_blank" rel="noopener">APDA's Parkinson's Basics</a>
         <a class="btn btn-outline" href="#/pd-resources/reading">See our Recommended Books</a>
       </div>
+      <aside class="learn-more" aria-label="Test your knowledge">
+        <h3>Test Your Knowledge</h3>
+        <p>Think you know Parkinson's? Take our 8-question quiz and see how you do.</p>
+        <p><a class="btn btn-green" href="#/trivia">Take the Quiz</a></p>
+      </aside>
     </div>
   </section>
 
@@ -20579,6 +20829,11 @@
         <a class="btn btn-outline" href="https://www.apdaparkinson.org/what-is-parkinsons/" target="_blank" rel="noopener">Conceptos básicos del Parkinson de APDA</a>
         <a class="btn btn-outline" href="#/pd-resources/reading">Vea nuestros libros recomendados</a>
       </div>
+      <aside class="learn-more" aria-label="Pon a prueba tus conocimientos">
+        <h3>Pon a prueba tus conocimientos</h3>
+        <p>¿Crees que conoces el Parkinson? Haz nuestro cuestionario de 8 preguntas y compruébalo.</p>
+        <p><a class="btn btn-green" href="#/trivia">Hacer el cuestionario</a></p>
+      </aside>
     </div>
   </section>
 
@@ -20773,6 +21028,11 @@
         <a class="btn btn-outline" href="https://www.apdaparkinson.org/what-is-parkinsons/" target="_blank" rel="noopener">Podstawy choroby Parkinsona według APDA</a>
         <a class="btn btn-outline" href="#/pd-resources/reading">Zobacz nasze polecane książki</a>
       </div>
+      <aside class="learn-more" aria-label="Sprawdź swoją wiedzę">
+        <h3>Sprawdź swoją wiedzę</h3>
+        <p>Myślisz, że znasz chorobę Parkinsona? Rozwiąż nasz quiz z 8 pytaniami i przekonaj się.</p>
+        <p><a class="btn btn-green" href="#/trivia">Rozwiąż quiz</a></p>
+      </aside>
     </div>
   </section>
 
@@ -20967,6 +21227,11 @@
         <a class="btn btn-outline" href="https://www.apdaparkinson.org/what-is-parkinsons/" target="_blank" rel="noopener">O Básico do Parkinson da APDA</a>
         <a class="btn btn-outline" href="#/pd-resources/reading">Ver os Nossos Livros Recomendados</a>
       </div>
+      <aside class="learn-more" aria-label="Teste os seus conhecimentos">
+        <h3>Teste os Seus Conhecimentos</h3>
+        <p>Acha que conhece o Parkinson? Faça o nosso questionário de 8 perguntas e descubra.</p>
+        <p><a class="btn btn-green" href="#/trivia">Fazer o questionário</a></p>
+      </aside>
     </div>
   </section>
 
@@ -21451,6 +21716,7 @@
           </div>
           <ul class="sitemap-list">
             <li><a href="#/introduction-to-parkinsons">Introduction to Parkinson's</a><span>Parkinson's in plain language — what it is, the symptoms, the stages, and the questions to ask your doctor.</span></li>
+            <li><a href="#/trivia">Test Your Parkinson's Knowledge</a><span>Eight questions — see how much you know about Parkinson's, and learn a little along the way.</span></li>
           </ul>
         </div>
       </div>
@@ -21507,6 +21773,7 @@
           </div>
           <ul class="sitemap-list">
             <li><a href="#/introduction-to-parkinsons">Introducción al Parkinson</a><span>El Parkinson en lenguaje sencillo — qué es, los síntomas, las etapas y las preguntas para hacerle a su médico.</span></li>
+            <li><a href="#/trivia">Pon a prueba tus conocimientos sobre el Parkinson</a><span>Ocho preguntas — comprueba cuánto sabes sobre el Parkinson y aprende un poco por el camino.</span></li>
           </ul>
         </div>
       </div>
@@ -21563,6 +21830,7 @@
           </div>
           <ul class="sitemap-list">
             <li><a href="#/introduction-to-parkinsons">Wprowadzenie do choroby Parkinsona</a><span>Choroba Parkinsona prostym językiem — czym jest, objawy, etapy i pytania do lekarza.</span></li>
+            <li><a href="#/trivia">Sprawdź swoją wiedzę o chorobie Parkinsona</a><span>Osiem pytań — sprawdź, ile wiesz o chorobie Parkinsona, i naucz się czegoś po drodze.</span></li>
           </ul>
         </div>
       </div>
@@ -21619,6 +21887,7 @@
           </div>
           <ul class="sitemap-list">
             <li><a href="#/introduction-to-parkinsons">Introdução ao Parkinson</a><span>O Parkinson em linguagem simples — o que é, os sintomas, as fases e as perguntas a fazer ao seu médico.</span></li>
+            <li><a href="#/trivia">Teste os Seus Conhecimentos sobre o Parkinson</a><span>Oito perguntas — veja quanto sabe sobre o Parkinson e aprenda um pouco pelo caminho.</span></li>
           </ul>
         </div>
       </div>
@@ -21626,6 +21895,210 @@
   </section>
 
 </div><!-- /page site-map (pt) -->
+
+<div class="page" data-page="trivia">
+
+  <section class="page-hero" aria-label="Test Your Parkinson's Knowledge introduction">
+    <div class="wrap">
+      <div class="page-hero-text">
+      <div class="crumb"><a href="#/">Home</a> &middot; Test Your Parkinson's Knowledge</div>
+      <h1>Test Your Parkinson's Knowledge</h1>
+      <p>Eight questions. See how much you know — and learn a little along the way.</p>
+      </div>
+      <figure class="page-hero-photo">
+        <img src="assets/hero-walk-2026.jpg" alt="Walkers on the path at the 2026 Rhode Island Optimism Walk, Warwick City Park" width="1920" height="1280" />
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" aria-label="Parkinson's trivia quiz">
+    <div class="wrap">
+      <div class="trivia-card" data-trivia>
+        <div class="trivia-start" data-tq-start>
+          <button type="button" class="btn btn-green btn-lg" data-tq-start-btn>Start</button>
+        </div>
+        <div class="trivia-play" data-tq-play hidden>
+          <p class="trivia-progress" data-tq-progress aria-live="polite"></p>
+          <h3 class="trivia-q" data-tq-question tabindex="-1"></h3>
+          <div class="trivia-answers" data-tq-answers role="group" aria-label="Answer choices"></div>
+          <div class="trivia-feedback" data-tq-feedback aria-live="polite" hidden>
+            <p class="trivia-verdict" data-tq-verdict></p>
+            <p class="trivia-note" data-tq-note></p>
+            <button type="button" class="btn btn-green" data-tq-next>Next</button>
+          </div>
+        </div>
+        <div class="trivia-end" data-tq-end hidden>
+          <p class="trivia-score" data-tq-score tabindex="-1"></p>
+          <p class="trivia-message" data-tq-message></p>
+          <div class="trivia-end-actions">
+            <button type="button" class="btn btn-green" data-tq-again>Play Again</button>
+            <a class="btn btn-outline" href="#/introduction-to-parkinsons">Learn more</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="page-foot" aria-label="Page notes">
+    <div class="wrap">
+      <p class="fineprint">This page shares general information from American Parkinson Disease Association resources — it isn't medical advice. Questions about symptoms or treatment belong with your own doctor or neurologist.</p>
+    </div>
+  </section>
+
+</div><!-- /page trivia -->
+
+<div class="page page-es" data-page="trivia" lang="es">
+
+  <section class="page-hero" aria-label="Introducción a Pon a prueba tus conocimientos sobre el Parkinson">
+    <div class="wrap">
+      <div class="page-hero-text">
+      <div class="crumb"><a href="#/">Inicio</a> &middot; Pon a prueba tus conocimientos sobre el Parkinson</div>
+      <h1>Pon a prueba tus conocimientos sobre el Parkinson</h1>
+      <p>Ocho preguntas. Comprueba cuánto sabes — y aprende un poco por el camino.</p>
+      </div>
+      <figure class="page-hero-photo">
+        <img src="assets/hero-walk-2026.jpg" alt="Caminantes en el sendero en la Rhode Island Optimism Walk 2026, Warwick City Park" width="1920" height="1280" />
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" aria-label="Cuestionario sobre el Parkinson">
+    <div class="wrap">
+      <div class="trivia-card" data-trivia>
+        <div class="trivia-start" data-tq-start>
+          <button type="button" class="btn btn-green btn-lg" data-tq-start-btn>Empezar</button>
+        </div>
+        <div class="trivia-play" data-tq-play hidden>
+          <p class="trivia-progress" data-tq-progress aria-live="polite"></p>
+          <h3 class="trivia-q" data-tq-question tabindex="-1"></h3>
+          <div class="trivia-answers" data-tq-answers role="group" aria-label="Opciones de respuesta"></div>
+          <div class="trivia-feedback" data-tq-feedback aria-live="polite" hidden>
+            <p class="trivia-verdict" data-tq-verdict></p>
+            <p class="trivia-note" data-tq-note></p>
+            <button type="button" class="btn btn-green" data-tq-next>Siguiente</button>
+          </div>
+        </div>
+        <div class="trivia-end" data-tq-end hidden>
+          <p class="trivia-score" data-tq-score tabindex="-1"></p>
+          <p class="trivia-message" data-tq-message></p>
+          <div class="trivia-end-actions">
+            <button type="button" class="btn btn-green" data-tq-again>Jugar de nuevo</button>
+            <a class="btn btn-outline" href="#/introduction-to-parkinsons">Más información</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="page-foot" aria-label="Notas de la página">
+    <div class="wrap">
+      <p class="fineprint">Esta página comparte información general de recursos de la American Parkinson Disease Association — no es consejo médico. Las preguntas sobre síntomas o tratamiento deben dirigirse a su propio médico o neurólogo.</p>
+    </div>
+  </section>
+
+</div><!-- /page trivia (es) -->
+
+<div class="page page-pl" data-page="trivia" lang="pl">
+
+  <section class="page-hero" aria-label="Wprowadzenie do quizu Sprawdź swoją wiedzę o chorobie Parkinsona">
+    <div class="wrap">
+      <div class="page-hero-text">
+      <div class="crumb"><a href="#/">Strona główna</a> &middot; Sprawdź swoją wiedzę o chorobie Parkinsona</div>
+      <h1>Sprawdź swoją wiedzę o chorobie Parkinsona</h1>
+      <p>Osiem pytań. Sprawdź, ile wiesz — i naucz się czegoś po drodze.</p>
+      </div>
+      <figure class="page-hero-photo">
+        <img src="assets/hero-walk-2026.jpg" alt="Uczestnicy marszu na ścieżce podczas Rhode Island Optimism Walk 2026, Warwick City Park" width="1920" height="1280" />
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" aria-label="Quiz o chorobie Parkinsona">
+    <div class="wrap">
+      <div class="trivia-card" data-trivia>
+        <div class="trivia-start" data-tq-start>
+          <button type="button" class="btn btn-green btn-lg" data-tq-start-btn>Start</button>
+        </div>
+        <div class="trivia-play" data-tq-play hidden>
+          <p class="trivia-progress" data-tq-progress aria-live="polite"></p>
+          <h3 class="trivia-q" data-tq-question tabindex="-1"></h3>
+          <div class="trivia-answers" data-tq-answers role="group" aria-label="Odpowiedzi do wyboru"></div>
+          <div class="trivia-feedback" data-tq-feedback aria-live="polite" hidden>
+            <p class="trivia-verdict" data-tq-verdict></p>
+            <p class="trivia-note" data-tq-note></p>
+            <button type="button" class="btn btn-green" data-tq-next>Dalej</button>
+          </div>
+        </div>
+        <div class="trivia-end" data-tq-end hidden>
+          <p class="trivia-score" data-tq-score tabindex="-1"></p>
+          <p class="trivia-message" data-tq-message></p>
+          <div class="trivia-end-actions">
+            <button type="button" class="btn btn-green" data-tq-again>Zagraj jeszcze raz</button>
+            <a class="btn btn-outline" href="#/introduction-to-parkinsons">Dowiedz się więcej</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="page-foot" aria-label="Uwagi do strony">
+    <div class="wrap">
+      <p class="fineprint">Ta strona udostępnia ogólne informacje pochodzące z materiałów American Parkinson Disease Association — nie jest to porada medyczna. Pytania dotyczące objawów lub leczenia należy kierować do własnego lekarza lub neurologa.</p>
+    </div>
+  </section>
+
+</div><!-- /page trivia (pl) -->
+
+<div class="page page-pt" data-page="trivia" lang="pt">
+
+  <section class="page-hero" aria-label="Introdução a Teste os Seus Conhecimentos sobre o Parkinson">
+    <div class="wrap">
+      <div class="page-hero-text">
+      <div class="crumb"><a href="#/">Início</a> &middot; Teste os Seus Conhecimentos sobre o Parkinson</div>
+      <h1>Teste os Seus Conhecimentos sobre o Parkinson</h1>
+      <p>Oito perguntas. Veja quanto sabe — e aprenda um pouco pelo caminho.</p>
+      </div>
+      <figure class="page-hero-photo">
+        <img src="assets/hero-walk-2026.jpg" alt="Participantes no caminho da Rhode Island Optimism Walk 2026, Warwick City Park" width="1920" height="1280" />
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" aria-label="Questionário sobre o Parkinson">
+    <div class="wrap">
+      <div class="trivia-card" data-trivia>
+        <div class="trivia-start" data-tq-start>
+          <button type="button" class="btn btn-green btn-lg" data-tq-start-btn>Começar</button>
+        </div>
+        <div class="trivia-play" data-tq-play hidden>
+          <p class="trivia-progress" data-tq-progress aria-live="polite"></p>
+          <h3 class="trivia-q" data-tq-question tabindex="-1"></h3>
+          <div class="trivia-answers" data-tq-answers role="group" aria-label="Opções de resposta"></div>
+          <div class="trivia-feedback" data-tq-feedback aria-live="polite" hidden>
+            <p class="trivia-verdict" data-tq-verdict></p>
+            <p class="trivia-note" data-tq-note></p>
+            <button type="button" class="btn btn-green" data-tq-next>Seguinte</button>
+          </div>
+        </div>
+        <div class="trivia-end" data-tq-end hidden>
+          <p class="trivia-score" data-tq-score tabindex="-1"></p>
+          <p class="trivia-message" data-tq-message></p>
+          <div class="trivia-end-actions">
+            <button type="button" class="btn btn-green" data-tq-again>Jogar outra vez</button>
+            <a class="btn btn-outline" href="#/introduction-to-parkinsons">Saber mais</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="page-foot" aria-label="Notas da página">
+    <div class="wrap">
+      <p class="fineprint">Esta página partilha informações gerais provenientes de recursos da American Parkinson Disease Association — não constitui aconselhamento médico. Questões sobre sintomas ou tratamento devem ser colocadas ao seu próprio médico ou neurologista.</p>
+    </div>
+  </section>
+
+</div><!-- /page trivia (pt) -->
 
 </main>
 
@@ -21678,6 +22151,16 @@
     <span class="lang-sep" aria-hidden="true">|</span>
     <button type="button" class="lang-btn" data-setlang="pt" aria-pressed="false">PT</button>
   </div>
+  <div class="a11y-group">
+    <span class="a11y-label">Text size</span>
+    <div class="a11y-seg" role="group" aria-label="Text size">
+      <button type="button" class="a11y-btn" data-settext="normal" aria-pressed="true">A</button>
+      <button type="button" class="a11y-btn" data-settext="large" aria-pressed="false">A+</button>
+      <button type="button" class="a11y-btn" data-settext="xl" aria-pressed="false">A++</button>
+    </div>
+  </div>
+  <button type="button" class="a11y-btn a11y-pill" data-setcontrast aria-pressed="false">High contrast</button>
+  <button type="button" class="a11y-btn a11y-pill" data-setmotion aria-pressed="false">Calm motion</button>
 </div>
 <p class="lang-note">Translations are provided for convenience — the English version is the official text. Spot a translation error? Email us at <a href="mailto:teamgolomboski@gmail.com">teamgolomboski@gmail.com</a>.</p>
 <footer>
@@ -21757,6 +22240,16 @@
     <span class="lang-sep" aria-hidden="true">|</span>
     <button type="button" class="lang-btn" data-setlang="pt" aria-pressed="false">PT</button>
   </div>
+  <div class="a11y-group">
+    <span class="a11y-label">Tamaño del texto</span>
+    <div class="a11y-seg" role="group" aria-label="Tamaño del texto">
+      <button type="button" class="a11y-btn" data-settext="normal" aria-pressed="true">A</button>
+      <button type="button" class="a11y-btn" data-settext="large" aria-pressed="false">A+</button>
+      <button type="button" class="a11y-btn" data-settext="xl" aria-pressed="false">A++</button>
+    </div>
+  </div>
+  <button type="button" class="a11y-btn a11y-pill" data-setcontrast aria-pressed="false">Contraste alto</button>
+  <button type="button" class="a11y-btn a11y-pill" data-setmotion aria-pressed="false">Movimiento reducido</button>
 </div>
 <p class="lang-note es-chrome" lang="es">Las traducciones se proporcionan para su comodidad — la versión en inglés es el texto oficial. ¿Ve un error de traducción? Escríbanos a <a href="mailto:teamgolomboski@gmail.com">teamgolomboski@gmail.com</a>.</p>
 <footer class="es-chrome" lang="es">
@@ -21836,6 +22329,16 @@
     <span class="lang-sep" aria-hidden="true">|</span>
     <button type="button" class="lang-btn" data-setlang="pt" aria-pressed="false">PT</button>
   </div>
+  <div class="a11y-group">
+    <span class="a11y-label">Rozmiar tekstu</span>
+    <div class="a11y-seg" role="group" aria-label="Rozmiar tekstu">
+      <button type="button" class="a11y-btn" data-settext="normal" aria-pressed="true">A</button>
+      <button type="button" class="a11y-btn" data-settext="large" aria-pressed="false">A+</button>
+      <button type="button" class="a11y-btn" data-settext="xl" aria-pressed="false">A++</button>
+    </div>
+  </div>
+  <button type="button" class="a11y-btn a11y-pill" data-setcontrast aria-pressed="false">Wysoki kontrast</button>
+  <button type="button" class="a11y-btn a11y-pill" data-setmotion aria-pressed="false">Ograniczony ruch</button>
 </div>
 <p class="lang-note pl-chrome" lang="pl">Tłumaczenia są udostępniane dla wygody czytelników — oficjalnym tekstem jest wersja angielska. Zauważyłeś błąd w tłumaczeniu? Napisz do nas: <a href="mailto:teamgolomboski@gmail.com">teamgolomboski@gmail.com</a>.</p>
 <footer class="pl-chrome" lang="pl">
@@ -21916,6 +22419,16 @@
     <span class="lang-sep" aria-hidden="true">|</span>
     <button type="button" class="lang-btn" data-setlang="pt" aria-pressed="true">PT</button>
   </div>
+  <div class="a11y-group">
+    <span class="a11y-label">Tamanho do texto</span>
+    <div class="a11y-seg" role="group" aria-label="Tamanho do texto">
+      <button type="button" class="a11y-btn" data-settext="normal" aria-pressed="true">A</button>
+      <button type="button" class="a11y-btn" data-settext="large" aria-pressed="false">A+</button>
+      <button type="button" class="a11y-btn" data-settext="xl" aria-pressed="false">A++</button>
+    </div>
+  </div>
+  <button type="button" class="a11y-btn a11y-pill" data-setcontrast aria-pressed="false">Contraste elevado</button>
+  <button type="button" class="a11y-btn a11y-pill" data-setmotion aria-pressed="false">Movimento reduzido</button>
 </div>
 <p class="lang-note pt-chrome" lang="pt">As traduções são fornecidas para sua conveniência — a versão em inglês é o texto oficial. Encontrou um erro de tradução? Envie um e-mail para <a href="mailto:teamgolomboski@gmail.com">teamgolomboski@gmail.com</a>.</p>
 <footer class="pt-chrome" lang="pt">
@@ -21979,25 +22492,6 @@
     </div>
   </div>
 </footer>
-
-<!-- ============================================================
-     STICKY DONATE BAR (phones only, Dec 2, 2026) — one variant
-     per language, following the site's chrome pattern; the
-     stylesheet shows only the active language's bar, only at
-     max-width 640px, on every page/route.
-     ============================================================ -->
-<div class="sticky-donate">
-  <a class="sticky-donate-btn" href="https://www.apdaparkinson.org/community/rhode-island/ways-donate/donate/" target="_blank" rel="noopener">Donate</a>
-</div>
-<div class="sticky-donate es-chrome" lang="es">
-  <a class="sticky-donate-btn" href="https://www.apdaparkinson.org/community/rhode-island/ways-donate/donate/" target="_blank" rel="noopener">Donar</a>
-</div>
-<div class="sticky-donate pl-chrome" lang="pl">
-  <a class="sticky-donate-btn" href="https://www.apdaparkinson.org/community/rhode-island/ways-donate/donate/" target="_blank" rel="noopener">Wesprzyj</a>
-</div>
-<div class="sticky-donate pt-chrome" lang="pt">
-  <a class="sticky-donate-btn" href="https://www.apdaparkinson.org/community/rhode-island/ways-donate/donate/" target="_blank" rel="noopener">Doar</a>
-</div>
 
 <script>
   // Hash router: each .page block is one self-contained page.
@@ -22110,7 +22604,8 @@
     "press-kit": { path: "press-kit", title: "Press Kit | Team Golomboski", description: "The Team Golomboski press kit: who the team is, the numbers that back it up, and who to contact — for reporters, producers, and partners.", image: "joseph-profile.jpg" },
     "speaking": { path: "speaking", title: "Speaking | Team Golomboski", description: "Invite Joseph Golomboski to speak: caregiving and Parkinson's advocacy talks for caregiver and support groups, senior centers, healthcare and community organizations, employers, and senior living communities in Rhode Island.", image: "walk2026-joseph-speech.jpg" },
     "awareness-month": { path: "awareness-month", title: "April Is Parkinson's Awareness Month in Rhode Island | Team Golomboski", description: "Every April, the Rhode Island General Assembly proclaims Parkinson's Awareness Month — in both chambers. Read the resolutions, watch the floor remarks, and see how Team Golomboski shows up all month long.", image: "hero-standstrong-team.jpg" },
-    "site-map": { path: "site-map", title: "Site Map | Team Golomboski", description: "Every page on the Team Golomboski site in one place: our story, events, photo galleries, and recommended reading for Rhode Island Parkinson's families.", image: "hero-walk-2026.jpg" }
+    "site-map": { path: "site-map", title: "Site Map | Team Golomboski", description: "Every page on the Team Golomboski site in one place: our story, events, photo galleries, and recommended reading for Rhode Island Parkinson's families.", image: "hero-walk-2026.jpg" },
+    "trivia": { path: "trivia", title: "Test Your Parkinson's Knowledge | Team Golomboski", description: "Test your Parkinson's knowledge: an 8-question quiz from Team Golomboski, built from APDA facts — how many people live with Parkinson's, the main motor signs, young onset, and more.", image: "hero-walk-2026.jpg" }
   };
   (function () {
     var TITLES = {
@@ -22138,7 +22633,8 @@
       "press-kit": "Press Kit | Team Golomboski",
       "speaking": "Speaking | Team Golomboski",
       "awareness-month": "April Is Parkinson's Awareness Month in Rhode Island | Team Golomboski",
-      "site-map": "Site Map | Team Golomboski"
+      "site-map": "Site Map | Team Golomboski",
+      "trivia": "Test Your Parkinson's Knowledge | Team Golomboski"
     };
     function parseHash() {
       var parts = window.location.hash.split("#");
@@ -22480,7 +22976,7 @@
       applyFinder();
       var results = document.getElementById("finderResults");
       if (results && results.scrollIntoView) {
-        var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        var reduce = (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) || document.documentElement.classList.contains("tg-motion");
         try { results.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" }); }
         catch (e) { results.scrollIntoView(); }
       }
@@ -22588,6 +23084,9 @@
         for (var r = 0; r < records.length; r++) {
           if (!records[r].isIntersecting) { continue; }
           observer.disconnect(); // once per page view — never repeats
+          // Calm motion (language bar): leave the static final
+          // values exactly as they stand in the markup.
+          if (document.documentElement.classList.contains("tg-motion")) { return; }
           stats.forEach(function (stat, idx) {
             if (stat.animate) {
               stat.animate(
@@ -23185,11 +23684,15 @@
 
 <script>
   // Year filmstrip (Nov 10, 2026). Honors
-  // prefers-reduced-motion: the filmstrip scrolls only by hand.
+  // prefers-reduced-motion and the Calm motion setting in the
+  // language bar (the tg-motion class on <html>, which itself
+  // defaults on for reduced-motion systems): while either is
+  // in force the filmstrip scrolls only by hand. The auto-scroll
+  // loop stays alive and checks the class on every frame, so
+  // toggling Calm motion off resumes the scroll and toggling
+  // it on stops the strip where it sits.
   // No tracking, no third-party scripts.
   (function () {
-    var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
     // --- Year filmstrip: slow auto-scroll, seamless loop ---
     // Pauses on hover; pauses while touched/swiped and for a few
     // seconds after; a tap toggles a held pause (tap again to
@@ -23197,7 +23700,7 @@
     // With reduced motion there is no auto-scroll at all — the
     // strip is a plain swipe/scroll row.
     var strip = document.getElementById("yearFilmstrip");
-    if (strip && !reduceMotion) {
+    if (strip) {
       var set = strip.querySelector(".filmstrip-set");
       if (set) {
         var hoverPause = false;
@@ -23235,7 +23738,7 @@
           if (last === null) { last = ts; }
           var dt = Math.min(64, ts - last);
           last = ts;
-          if (!document.hidden && stripInView && !hoverPause && !tapPause && Date.now() >= resumeAt) {
+          if (!document.hidden && stripInView && !hoverPause && !tapPause && Date.now() >= resumeAt && !document.documentElement.classList.contains("tg-motion")) {
             var setWidth = set.offsetWidth;
             if (setWidth > 0) {
               strip.scrollLeft += dt * 0.03;
@@ -23382,7 +23885,8 @@
       "introduction-to-parkinsons": "Introducción al Parkinson | Team Golomboski",
       "galleries": "Galerías de fotos | Team Golomboski",
       "pd-resources/reading": "Lecturas recomendadas | Team Golomboski",
-      "site-map": "Mapa del sitio | Team Golomboski"
+      "site-map": "Mapa del sitio | Team Golomboski",
+      "trivia": "Pon a prueba tus conocimientos sobre el Parkinson | Team Golomboski"
     };
 
     var TITLES_PL = {
@@ -23398,7 +23902,8 @@
       "introduction-to-parkinsons": "Wprowadzenie do choroby Parkinsona | Team Golomboski",
       "galleries": "Galerie zdjęć | Team Golomboski",
       "pd-resources/reading": "Polecane lektury | Team Golomboski",
-      "site-map": "Mapa strony | Team Golomboski"
+      "site-map": "Mapa strony | Team Golomboski",
+      "trivia": "Sprawdź swoją wiedzę o chorobie Parkinsona | Team Golomboski"
     };
 
     var TITLES_PT = {
@@ -23414,19 +23919,20 @@
       "introduction-to-parkinsons": "Introdução ao Parkinson | Team Golomboski",
       "galleries": "Galerias de Fotos | Team Golomboski",
       "pd-resources/reading": "Leituras Recomendadas | Team Golomboski",
-      "site-map": "Mapa do Site | Team Golomboski"
+      "site-map": "Mapa do Site | Team Golomboski",
+      "trivia": "Teste os Seus Conhecimentos sobre o Parkinson | Team Golomboski"
     };
 
     // Routes that carry a full Spanish page twin (.page-es). The
     // galleries route is deliberately absent: only its chrome is
     // swapped, its (English) page stays on screen in ES mode.
-    var ES_PAGE_ROUTES = ["home", "our-story", "joseph-and-alicia", "impact", "events", "rock-the-resort", "media", "in-the-news", "videos", "pd-resources/reading", "introduction-to-parkinsons", "site-map"];
+    var ES_PAGE_ROUTES = ["home", "our-story", "joseph-and-alicia", "impact", "events", "rock-the-resort", "media", "in-the-news", "videos", "pd-resources/reading", "introduction-to-parkinsons", "site-map", "trivia"];
     // Routes that carry a full Polish page twin (.page-pl) — the
     // same 12 routes as Spanish Phase 1.
-    var PL_PAGE_ROUTES = ["home", "our-story", "joseph-and-alicia", "impact", "events", "rock-the-resort", "media", "in-the-news", "videos", "pd-resources/reading", "introduction-to-parkinsons", "site-map"];
+    var PL_PAGE_ROUTES = ["home", "our-story", "joseph-and-alicia", "impact", "events", "rock-the-resort", "media", "in-the-news", "videos", "pd-resources/reading", "introduction-to-parkinsons", "site-map", "trivia"];
     // Routes that carry a full Portuguese page twin (.page-pt) —
     // the same 12 routes as Spanish and Polish Phase 1.
-    var PT_PAGE_ROUTES = ["home", "our-story", "joseph-and-alicia", "impact", "events", "rock-the-resort", "media", "in-the-news", "videos", "pd-resources/reading", "introduction-to-parkinsons", "site-map"];
+    var PT_PAGE_ROUTES = ["home", "our-story", "joseph-and-alicia", "impact", "events", "rock-the-resort", "media", "in-the-news", "videos", "pd-resources/reading", "introduction-to-parkinsons", "site-map", "trivia"];
     function syncTwinClass() {
       document.body.classList.toggle("has-es-page", ES_PAGE_ROUTES.indexOf(currentRoute()) !== -1);
       document.body.classList.toggle("has-pl-page", PL_PAGE_ROUTES.indexOf(currentRoute()) !== -1);
@@ -24203,6 +24709,473 @@
     })();
 
     applyLang(lang, false);
+  })();
+</script>
+
+<script>
+  // ================================================================
+  // ACCESSIBILITY CONTROLS — the Text size / High contrast /
+  // Calm motion buttons in the language bar (one set per language
+  // chrome; only the active language's bar is on screen). State
+  // lives on <html> classes, applied before first paint by the
+  // head script; this script wires every copy of the buttons,
+  // keeps their aria-pressed in step, and persists each choice
+  // on its own localStorage key — independent of tg-lang and of
+  // each other, so changing language never resets a setting and
+  // changing a setting never resets the language.
+  // ================================================================
+  (function () {
+    var root = document.documentElement;
+    function store(key, value) {
+      try { window.localStorage.setItem(key, value); } catch (e) { /* session-only */ }
+    }
+    function sync() {
+      var text = root.classList.contains("tg-text-xl") ? "xl" : root.classList.contains("tg-text-lg") ? "large" : "normal";
+      var btns = document.querySelectorAll("[data-settext]");
+      for (var i = 0; i < btns.length; i++) {
+        btns[i].setAttribute("aria-pressed", btns[i].getAttribute("data-settext") === text ? "true" : "false");
+      }
+      var contrast = root.classList.contains("tg-contrast");
+      var cbtns = document.querySelectorAll("[data-setcontrast]");
+      for (var j = 0; j < cbtns.length; j++) { cbtns[j].setAttribute("aria-pressed", contrast ? "true" : "false"); }
+      var motion = root.classList.contains("tg-motion");
+      var mbtns = document.querySelectorAll("[data-setmotion]");
+      for (var k = 0; k < mbtns.length; k++) { mbtns[k].setAttribute("aria-pressed", motion ? "true" : "false"); }
+    }
+    var textBtns = document.querySelectorAll("[data-settext]");
+    for (var i = 0; i < textBtns.length; i++) {
+      textBtns[i].addEventListener("click", function () {
+        var next = this.getAttribute("data-settext");
+        root.classList.toggle("tg-text-lg", next === "large");
+        root.classList.toggle("tg-text-xl", next === "xl");
+        store("tg-text", next);
+        sync();
+      });
+    }
+    var contrastBtns = document.querySelectorAll("[data-setcontrast]");
+    for (var j = 0; j < contrastBtns.length; j++) {
+      contrastBtns[j].addEventListener("click", function () {
+        var on = !root.classList.contains("tg-contrast");
+        root.classList.toggle("tg-contrast", on);
+        store("tg-contrast", on ? "on" : "off");
+        sync();
+      });
+    }
+    var motionBtns = document.querySelectorAll("[data-setmotion]");
+    for (var k = 0; k < motionBtns.length; k++) {
+      motionBtns[k].addEventListener("click", function () {
+        var on = !root.classList.contains("tg-motion");
+        root.classList.toggle("tg-motion", on);
+        store("tg-motion", on ? "on" : "off");
+        sync();
+      });
+    }
+    sync();
+  })();
+</script>
+
+<script>
+  // ================================================================
+  // PARKINSON'S TRIVIA QUIZ (#/trivia) — one question at a time,
+  // immediate right/wrong feedback with the fact's one-line note,
+  // then the score out of 8. All four language twins carry the
+  // same widget; each card reads its language from its page
+  // twin. Every fact comes from APDA material already on the
+  // site (the Introduction to Parkinson's page). The quiz uses
+  // no animations, so it sits comfortably with Calm motion, and
+  // its type is rem-based, so it follows the Text size setting.
+  // ================================================================
+  (function () {
+    var DATA = {
+      en: {
+        progress: "Question {n} of 8",
+        correct: "Correct!",
+        wrong: "Not quite.",
+        finish: "See My Score",
+        scoreLine: "You scored {s} out of 8.",
+        msgTop: "Outstanding — you really know Parkinson's.",
+        msgMid: "Well done — a strong score.",
+        msgLow: "Good start — now you know more than when you began.",
+        questions: [
+          { q: "About how many people in the United States are living with Parkinson's?", options: ["About 100,000", "Nearly 1 million", "About 10,000", "About 50,000"], answer: 1, note: "Nearly 1 million people in the U.S. — and more than 10 million worldwide." },
+          { q: "In the U.S., someone is diagnosed with Parkinson's about every…", options: ["hour", "day", "6 minutes", "week"], answer: 2, note: "About 90,000 people are diagnosed every year." },
+          { q: "Parkinson's is the ___ most common neurodegenerative disease.", options: ["First", "Second", "Fifth", "Tenth"], answer: 1, note: "Second only to Alzheimer's disease." },
+          { q: "Which of these is one of the main motor signs of Parkinson's?", options: ["Memory loss", "Tremor", "Hair loss", "Skin rash"], answer: 1, note: "The four main motor signs are tremor, slowness of movement, stiffness, and balance problems." },
+          { q: "\"Young onset\" Parkinson's means being diagnosed between the ages of…", options: ["60 and 70", "5 and 15", "80 and 90", "21 and 50"], answer: 3, note: "About 1 in 10 people diagnosed is under 50. Joseph Golomboski Sr. was diagnosed at 44." },
+          { q: "True or false: Parkinson's is directly inherited in most cases.", options: ["False", "True"], answer: 0, note: "Only about 10%–15% of cases involve an inherited gene mutation." },
+          { q: "True or false: Regular exercise can help people with Parkinson's manage their symptoms.", options: ["True", "False"], answer: 0, note: "Exercise is one of the most powerful tools there is — APDA Rhode Island runs free programs across the state." },
+          { q: "Parkinson's Awareness Month is…", options: ["October", "June", "April", "November"], answer: 2, note: "April — and April 11 is World Parkinson's Day." }
+        ]
+      },
+      es: {
+        progress: "Pregunta {n} de 8",
+        correct: "¡Correcto!",
+        wrong: "No exactamente.",
+        finish: "Ver mi puntuación",
+        scoreLine: "Tu puntuación: {s} de 8.",
+        msgTop: "Sobresaliente — realmente conoces el Parkinson.",
+        msgMid: "Bien hecho — una puntuación sólida.",
+        msgLow: "Buen comienzo — ahora sabes más que cuando empezaste.",
+        questions: [
+          { q: "¿Aproximadamente cuántas personas en los Estados Unidos viven con Parkinson?", options: ["Unas 100,000", "Casi 1 millón", "Unas 10,000", "Unas 50,000"], answer: 1, note: "Casi 1 millón de personas en los EE. UU. — y más de 10 millones en todo el mundo." },
+          { q: "En los EE. UU., alguien es diagnosticado con Parkinson aproximadamente cada…", options: ["hora", "día", "6 minutos", "semana"], answer: 2, note: "Unas 90,000 personas son diagnosticadas cada año." },
+          { q: "El Parkinson es la ___ enfermedad neurodegenerativa más común.", options: ["primera", "segunda", "quinta", "décima"], answer: 1, note: "Segunda solo por detrás de la enfermedad de Alzheimer." },
+          { q: "¿Cuál de estos es uno de los principales signos motores del Parkinson?", options: ["Pérdida de memoria", "Temblor", "Caída del cabello", "Erupción cutánea"], answer: 1, note: "Los cuatro principales signos motores son temblor, lentitud de movimiento, rigidez y problemas de equilibrio." },
+          { q: "El Parkinson de «inicio temprano» significa ser diagnosticado entre los…", options: ["60 y 70 años", "5 y 15 años", "80 y 90 años", "21 y 50 años"], answer: 3, note: "Aproximadamente 1 de cada 10 personas diagnosticadas tiene menos de 50 años. Joseph Golomboski Sr. fue diagnosticado a los 44." },
+          { q: "Verdadero o falso: el Parkinson se hereda directamente en la mayoría de los casos.", options: ["Falso", "Verdadero"], answer: 0, note: "Solo alrededor del 10%–15% de los casos implican una mutación genética heredada." },
+          { q: "Verdadero o falso: el ejercicio regular puede ayudar a las personas con Parkinson a manejar sus síntomas.", options: ["Verdadero", "Falso"], answer: 0, note: "El ejercicio es una de las herramientas más poderosas que existen — APDA Rhode Island ofrece programas gratuitos en todo el estado." },
+          { q: "El Mes de Concientización sobre el Parkinson es…", options: ["octubre", "junio", "abril", "noviembre"], answer: 2, note: "Abril — y el 11 de abril es el Día Mundial del Parkinson." }
+        ]
+      },
+      pl: {
+        progress: "Pytanie {n} z 8",
+        correct: "Dobrze!",
+        wrong: "Niezupełnie.",
+        finish: "Zobacz mój wynik",
+        scoreLine: "Twój wynik: {s} z 8.",
+        msgTop: "Doskonale — naprawdę znasz chorobę Parkinsona.",
+        msgMid: "Dobra robota — solidny wynik.",
+        msgLow: "Dobry początek — teraz wiesz więcej niż na starcie.",
+        questions: [
+          { q: "Ile mniej więcej osób w Stanach Zjednoczonych żyje z chorobą Parkinsona?", options: ["Około 100,000", "Prawie 1 milion", "Około 10,000", "Około 50,000"], answer: 1, note: "Prawie 1 milion osób w USA — i ponad 10 milionów na całym świecie." },
+          { q: "W USA chorobę Parkinsona diagnozuje się u kogoś mniej więcej co…", options: ["godzinę", "dzień", "6 minut", "tydzień"], answer: 2, note: "Każdego roku diagnozuje się około 90,000 osób." },
+          { q: "Choroba Parkinsona to ___ pod względem częstości występowania choroba neurodegeneracyjna.", options: ["pierwsza", "druga", "piąta", "dziesiąta"], answer: 1, note: "Druga — zaraz po chorobie Alzheimera." },
+          { q: "Który z poniższych jest jednym z głównych objawów ruchowych choroby Parkinsona?", options: ["Utrata pamięci", "Drżenie", "Wypadanie włosów", "Wysypka skórna"], answer: 1, note: "Cztery główne objawy ruchowe to drżenie, spowolnienie ruchów, sztywność i problemy z równowagą." },
+          { q: "Choroba Parkinsona o «młodym początku» oznacza diagnozę w wieku…", options: ["60–70 lat", "5–15 lat", "80–90 lat", "21–50 lat"], answer: 3, note: "Mniej więcej 1 na 10 zdiagnozowanych osób ma mniej niż 50 lat. Joseph Golomboski Sr. został zdiagnozowany w wieku 44 lat." },
+          { q: "Prawda czy fałsz: choroba Parkinsona jest w większości przypadków dziedziczona bezpośrednio.", options: ["Fałsz", "Prawda"], answer: 0, note: "Tylko około 10%–15% przypadków wiąże się z odziedziczoną mutacją genu." },
+          { q: "Prawda czy fałsz: regularne ćwiczenia mogą pomóc osobom z chorobą Parkinsona radzić sobie z objawami.", options: ["Prawda", "Fałsz"], answer: 0, note: "Ćwiczenia to jedno z najskuteczniejszych narzędzi — APDA Rhode Island prowadzi bezpłatne programy w całym stanie." },
+          { q: "Miesiąc Świadomości Choroby Parkinsona to…", options: ["październik", "czerwiec", "kwiecień", "listopad"], answer: 2, note: "Kwiecień — a 11 kwietnia obchodzimy Światowy Dzień Choroby Parkinsona." }
+        ]
+      },
+      pt: {
+        progress: "Pergunta {n} de 8",
+        correct: "Correto!",
+        wrong: "Não foi desta vez.",
+        finish: "Ver a minha pontuação",
+        scoreLine: "A sua pontuação: {s} de 8.",
+        msgTop: "Excelente — conhece mesmo o Parkinson.",
+        msgMid: "Muito bem — uma pontuação sólida.",
+        msgLow: "Bom começo — agora sabe mais do que quando começou.",
+        questions: [
+          { q: "Aproximadamente quantas pessoas nos Estados Unidos vivem com Parkinson?", options: ["Cerca de 100 000", "Quase 1 milhão", "Cerca de 10 000", "Cerca de 50 000"], answer: 1, note: "Quase 1 milhão de pessoas nos EUA — e mais de 10 milhões em todo o mundo." },
+          { q: "Nos EUA, alguém é diagnosticado com Parkinson aproximadamente a cada…", options: ["hora", "dia", "6 minutos", "semana"], answer: 2, note: "Cerca de 90 000 pessoas são diagnosticadas todos os anos." },
+          { q: "O Parkinson é a ___ doença neurodegenerativa mais comum.", options: ["primeira", "segunda", "quinta", "décima"], answer: 1, note: "Segunda, apenas atrás da doença de Alzheimer." },
+          { q: "Qual destes é um dos principais sinais motores do Parkinson?", options: ["Perda de memória", "Tremor", "Queda de cabelo", "Erupção cutânea"], answer: 1, note: "Os quatro principais sinais motores são tremor, lentidão de movimentos, rigidez e problemas de equilíbrio." },
+          { q: "Parkinson de «início jovem» significa ser diagnosticado entre os…", options: ["60 e 70 anos", "5 e 15 anos", "80 e 90 anos", "21 e 50 anos"], answer: 3, note: "Cerca de 1 em cada 10 pessoas diagnosticadas tem menos de 50 anos. Joseph Golomboski Sr. foi diagnosticado aos 44." },
+          { q: "Verdadeiro ou falso: o Parkinson é herdado diretamente na maioria dos casos.", options: ["Falso", "Verdadeiro"], answer: 0, note: "Apenas cerca de 10%–15% dos casos envolvem uma mutação genética herdada." },
+          { q: "Verdadeiro ou falso: o exercício regular pode ajudar as pessoas com Parkinson a gerir os seus sintomas.", options: ["Verdadeiro", "Falso"], answer: 0, note: "O exercício é uma das ferramentas mais poderosas que existem — a APDA Rhode Island realiza programas gratuitos em todo o estado." },
+          { q: "O Mês de Sensibilização para o Parkinson é…", options: ["outubro", "junho", "abril", "novembro"], answer: 2, note: "Abril — e 11 de abril é o Dia Mundial do Parkinson." }
+        ]
+      }
+    };
+    function langOf(card) {
+      var page = card;
+      while (page && !(page.classList && page.classList.contains("page"))) { page = page.parentNode; }
+      if (page) {
+        if (page.classList.contains("page-es")) { return "es"; }
+        if (page.classList.contains("page-pl")) { return "pl"; }
+        if (page.classList.contains("page-pt")) { return "pt"; }
+      }
+      return "en";
+    }
+    var cards = document.querySelectorAll("[data-trivia]");
+    for (var c = 0; c < cards.length; c++) {
+      (function (card) {
+        var S = DATA[langOf(card)];
+        var startPanel = card.querySelector("[data-tq-start]");
+        var playPanel = card.querySelector("[data-tq-play]");
+        var endPanel = card.querySelector("[data-tq-end]");
+        var startBtn = card.querySelector("[data-tq-start-btn]");
+        var progressEl = card.querySelector("[data-tq-progress]");
+        var questionEl = card.querySelector("[data-tq-question]");
+        var answersEl = card.querySelector("[data-tq-answers]");
+        var feedbackEl = card.querySelector("[data-tq-feedback]");
+        var verdictEl = card.querySelector("[data-tq-verdict]");
+        var noteEl = card.querySelector("[data-tq-note]");
+        var nextBtn = card.querySelector("[data-tq-next]");
+        var scoreEl = card.querySelector("[data-tq-score]");
+        var messageEl = card.querySelector("[data-tq-message]");
+        var againBtn = card.querySelector("[data-tq-again]");
+        if (!startBtn || !nextBtn || !againBtn) { return; }
+        var nextLabel = nextBtn.textContent;
+        var idx = 0;
+        var score = 0;
+        var answered = false;
+        function renderQuestion(focusIt) {
+          var item = S.questions[idx];
+          answered = false;
+          progressEl.textContent = S.progress.replace("{n}", String(idx + 1));
+          questionEl.textContent = item.q;
+          answersEl.innerHTML = "";
+          for (var i = 0; i < item.options.length; i++) {
+            (function (choice) {
+              var b = document.createElement("button");
+              b.type = "button";
+              b.className = "trivia-answer";
+              b.textContent = item.options[choice];
+              b.addEventListener("click", function () { answer(choice, b); });
+              answersEl.appendChild(b);
+            })(i);
+          }
+          feedbackEl.hidden = true;
+          nextBtn.textContent = idx === S.questions.length - 1 ? S.finish : nextLabel;
+          if (focusIt) { questionEl.focus(); }
+        }
+        function mark(btn, glyph) {
+          var m = document.createElement("span");
+          m.className = "trivia-mark";
+          m.setAttribute("aria-hidden", "true");
+          m.textContent = glyph;
+          btn.appendChild(m);
+        }
+        function answer(choice, btn) {
+          if (answered) { return; }
+          answered = true;
+          var item = S.questions[idx];
+          var buttons = answersEl.querySelectorAll(".trivia-answer");
+          for (var i = 0; i < buttons.length; i++) {
+            buttons[i].disabled = true;
+            if (i === item.answer) {
+              buttons[i].classList.add("is-correct");
+              mark(buttons[i], "✓");
+            }
+          }
+          var right = choice === item.answer;
+          if (right) { score++; }
+          else {
+            btn.classList.add("is-wrong");
+            mark(btn, "✗");
+          }
+          verdictEl.textContent = right ? S.correct : S.wrong;
+          noteEl.textContent = item.note;
+          feedbackEl.hidden = false;
+          nextBtn.focus();
+        }
+        function showEnd() {
+          playPanel.hidden = true;
+          endPanel.hidden = false;
+          scoreEl.textContent = S.scoreLine.replace("{s}", String(score));
+          messageEl.textContent = score >= 7 ? S.msgTop : score >= 4 ? S.msgMid : S.msgLow;
+          scoreEl.focus();
+        }
+        startBtn.addEventListener("click", function () {
+          idx = 0;
+          score = 0;
+          startPanel.hidden = true;
+          endPanel.hidden = true;
+          playPanel.hidden = false;
+          renderQuestion(true);
+        });
+        nextBtn.addEventListener("click", function () {
+          idx++;
+          if (idx >= S.questions.length) { showEnd(); }
+          else { renderQuestion(true); }
+        });
+        againBtn.addEventListener("click", function () {
+          idx = 0;
+          score = 0;
+          endPanel.hidden = true;
+          playPanel.hidden = true;
+          startPanel.hidden = false;
+          startBtn.focus();
+        });
+      })(cards[c]);
+    }
+  })();
+</script>
+
+<script>
+  // ================================================================
+  // EVENTS PAGE CARD ACTIONS — a small, quiet row of text links
+  // at the foot of every Events-page card (never the homepage's
+  // cards), built entirely from what each card itself prints —
+  // its data attributes, date block, place line and title — so
+  // no date, time, place, or address is ever invented:
+  //  - Add to Calendar: upcoming cards with a real date, in the
+  //    site's Rock the Resort pattern — a Google Calendar
+  //    template link plus an Apple/Outlook .ics, as an all-day
+  //    save-the-date (no start time is published for these
+  //    events). Cards that already carry that line (Rock the
+  //    Resort II) keep theirs untouched; date-TBA cards and
+  //    past events get no calendar action.
+  //  - Get Directions: upcoming cards whose place line names a
+  //    real place; online events are skipped. The query is the
+  //    card's own place line (in the fuller form the same card
+  //    prints for its Rock the Resort calendar link).
+  //  - Share: every card, upcoming and past — the footer Share
+  //    This Page mechanism aimed at the event: the event's own
+  //    title and its page's pretty URL (the concert's own page
+  //    for the Rock the Resort cards), through the native share
+  //    sheet where the browser offers one, otherwise a small
+  //    menu with the same five channels as the footer's.
+  // ================================================================
+  (function () {
+    var STR = {
+      en: { cal: "Add to Calendar", google: "Google Calendar", ics: "Apple / Outlook (.ics)", dir: "Get Directions", share: "Share", menuLabel: "Share this event", email: "Email", sms: "Text" },
+      es: { cal: "Añadir al calendario", google: "Google Calendar", ics: "Apple / Outlook (.ics)", dir: "Cómo llegar", share: "Compartir", menuLabel: "Compartir este evento", email: "Correo electrónico", sms: "Mensaje de texto" },
+      pl: { cal: "Dodaj do kalendarza", google: "Kalendarz Google", ics: "Apple / Outlook (.ics)", dir: "Wskazówki dojazdu", share: "Udostępnij", menuLabel: "Udostępnij to wydarzenie", email: "E-mail", sms: "Wiadomość tekstowa" },
+      pt: { cal: "Adicionar ao calendário", google: "Google Calendar", ics: "Apple / Outlook (.ics)", dir: "Direções", share: "Partilhar", menuLabel: "Partilhar este evento", email: "E-mail", sms: "Mensagem de texto" }
+    };
+    var MONTHS = { january: 1, february: 2, march: 3, april: 4, may: 5, june: 6, july: 7, august: 8, september: 9, october: 10, november: 11, december: 12 };
+    var ICS_FILES = {
+      "20261201": "assets/giving-tuesday.ics",
+      "20261205": "assets/apponaug-winterfest.ics",
+      "20270312": "assets/magic-of-hope-gala.ics"
+    };
+    var PLACES = {
+      "The Last Resort": "The Last Resort, Smithfield, RI",
+      "Omni Providence": "Omni Providence, 1 West Exchange Street, Providence, RI",
+      "Apponaug Village, Warwick": "Apponaug Village, Warwick, RI"
+    };
+    function pad(n) { return (n < 10 ? "0" : "") + n; }
+    function clean(el) { return el ? el.textContent.replace(/\s+/g, " ").replace(/^\s+|\s+$/g, "") : ""; }
+    var pages = document.querySelectorAll('[data-page="events"]');
+    for (var p = 0; p < pages.length; p++) {
+      (function (page) {
+        var lang = page.classList.contains("page-es") ? "es" : page.classList.contains("page-pl") ? "pl" : page.classList.contains("page-pt") ? "pt" : "en";
+        var S = STR[lang];
+        var cards = page.querySelectorAll(".event-card");
+        for (var c = 0; c < cards.length; c++) {
+          (function (card) {
+            var body = card.querySelector(".event-body");
+            if (!body) { return; }
+            var title = clean(card.querySelector("h3"));
+            var status = card.getAttribute("data-event-status");
+            var monthName = card.getAttribute("data-event-month");
+            var where = clean(card.querySelector(".where"));
+            var place = PLACES[where] || where;
+            var online = !where || /^(online|en línea)$/i.test(where);
+            var dateStr = null, nextStr = null;
+            if (status === "upcoming" && monthName && MONTHS[monthName]) {
+              var dayM = clean(card.querySelector(".mo")).match(/\d+/);
+              var yrM = clean(card.querySelector(".yr")).match(/\d{4}/);
+              if (dayM && yrM) {
+                var y = parseInt(yrM[0], 10), m = MONTHS[monthName], d = parseInt(dayM[0], 10);
+                dateStr = String(y) + pad(m) + pad(d);
+                var nd = new Date(Date.UTC(y, m - 1, d + 1));
+                nextStr = String(nd.getUTCFullYear()) + pad(nd.getUTCMonth() + 1) + pad(nd.getUTCDate());
+              }
+            }
+            var hasCalLine = !!card.querySelector('a[href*="calendar.google.com"], a[href$=".ics"]');
+            var parts = [];
+            if (dateStr && !hasCalLine) {
+              var calSpan = document.createElement("span");
+              calSpan.appendChild(document.createTextNode(S.cal + ": "));
+              var g = document.createElement("a");
+              g.className = "more-link";
+              g.target = "_blank";
+              g.rel = "noopener";
+              var gUrl = "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + encodeURIComponent(title) + "&dates=" + dateStr + "/" + nextStr + "&details=" + encodeURIComponent("Event page: https://teamgolomboski.com/#/events");
+              if (!online) { gUrl += "&location=" + encodeURIComponent(place); }
+              g.href = gUrl;
+              g.textContent = S.google;
+              calSpan.appendChild(g);
+              if (ICS_FILES[dateStr]) {
+                calSpan.appendChild(document.createTextNode(" · "));
+                var ia = document.createElement("a");
+                ia.className = "more-link";
+                ia.href = ICS_FILES[dateStr];
+                ia.textContent = S.ics;
+                calSpan.appendChild(ia);
+              }
+              parts.push(calSpan);
+            }
+            if (status === "upcoming" && !online) {
+              var da = document.createElement("a");
+              da.className = "more-link";
+              da.href = "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(place);
+              da.target = "_blank";
+              da.rel = "noopener";
+              da.textContent = S.dir;
+              parts.push(da);
+            }
+            var sBtn = document.createElement("button");
+            sBtn.type = "button";
+            sBtn.className = "event-share-btn";
+            sBtn.setAttribute("aria-haspopup", "menu");
+            sBtn.setAttribute("aria-expanded", "false");
+            sBtn.textContent = S.share;
+            parts.push(sBtn);
+            var row = document.createElement("p");
+            row.className = "event-actions";
+            for (var i = 0; i < parts.length; i++) {
+              if (i > 0) {
+                var sep = document.createElement("span");
+                sep.className = "event-actions-sep";
+                sep.setAttribute("aria-hidden", "true");
+                sep.textContent = "·";
+                row.appendChild(sep);
+              }
+              row.appendChild(parts[i]);
+            }
+            body.appendChild(row);
+            // Share menu — the footer's five channels, rebuilt
+            // from this event's title and page URL at open time.
+            var isConcertPage = title.indexOf("Rock the Resort") !== -1;
+            var sharePageUrl = "https://teamgolomboski.com/" + (isConcertPage ? "rock-the-resort" : "events");
+            var menu = document.createElement("div");
+            menu.className = "event-share-menu";
+            menu.setAttribute("role", "menu");
+            menu.setAttribute("aria-label", S.menuLabel);
+            menu.hidden = true;
+            var channels = [["facebook", "Facebook"], ["x", "X"], ["linkedin", "LinkedIn"], ["email", S.email], ["sms", S.sms]];
+            for (var k = 0; k < channels.length; k++) {
+              var a = document.createElement("a");
+              a.setAttribute("role", "menuitem");
+              a.setAttribute("data-share", channels[k][0]);
+              a.href = "#";
+              if (channels[k][0] === "facebook" || channels[k][0] === "x" || channels[k][0] === "linkedin") {
+                a.target = "_blank";
+                a.rel = "noopener";
+              }
+              a.textContent = channels[k][1];
+              menu.appendChild(a);
+            }
+            body.appendChild(menu);
+            function buildLinks() {
+              var url = encodeURIComponent(sharePageUrl);
+              var ttl = encodeURIComponent(title);
+              var links = menu.querySelectorAll("a[data-share]");
+              for (var n = 0; n < links.length; n++) {
+                var kind = links[n].getAttribute("data-share");
+                if (kind === "facebook") { links[n].href = "https://www.facebook.com/sharer/sharer.php?u=" + url; }
+                else if (kind === "x") { links[n].href = "https://twitter.com/intent/tweet?url=" + url + "&text=" + ttl; }
+                else if (kind === "linkedin") { links[n].href = "https://www.linkedin.com/sharing/share-offsite/?url=" + url; }
+                else if (kind === "email") { links[n].href = "mailto:?subject=" + ttl + "&body=" + url; }
+                else if (kind === "sms") { links[n].href = "sms:?&body=" + url; }
+              }
+            }
+            function closeMenu() {
+              menu.hidden = true;
+              sBtn.setAttribute("aria-expanded", "false");
+            }
+            sBtn.addEventListener("click", function (event) {
+              event.stopPropagation();
+              if (navigator.share) {
+                navigator.share({ title: title, url: sharePageUrl }).catch(function () {});
+                return;
+              }
+              if (menu.hidden) { buildLinks(); menu.hidden = false; sBtn.setAttribute("aria-expanded", "true"); }
+              else { closeMenu(); }
+            });
+            menu.addEventListener("click", function (event) {
+              event.stopPropagation();
+              buildLinks();
+              closeMenu();
+            });
+            document.addEventListener("click", function () {
+              if (!menu.hidden) { closeMenu(); }
+            });
+            document.addEventListener("keydown", function (event) {
+              if ((event.key === "Escape" || event.key === "Esc") && !menu.hidden) {
+                closeMenu();
+                sBtn.focus();
+              }
+            });
+          })(cards[c]);
+        }
+      })(pages[p]);
+    }
   })();
 </script>
 </body>
