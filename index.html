@@ -3439,6 +3439,42 @@
   .face-card-body p{margin:0;color:#33475c;line-height:1.55}
   .faces-close{max-width:820px;font-size:1.05rem;line-height:1.65;margin:30px 0 0}
 </style>
+<style>
+  /* ==========================================================
+     HOLIDAY COVER (Dec 6, 2026) — for the holidays the home
+     hero photo itself is Warwick City Hall in Apponaug with
+     snow in the air (assets/christmas-city-hall.jpg), with a
+     two-line seasonal greeting above the headline on all four
+     language home twins. Everything else about the hero —
+     headline, founded line, buttons, navy overlay — is the
+     standard hero. To end the season: restore
+     hero-walk-2026.jpg on the four hero imgs, drop the
+     .hero-greeting lines, and delete this block.
+     Crop: on wide frames the photo's clock tower sits in its
+     upper half, so the cover crop is anchored high (16%) to
+     keep both clock faces in frame; on phones the frame is
+     near-square, the full height shows, and the horizontal
+     crop is centered so the tower and both clocks stay in.
+     ========================================================== */
+  .hero img.hero-bg-seasonal{object-position:50% 16%}
+  /* The greeting takes the hero's own type treatments: the
+     title matches the h1 headline (Archivo 900 at the h1
+     scale, in the site's dark-ground eyebrow orange so the
+     seasonal line reads apart from the white headline), and
+     the subline matches the hero's supporting line (.sub). */
+  .hero-greeting{margin:0 0 30px}
+  .hero-greeting-title{display:block;font-family:"Archivo",system-ui,sans-serif;font-size:clamp(2.3rem,5.6vw,3.9rem);font-weight:900;line-height:1.12;letter-spacing:-.01em;color:#ffb287;text-shadow:0 2px 24px rgba(3,12,24,.55),0 1px 4px rgba(3,12,24,.45)}
+  .hero-greeting-sub{display:block;font-family:"Newsreader",Georgia,serif;font-style:italic;font-size:clamp(1.15rem,2.4vw,1.45rem);line-height:1.45;color:#e6eef7;margin-top:14px;text-shadow:0 2px 24px rgba(3,12,24,.55),0 1px 4px rgba(3,12,24,.45)}
+  @media (max-width:768px){
+    .hero img.hero-bg-seasonal{object-position:56% 50%}
+    .hero-greeting{margin-bottom:24px}
+    .hero-greeting-title{font-size:2.05rem}
+    .hero-greeting-sub{font-size:1.08rem;margin-top:10px}
+  }
+  @media (max-width:380px){
+    .hero-greeting-title{font-size:min(2.05rem,8.4vw)}
+  }
+</style>
 <script>
   // Accessibility settings — applied to <html> before the page
   // paints, so a returning visitor never sees the page flash at
@@ -3714,10 +3750,11 @@
 
   <section class="hero" aria-label="Introduction">
     <div class="hero-slides">
-      <img class="hero-bg is-active" src="assets/hero-walk-2026.jpg" alt="Walkers on the path at the 2026 Rhode Island Optimism Walk, Warwick City Park" />
+      <img class="hero-bg is-active hero-bg-seasonal" src="assets/christmas-city-hall.jpg" alt="Warwick City Hall in Apponaug, with snow in the air" />
     </div>
     <div class="wrap">
       <div class="hero-inner">
+        <p class="hero-greeting"><span class="hero-greeting-title">Happy Holidays! from Team Golomboski</span><span class="hero-greeting-sub">Wishing you health, hope &amp; happiness this season</span></p>
         <h1>Standing Strong<br>Against <span class="accent">Parkinson's<br>Disease</span></h1>
         <p class="sub">Founded in 2014 in honor of Joseph Golomboski Sr. — walking in his memory since 2019.</p>
         <div class="hero-actions">
@@ -4287,10 +4324,11 @@
 
   <section class="hero" aria-label="Introducción">
     <div class="hero-slides">
-      <img class="hero-bg is-active" src="assets/hero-walk-2026.jpg" alt="Caminantes en el sendero en la Rhode Island Optimism Walk 2026, Warwick City Park" />
+      <img class="hero-bg is-active hero-bg-seasonal" src="assets/christmas-city-hall.jpg" alt="El Ayuntamiento de Warwick en Apponaug, con nieve en el aire" />
     </div>
     <div class="wrap">
       <div class="hero-inner">
+        <p class="hero-greeting"><span class="hero-greeting-title">¡Felices Fiestas! de parte de Team Golomboski</span><span class="hero-greeting-sub">Les deseamos salud, esperanza y felicidad en estas fiestas</span></p>
         <h1>Firmes y fuertes<br>contra la <span class="accent">enfermedad<br>de Parkinson</span></h1>
         <p class="sub">Fundado en 2014 en honor a Joseph Golomboski Sr. — caminamos en su memoria desde 2019.</p>
         <div class="hero-actions">
@@ -4859,10 +4897,11 @@
 
   <section class="hero" aria-label="Wprowadzenie">
     <div class="hero-slides">
-      <img class="hero-bg is-active" src="assets/hero-walk-2026.jpg" alt="Uczestnicy marszu na ścieżce podczas Rhode Island Optimism Walk 2026, Warwick City Park" />
+      <img class="hero-bg is-active hero-bg-seasonal" src="assets/christmas-city-hall.jpg" alt="Warwick City Hall w Apponaug ze śniegiem w powietrzu" />
     </div>
     <div class="wrap">
       <div class="hero-inner">
+        <p class="hero-greeting"><span class="hero-greeting-title">Wesołych Świąt! od Team Golomboski</span><span class="hero-greeting-sub">Życzymy Państwu zdrowia, nadziei i szczęścia w te święta</span></p>
         <h1>Stoimy mocno<br>przeciw <span class="accent">chorobie<br>Parkinsona</span></h1>
         <p class="sub">Powstał w 2014 roku na cześć Josepha Golomboski Sr. — od 2019 roku maszerujemy ku jego pamięci.</p>
         <div class="hero-actions">
@@ -5431,10 +5470,11 @@
 
   <section class="hero" aria-label="Introdução">
     <div class="hero-slides">
-      <img class="hero-bg is-active" src="assets/hero-walk-2026.jpg" alt="Participantes no caminho da Rhode Island Optimism Walk 2026, Warwick City Park" />
+      <img class="hero-bg is-active hero-bg-seasonal" src="assets/christmas-city-hall.jpg" alt="A Câmara Municipal de Warwick em Apponaug, com neve no ar" />
     </div>
     <div class="wrap">
       <div class="hero-inner">
+        <p class="hero-greeting"><span class="hero-greeting-title">Boas Festas! da Team Golomboski</span><span class="hero-greeting-sub">Desejamos-lhe saúde, esperança e felicidade nesta época festiva</span></p>
         <h1>Firmes<br>Contra a <span class="accent">Doença de<br>Parkinson</span></h1>
         <p class="sub">Fundada em 2014 em honra de Joseph Golomboski Sr. — a caminhar em sua memória desde 2019.</p>
         <div class="hero-actions">
