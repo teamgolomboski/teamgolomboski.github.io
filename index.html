@@ -1995,6 +1995,12 @@
     .brand{flex:none}
     .brand-sub{display:none}
     .hero-actions .btn{width:100%;justify-content:center}
+    /* Mobile only (Joseph, Dec 5, 2026): hide the homepage hero
+       Donate Today / Our Story buttons so they don't dominate the
+       walk photo on phones. Desktop unchanged; Donate stays in the
+       header and Our Story in the menu. Covers all 4 language
+       twins, which share .hero-actions. */
+    .hero-actions{display:none}
     .person{flex-direction:column}
     .team-card .team-head{flex-direction:column}
     .values-grid{grid-template-columns:1fr}
