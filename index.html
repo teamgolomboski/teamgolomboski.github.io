@@ -3443,13 +3443,13 @@
   /* ==========================================================
      HOLIDAY COVER (Dec 6, 2026) — for the holidays the home
      hero photo itself is Warwick City Hall in Apponaug with
-     snow in the air (assets/christmas-city-hall.jpg), with a
-     two-line seasonal greeting above the headline on all four
-     language home twins. Everything else about the hero —
-     headline, founded line, buttons, navy overlay — is the
-     standard hero. To end the season: restore
-     hero-walk-2026.jpg on the four hero imgs, drop the
-     .hero-greeting lines, and delete this block.
+     snow in the air (assets/christmas-city-hall.jpg) on all
+     four language home twins. Everything else about the
+     hero — headline, founded line, buttons, navy overlay —
+     is the standard hero; the seasonal greeting itself lives
+     in the holiday pop-up (next block), not on the cover.
+     To end the season: restore hero-walk-2026.jpg on the
+     four hero imgs and delete this block and the next.
      Crop: on wide frames the photo's clock tower sits in its
      upper half, so the cover crop is anchored high (16%) to
      keep both clock faces in frame; on phones the frame is
@@ -3457,22 +3457,80 @@
      crop is centered so the tower and both clocks stay in.
      ========================================================== */
   .hero img.hero-bg-seasonal{object-position:50% 16%}
-  /* The greeting takes the hero's own type treatments: the
-     title matches the h1 headline (Archivo 900 at the h1
-     scale, in the site's dark-ground eyebrow orange so the
-     seasonal line reads apart from the white headline), and
-     the subline matches the hero's supporting line (.sub). */
-  .hero-greeting{margin:0 0 30px}
-  .hero-greeting-title{display:block;font-family:"Archivo",system-ui,sans-serif;font-size:clamp(2.3rem,5.6vw,3.9rem);font-weight:900;line-height:1.12;letter-spacing:-.01em;color:#ffb287;text-shadow:0 2px 24px rgba(3,12,24,.55),0 1px 4px rgba(3,12,24,.45)}
-  .hero-greeting-sub{display:block;font-family:"Newsreader",Georgia,serif;font-style:italic;font-size:clamp(1.15rem,2.4vw,1.45rem);line-height:1.45;color:#e6eef7;margin-top:14px;text-shadow:0 2px 24px rgba(3,12,24,.55),0 1px 4px rgba(3,12,24,.45)}
   @media (max-width:768px){
     .hero img.hero-bg-seasonal{object-position:56% 50%}
-    .hero-greeting{margin-bottom:24px}
-    .hero-greeting-title{font-size:2.05rem}
-    .hero-greeting-sub{font-size:1.08rem;margin-top:10px}
   }
-  @media (max-width:380px){
-    .hero-greeting-title{font-size:min(2.05rem,8.4vw)}
+</style>
+<style>
+  /* ==========================================================
+     HOLIDAY POP-UP + SNOW (Dec 6, 2026) — a once-per-visitor
+     greeting card on the homepage only (one twin per home
+     language, inside each home page block), carrying the
+     family-with-Santa photo and the seasonal greeting, plus
+     a falling-snow layer in exactly two places: over the
+     home hero's City Hall cover photo and over the pop-up's
+     photo. The snow is tiled flake layers moved by transform
+     only, clipped to its element, paused off-screen by the
+     script at the end of <body>, and hidden entirely under
+     calm motion (html.tg-motion) or prefers-reduced-motion.
+     Palette is navy / green / white only — no orange.
+     ========================================================== */
+  .tg-snow{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+  .hero .tg-snow{z-index:1}
+  .tg-snow-layer{position:absolute;left:0;right:0;bottom:0;background-repeat:repeat;will-change:transform}
+  .tg-snow-far{top:-180px;background-size:180px 180px;opacity:.55;animation:tg-snow-fall-far 15s linear infinite;
+    background-image:
+      radial-gradient(circle at 22px 30px,rgba(255,255,255,.95) 0 1.4px,transparent 2.4px),
+      radial-gradient(circle at 74px 96px,rgba(255,255,255,.9) 0 1.2px,transparent 2.2px),
+      radial-gradient(circle at 128px 52px,rgba(255,255,255,.95) 0 1.5px,transparent 2.5px),
+      radial-gradient(circle at 160px 138px,rgba(255,255,255,.85) 0 1.2px,transparent 2.2px),
+      radial-gradient(circle at 46px 158px,rgba(255,255,255,.9) 0 1.3px,transparent 2.3px),
+      radial-gradient(circle at 102px 168px,rgba(255,255,255,.85) 0 1.1px,transparent 2.1px)}
+  .tg-snow-mid{top:-260px;background-size:260px 260px;opacity:.75;animation:tg-snow-fall-mid 10.5s linear infinite;
+    background-image:
+      radial-gradient(circle at 36px 44px,rgba(255,255,255,.95) 0 2.2px,transparent 3.4px),
+      radial-gradient(circle at 118px 130px,rgba(255,255,255,.9) 0 2px,transparent 3.2px),
+      radial-gradient(circle at 196px 70px,rgba(255,255,255,.95) 0 2.4px,transparent 3.6px),
+      radial-gradient(circle at 232px 204px,rgba(255,255,255,.9) 0 2px,transparent 3.2px),
+      radial-gradient(circle at 70px 222px,rgba(255,255,255,.92) 0 2.1px,transparent 3.3px),
+      radial-gradient(circle at 162px 246px,rgba(255,255,255,.88) 0 1.9px,transparent 3.1px)}
+  .tg-snow-near{top:-340px;background-size:340px 340px;opacity:.9;animation:tg-snow-fall-near 7.5s linear infinite;
+    background-image:
+      radial-gradient(circle at 52px 60px,rgba(255,255,255,.95) 0 3.2px,transparent 5px),
+      radial-gradient(circle at 170px 170px,rgba(255,255,255,.9) 0 2.8px,transparent 4.6px),
+      radial-gradient(circle at 268px 96px,rgba(255,255,255,.95) 0 3.4px,transparent 5.2px),
+      radial-gradient(circle at 308px 272px,rgba(255,255,255,.88) 0 2.7px,transparent 4.5px),
+      radial-gradient(circle at 96px 296px,rgba(255,255,255,.92) 0 3px,transparent 4.8px)}
+  @keyframes tg-snow-fall-far{from{transform:translate3d(0,0,0)}to{transform:translate3d(0,180px,0)}}
+  @keyframes tg-snow-fall-mid{from{transform:translate3d(0,0,0)}to{transform:translate3d(0,260px,0)}}
+  @keyframes tg-snow-fall-near{from{transform:translate3d(0,0,0)}to{transform:translate3d(0,340px,0)}}
+  .tg-snow.tg-snow-paused .tg-snow-layer{animation-play-state:paused}
+  html.tg-motion .tg-snow{display:none}
+  @media (prefers-reduced-motion: reduce){ .tg-snow{display:none} }
+
+  .holiday-popup{position:fixed;inset:0;z-index:130;display:grid;place-items:center;padding:20px;background:rgba(7,26,48,.72);animation:holiday-popup-fade .35s ease}
+  .holiday-popup[hidden]{display:none}
+  @keyframes holiday-popup-fade{from{opacity:0}to{opacity:1}}
+  html.tg-motion .holiday-popup{animation:none}
+  @media (prefers-reduced-motion: reduce){ .holiday-popup{animation:none} }
+  .holiday-popup-card{position:relative;width:100%;max-width:760px;max-height:calc(100dvh - 40px);overflow-y:auto;background:#fff;border:1px solid #d3dde7;border-radius:var(--radius);box-shadow:0 24px 60px rgba(3,12,24,.45);display:grid;grid-template-columns:340px 1fr}
+  .holiday-popup-photo{position:relative;margin:0;overflow:hidden;border-radius:var(--radius) 0 0 var(--radius)}
+  .holiday-popup-photo img{width:100%;height:auto;display:block}
+  .holiday-popup-text{padding:38px 40px 38px 36px;display:flex;flex-direction:column;justify-content:center}
+  .holiday-popup-rule{width:56px;height:4px;border-radius:99px;background:var(--green);margin-bottom:18px}
+  .holiday-popup-title{font-family:"Archivo",system-ui,sans-serif;font-size:clamp(1.65rem,4vw,2.15rem);font-weight:900;line-height:1.12;letter-spacing:-.01em;color:#0a2340;margin:0}
+  .holiday-popup-body{font-size:1.08rem;line-height:1.6;color:#33475c;margin:16px 0 0}
+  .holiday-popup-close{position:absolute;top:12px;right:12px;z-index:2;width:48px;height:48px;border-radius:50%;border:2px solid #0a2340;background:#fff;color:#0a2340;font-size:1.55rem;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0 0 3px;box-shadow:0 4px 14px rgba(3,12,24,.25)}
+  .holiday-popup-close:hover{background:#eef3f8}
+  .holiday-popup-close:focus-visible{outline:3px solid #005eb8;outline-offset:2px}
+  body.holiday-popup-lock{overflow:hidden}
+  @media (max-width:640px){
+    .holiday-popup{padding:16px}
+    .holiday-popup-card{grid-template-columns:1fr;max-width:420px;max-height:calc(100dvh - 32px)}
+    .holiday-popup-photo{border-radius:var(--radius) var(--radius) 0 0}
+    .holiday-popup-text{padding:26px 26px 30px}
+    .holiday-popup-title{font-size:1.6rem}
+    .holiday-popup-body{font-size:1.02rem;margin-top:12px}
   }
 </style>
 <script>
@@ -3752,9 +3810,9 @@
     <div class="hero-slides">
       <img class="hero-bg is-active hero-bg-seasonal" src="assets/christmas-city-hall.jpg" alt="Warwick City Hall in Apponaug, with snow in the air" />
     </div>
+    <div class="tg-snow" aria-hidden="true"><span class="tg-snow-layer tg-snow-far"></span><span class="tg-snow-layer tg-snow-mid"></span><span class="tg-snow-layer tg-snow-near"></span></div>
     <div class="wrap">
       <div class="hero-inner">
-        <p class="hero-greeting"><span class="hero-greeting-title">Happy Holidays! from Team Golomboski</span><span class="hero-greeting-sub">Wishing you health, hope &amp; happiness this season</span></p>
         <h1>Standing Strong<br>Against <span class="accent">Parkinson's<br>Disease</span></h1>
         <p class="sub">Founded in 2014 in honor of Joseph Golomboski Sr. — walking in his memory since 2019.</p>
         <div class="hero-actions">
@@ -4318,6 +4376,24 @@
     </div>
   </section>
 
+  <!-- Holiday greeting pop-up (EN twin): shown once per
+       visitor on the homepage only; see the script at the end of
+       <body>. The photo is shown whole at its square aspect. -->
+  <div class="holiday-popup" id="holidayPopup" data-holiday-lang="en" hidden>
+    <div class="holiday-popup-card" role="dialog" aria-modal="true" aria-labelledby="holidayPopupTitle">
+      <button type="button" class="holiday-popup-close" aria-label="Close">&times;</button>
+      <figure class="holiday-popup-photo">
+        <img src="assets/family-santa-visit.jpg" alt="The Golomboski family with Santa" width="898" height="898" />
+        <div class="tg-snow" aria-hidden="true"><span class="tg-snow-layer tg-snow-far"></span><span class="tg-snow-layer tg-snow-mid"></span><span class="tg-snow-layer tg-snow-near"></span></div>
+      </figure>
+      <div class="holiday-popup-text">
+        <div class="holiday-popup-rule" aria-hidden="true"></div>
+        <h2 class="holiday-popup-title" id="holidayPopupTitle">Happy Holidays! from Team Golomboski</h2>
+        <p class="holiday-popup-body">Wishing you health, hope &amp; happiness this season</p>
+      </div>
+    </div>
+  </div>
+
 </div><!-- /page home -->
 
 <div class="page page-es" data-page="home" lang="es">
@@ -4326,9 +4402,9 @@
     <div class="hero-slides">
       <img class="hero-bg is-active hero-bg-seasonal" src="assets/christmas-city-hall.jpg" alt="El Ayuntamiento de Warwick en Apponaug, con nieve en el aire" />
     </div>
+    <div class="tg-snow" aria-hidden="true"><span class="tg-snow-layer tg-snow-far"></span><span class="tg-snow-layer tg-snow-mid"></span><span class="tg-snow-layer tg-snow-near"></span></div>
     <div class="wrap">
       <div class="hero-inner">
-        <p class="hero-greeting"><span class="hero-greeting-title">¡Felices Fiestas! de parte de Team Golomboski</span><span class="hero-greeting-sub">Les deseamos salud, esperanza y felicidad en estas fiestas</span></p>
         <h1>Firmes y fuertes<br>contra la <span class="accent">enfermedad<br>de Parkinson</span></h1>
         <p class="sub">Fundado en 2014 en honor a Joseph Golomboski Sr. — caminamos en su memoria desde 2019.</p>
         <div class="hero-actions">
@@ -4891,6 +4967,24 @@
     </div>
   </section>
 
+  <!-- Holiday greeting pop-up (ES twin): shown once per
+       visitor on the homepage only; see the script at the end of
+       <body>. The photo is shown whole at its square aspect. -->
+  <div class="holiday-popup" id="holidayPopupEs" data-holiday-lang="es" hidden>
+    <div class="holiday-popup-card" role="dialog" aria-modal="true" aria-labelledby="holidayPopupTitleEs">
+      <button type="button" class="holiday-popup-close" aria-label="Cerrar">&times;</button>
+      <figure class="holiday-popup-photo">
+        <img src="assets/family-santa-visit.jpg" alt="La familia Golomboski con Santa Claus" width="898" height="898" />
+        <div class="tg-snow" aria-hidden="true"><span class="tg-snow-layer tg-snow-far"></span><span class="tg-snow-layer tg-snow-mid"></span><span class="tg-snow-layer tg-snow-near"></span></div>
+      </figure>
+      <div class="holiday-popup-text">
+        <div class="holiday-popup-rule" aria-hidden="true"></div>
+        <h2 class="holiday-popup-title" id="holidayPopupTitleEs">¡Felices Fiestas! de parte de Team Golomboski</h2>
+        <p class="holiday-popup-body">Les deseamos salud, esperanza y felicidad en estas fiestas</p>
+      </div>
+    </div>
+  </div>
+
 </div><!-- /page home (es) -->
 
 <div class="page page-pl" data-page="home" lang="pl">
@@ -4899,9 +4993,9 @@
     <div class="hero-slides">
       <img class="hero-bg is-active hero-bg-seasonal" src="assets/christmas-city-hall.jpg" alt="Warwick City Hall w Apponaug ze śniegiem w powietrzu" />
     </div>
+    <div class="tg-snow" aria-hidden="true"><span class="tg-snow-layer tg-snow-far"></span><span class="tg-snow-layer tg-snow-mid"></span><span class="tg-snow-layer tg-snow-near"></span></div>
     <div class="wrap">
       <div class="hero-inner">
-        <p class="hero-greeting"><span class="hero-greeting-title">Wesołych Świąt! od Team Golomboski</span><span class="hero-greeting-sub">Życzymy Państwu zdrowia, nadziei i szczęścia w te święta</span></p>
         <h1>Stoimy mocno<br>przeciw <span class="accent">chorobie<br>Parkinsona</span></h1>
         <p class="sub">Powstał w 2014 roku na cześć Josepha Golomboski Sr. — od 2019 roku maszerujemy ku jego pamięci.</p>
         <div class="hero-actions">
@@ -5464,6 +5558,24 @@
     </div>
   </section>
 
+  <!-- Holiday greeting pop-up (PL twin): shown once per
+       visitor on the homepage only; see the script at the end of
+       <body>. The photo is shown whole at its square aspect. -->
+  <div class="holiday-popup" id="holidayPopupPl" data-holiday-lang="pl" hidden>
+    <div class="holiday-popup-card" role="dialog" aria-modal="true" aria-labelledby="holidayPopupTitlePl">
+      <button type="button" class="holiday-popup-close" aria-label="Zamknij">&times;</button>
+      <figure class="holiday-popup-photo">
+        <img src="assets/family-santa-visit.jpg" alt="Rodzina Golomboski z Mikołajem" width="898" height="898" />
+        <div class="tg-snow" aria-hidden="true"><span class="tg-snow-layer tg-snow-far"></span><span class="tg-snow-layer tg-snow-mid"></span><span class="tg-snow-layer tg-snow-near"></span></div>
+      </figure>
+      <div class="holiday-popup-text">
+        <div class="holiday-popup-rule" aria-hidden="true"></div>
+        <h2 class="holiday-popup-title" id="holidayPopupTitlePl">Wesołych Świąt! od Team Golomboski</h2>
+        <p class="holiday-popup-body">Życzymy Państwu zdrowia, nadziei i szczęścia w te święta</p>
+      </div>
+    </div>
+  </div>
+
 </div><!-- /page home (pl) -->
 
 <div class="page page-pt" data-page="home" lang="pt">
@@ -5472,9 +5584,9 @@
     <div class="hero-slides">
       <img class="hero-bg is-active hero-bg-seasonal" src="assets/christmas-city-hall.jpg" alt="A Câmara Municipal de Warwick em Apponaug, com neve no ar" />
     </div>
+    <div class="tg-snow" aria-hidden="true"><span class="tg-snow-layer tg-snow-far"></span><span class="tg-snow-layer tg-snow-mid"></span><span class="tg-snow-layer tg-snow-near"></span></div>
     <div class="wrap">
       <div class="hero-inner">
-        <p class="hero-greeting"><span class="hero-greeting-title">Boas Festas! da Team Golomboski</span><span class="hero-greeting-sub">Desejamos-lhe saúde, esperança e felicidade nesta época festiva</span></p>
         <h1>Firmes<br>Contra a <span class="accent">Doença de<br>Parkinson</span></h1>
         <p class="sub">Fundada em 2014 em honra de Joseph Golomboski Sr. — a caminhar em sua memória desde 2019.</p>
         <div class="hero-actions">
@@ -6036,6 +6148,24 @@
       </div>
     </div>
   </section>
+
+  <!-- Holiday greeting pop-up (PT twin): shown once per
+       visitor on the homepage only; see the script at the end of
+       <body>. The photo is shown whole at its square aspect. -->
+  <div class="holiday-popup" id="holidayPopupPt" data-holiday-lang="pt" hidden>
+    <div class="holiday-popup-card" role="dialog" aria-modal="true" aria-labelledby="holidayPopupTitlePt">
+      <button type="button" class="holiday-popup-close" aria-label="Fechar">&times;</button>
+      <figure class="holiday-popup-photo">
+        <img src="assets/family-santa-visit.jpg" alt="A família Golomboski com o Pai Natal" width="898" height="898" />
+        <div class="tg-snow" aria-hidden="true"><span class="tg-snow-layer tg-snow-far"></span><span class="tg-snow-layer tg-snow-mid"></span><span class="tg-snow-layer tg-snow-near"></span></div>
+      </figure>
+      <div class="holiday-popup-text">
+        <div class="holiday-popup-rule" aria-hidden="true"></div>
+        <h2 class="holiday-popup-title" id="holidayPopupTitlePt">Boas Festas! da Team Golomboski</h2>
+        <p class="holiday-popup-body">Desejamos-lhe saúde, esperança e felicidade nesta época festiva</p>
+      </div>
+    </div>
+  </div>
 
 </div><!-- /page home (pt) -->
 
@@ -27749,6 +27879,124 @@
         }
       })(pages[p]);
     }
+  })();
+</script>
+<script>
+  // ================================================================
+  // HOLIDAY POP-UP + SNOW (Dec 6, 2026) — homepage only.
+  // The greeting card (one twin per home language, inside each
+  // home page block) appears once per visitor: the localStorage
+  // flag "tg-holiday-popup-2026" is set the moment it is shown,
+  // and a visitor carrying the flag never sees it. It opens about
+  // a second after the homepage becomes the page on screen, and
+  // dismisses by its close button, the Escape key, or a click on
+  // the dimmed backdrop; focus moves to the close button on open
+  // and back to where it was on close, and the page behind is
+  // scroll-locked while it is open. The snow layers (home hero
+  // cover + pop-up photo) pause whenever their element is off
+  // screen; calm motion hides them in CSS.
+  // ================================================================
+  (function () {
+    // Snow: pause each layer stack while it is off screen (the
+    // hidden language twins and the closed pop-up included).
+    var snowStacks = document.querySelectorAll(".tg-snow");
+    if ("IntersectionObserver" in window) {
+      var snowObserver = new IntersectionObserver(function (entries) {
+        for (var i = 0; i < entries.length; i++) {
+          entries[i].target.classList.toggle("tg-snow-paused", !entries[i].isIntersecting);
+        }
+      }, { threshold: 0.01 });
+      for (var n = 0; n < snowStacks.length; n++) { snowObserver.observe(snowStacks[n]); }
+    }
+
+    var FLAG = "tg-holiday-popup-2026";
+    var shown = false;
+    var openPopup = null;
+    var lastFocus = null;
+    var timer = null;
+
+    function flagSet() {
+      try { return !!window.localStorage.getItem(FLAG); }
+      catch (e) { return false; }
+    }
+    function setFlag() {
+      try { window.localStorage.setItem(FLAG, "1"); }
+      catch (e) { /* storage unavailable: shown still guards this visit */ }
+    }
+    function currentRoute() {
+      var parts = window.location.hash.split("#");
+      var routePart = (parts[1] || "").replace(/^\//, "").replace(/\/$/, "");
+      return routePart || "home";
+    }
+    function currentLang() {
+      if (document.body.classList.contains("lang-es")) { return "es"; }
+      if (document.body.classList.contains("lang-pl")) { return "pl"; }
+      if (document.body.classList.contains("lang-pt")) { return "pt"; }
+      return "en";
+    }
+    function otherModalOpen() {
+      return !!document.querySelector(".flipbook.open, .walk-viewer.open");
+    }
+
+    function open() {
+      timer = null;
+      if (shown || openPopup || flagSet() || currentRoute() !== "home") { return; }
+      if (otherModalOpen()) { timer = window.setTimeout(open, 1000); return; }
+      var popup = document.querySelector('.holiday-popup[data-holiday-lang="' + currentLang() + '"]');
+      if (!popup) { return; }
+      shown = true;
+      setFlag();
+      openPopup = popup;
+      lastFocus = document.activeElement;
+      popup.hidden = false;
+      document.body.classList.add("holiday-popup-lock");
+      var closeBtn = popup.querySelector(".holiday-popup-close");
+      if (closeBtn) { closeBtn.focus(); }
+    }
+    function close() {
+      if (!openPopup) { return; }
+      openPopup.hidden = true;
+      openPopup = null;
+      document.body.classList.remove("holiday-popup-lock");
+      if (lastFocus && lastFocus.focus && document.contains(lastFocus)) { lastFocus.focus(); }
+      lastFocus = null;
+    }
+    function schedule() {
+      if (shown || openPopup || flagSet() || currentRoute() !== "home") { return; }
+      if (timer) { window.clearTimeout(timer); }
+      timer = window.setTimeout(open, 1000);
+    }
+
+    var popups = document.querySelectorAll(".holiday-popup");
+    for (var i = 0; i < popups.length; i++) {
+      (function (popup) {
+        popup.addEventListener("click", function (event) {
+          if (event.target === popup) { close(); }
+        });
+        var closeBtn = popup.querySelector(".holiday-popup-close");
+        if (closeBtn) { closeBtn.addEventListener("click", close); }
+      })(popups[i]);
+    }
+    document.addEventListener("keydown", function (event) {
+      if (!openPopup) { return; }
+      if (event.key === "Escape" || event.key === "Esc") { close(); }
+      else if (event.key === "Tab") {
+        // The close button is the dialog's only control: keep
+        // focus inside the dialog while it is open.
+        event.preventDefault();
+        var closeBtn = openPopup.querySelector(".holiday-popup-close");
+        if (closeBtn) { closeBtn.focus(); }
+      }
+    });
+    window.addEventListener("hashchange", function () {
+      if (currentRoute() !== "home") {
+        if (timer) { window.clearTimeout(timer); timer = null; }
+        close();
+      } else {
+        schedule();
+      }
+    });
+    schedule();
   })();
 </script>
 </body>
