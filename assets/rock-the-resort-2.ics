@@ -4,8 +4,8 @@ PRODID:-//Team Golomboski//Events//EN
 BEGIN:VEVENT
 UID:rock-the-resort-2-20270411@teamgolomboski.com
 DTSTAMP:20261114T011800Z
-DTSTART;VALUE=DATE:20270411
-DTEND;VALUE=DATE:20270412
+DTSTART:20270411T160000Z
+DTEND:20270411T220000Z
 SUMMARY:Rock the Resort II — Concert for a Cure
 LOCATION:The Last Resort\, Smithfield\, RI
 DESCRIPTION:Team Golomboski's annual Concert for a Cure benefiting the APDA Rhode Island Chapter. Event page: https://teamgolomboski.com/#/rock-the-resort
