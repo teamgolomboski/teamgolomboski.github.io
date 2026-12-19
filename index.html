@@ -181,6 +181,12 @@
   .brand-name{font-family:"Archivo",system-ui,sans-serif;font-weight:800;font-size:1.3rem;line-height:1.15;letter-spacing:-.01em;color:#fff;white-space:nowrap}
   .brand-sub{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:#9fb8d2;font-weight:600;line-height:1.2;white-space:nowrap}
   .nav-links{display:flex;align-items:center;gap:4px;flex-wrap:nowrap;flex:1 1 auto;min-width:0;justify-content:flex-end}
+  /* Translated nav labels (ES/PL/PT) are longer than English and can
+     overflow the header column on desktop, overlapping the brand.
+     Let those rows wrap instead; Polish also tightens slightly at
+     desktop widths. English header is unchanged. */
+  body.lang-es .nav-links,body.lang-pl .nav-links,body.lang-pt .nav-links{flex-wrap:wrap;row-gap:2px}
+  @media (min-width:1151px){ body.lang-pl .nav-links a{font-size:.82rem;padding:10px 4px} }
   .nav-links a{position:relative;color:#dbe7f3;text-decoration:none;font-weight:600;font-size:.94rem;padding:10px 6px;border-radius:8px;white-space:nowrap}
   .nav-links a:hover{background:rgba(255,255,255,.10);color:#fff}
   .nav-links a.active{background:rgba(255,255,255,.16);color:#fff}
@@ -449,10 +455,6 @@
   .stat .num{font-family:"Archivo",sans-serif;font-weight:900;font-size:clamp(1.55rem,3.2vw,2.3rem);line-height:1.05;font-variant-numeric:tabular-nums}
   .stat .lbl{margin-top:8px;font-weight:700;font-size:.95rem}
   .stat .sub2{font-size:.86rem;color:#cfe9d8}
-  /* Count-up entrance: applied by JS only, just before the band scrolls into view */
-  .stat.count-pending{opacity:0;transform:translateY(14px)}
-  .stat.count-in{opacity:1;transform:translateY(0);transition:opacity .7s ease,transform .7s ease}
-  @media (prefers-reduced-motion: reduce){ .stat.count-pending{opacity:1;transform:none} .stat.count-in{transition:none} }
 
   /* ---------- Recap / prose ---------- */
   .recap-grid{max-width:820px}
@@ -2654,8 +2656,7 @@
      the light page background: standard card border and soft shadow,
      navy numerals, slate labels and sub-labels. Scoped to
      [data-page="impact"] so no other .impact band is touched; the
-     markup, numbers and the scroll-triggered count-up (.stat /
-     .count-pending / .count-in) are unchanged. The card border
+     markup and numbers are unchanged. The card border
      shorthand also retires the band's white divider rules
      (.stat + .stat border-left, and the ≤900px border-top rules)
      for this page only. On phones the grid keeps its 2-up wrap,
@@ -3048,13 +3049,13 @@
      reserved for Donate actions only.
      ========================================================== */
   .gala-strip{background:#e9edf1;color:#0a2340}
-  .gala-strip-inner{display:flex;align-items:center;gap:16px;padding:14px 0;max-width:1320px}
+  .gala-strip-inner{display:flex;align-items:center;gap:16px;padding:14px 20px}
   .gala-strip-text{margin:0;flex:1 1 auto;min-width:0;font-size:.92rem;line-height:1.45;color:#0a2340}
   .gala-strip-text strong{color:#0a2340;font-weight:800}
   .gala-strip .btn{flex:none;padding:9px 18px;font-size:.92rem;justify-content:center;background:#0a2340;color:#fff;border-color:#0a2340}
   .gala-strip .btn:hover{background:#0e2f56;border-color:#0e2f56;color:#fff}
   @media (max-width:640px){
-    .gala-strip-inner{flex-direction:column;align-items:stretch;text-align:center;gap:12px;padding:16px 0}
+    .gala-strip-inner{flex-direction:column;align-items:stretch;text-align:center;gap:12px;padding:16px 16px}
     /* Mobile only (Joseph, Dec 5, 2026): the Tickets & Details
        button was a full-width bar under the Gala text on phones.
        Fit it to its label and center it instead, keeping a
@@ -3849,7 +3850,7 @@
           <div class="sub2">This year's total</div>
         </div>
         <div class="stat">
-          <div class="num" data-count="103" data-format="percent">103%</div>
+          <div class="num" data-count="104" data-format="percent">104%</div>
           <div class="lbl">of goal</div>
           <div class="sub2">Goal surpassed!</div>
         </div>
@@ -3881,9 +3882,9 @@
           <span class="event-badge event-badge-chapter">APDA Rhode Island Chapter Event</span>
           <h2>2026 Was Our Biggest Year Yet</h2>
           <p style="margin-top:14px">On <strong>October 3, 2026</strong>, Team Golomboski took to the path for the <strong>Rhode Island Optimism Walk</strong> — and this community showed up in a big way.</p>
-          <p>Our team raised <strong>$7,273.75</strong>, passing our <strong>$7,000 goal</strong> and finishing at <strong>103% of goal</strong>. Together, the full 2026 Rhode Island Optimism Walk raised <strong>$193,430.95</strong>. Every dollar supports the APDA Rhode Island Chapter and the local families it serves.</p>
+          <p>Our team raised <strong>$7,273.75</strong>, passing our <strong>$7,000 goal</strong> and finishing at <strong>104% of goal</strong>. Together, the full 2026 Rhode Island Optimism Walk raised <strong>$193,430.95</strong>. Every dollar supports the APDA Rhode Island Chapter and the local families it serves.</p>
           <div class="goal-bar" data-bar role="img" aria-label="Fundraising goal bar filled past 100 percent: $7,273.75 raised of a $7,000 goal"><div class="goal-fill" data-bar-fill></div></div>
-          <div class="goal-note"><span class="goal-amount">$7,273.75</span> raised · $7,000 goal · 103%</div>
+          <div class="goal-note"><span class="goal-amount">$7,273.75</span> raised · $7,000 goal · 104%</div>
           <div class="thankyou">
             <strong>Thank you.</strong> To every donor who gave, every sponsor who stood with us, and every volunteer and walker who gave their time — this result belongs to all of you.
           </div>
@@ -3904,7 +3905,7 @@
           <div class="rule" aria-hidden="true"></div>
           <span class="event-badge event-badge-team">Team Golomboski Event</span>
           <h2>Rock the Resort</h2>
-          <p style="margin-top:14px">Our annual <strong>Concert for a Cure</strong> — a night of live music for APDA RI, with Joseph Sr.'s portrait watching over the show.</p>
+          <p style="margin-top:14px">Our annual <strong>Concert for a Cure</strong> — an afternoon of live music for APDA RI, with Joseph Sr.'s portrait watching over the show.</p>
           <p>The first concert packed <strong>The Last Resort</strong> in Smithfield on <strong>April 26, 2026</strong>. <strong>Rock the Resort II</strong> returns <strong>Sunday, April 11, 2027 at 12:00 PM</strong>.</p>
           <p style="margin-top:18px;display:flex;gap:12px;flex-wrap:wrap"><a class="btn btn-outline btn-outline-surface" href="#/rock-the-resort">See the Concert</a> <a class="btn btn-spotify" href="https://open.spotify.com/playlist/3hizfTbhLeLEOgd8L1SuKl" target="_blank" rel="noopener">Listen on Spotify</a></p>
         </div>
@@ -4288,11 +4289,11 @@
           <p style="font-family:'Public Sans',system-ui,sans-serif;font-style:normal;font-size:.98rem;line-height:1.5;margin-top:14px;color:var(--muted)">— Joseph Golomboski, Team Captain, Team Golomboski</p>
         </div>
         <p style="margin-top:24px">Add your name: sign the Parkinson's community petition urging the Council to keep listening — a joint effort of APDA, The Michael J. Fox Foundation, and the Parkinson's Foundation.</p>
-        <div style="display:flex;gap:14px;flex-wrap:nowrap;margin-top:24px;min-width:0">
-          <a class="btn btn-outline" style="flex:1 1 0;min-width:0;justify-content:center;text-align:center" href="https://www.ninds.nih.gov/current-research/trans-agency-activities/national-plan-end-parkinsons" target="_blank" rel="noopener">The National Plan at NIH</a>
-          <a class="btn btn-outline" style="flex:1 1 0;min-width:0;justify-content:center;text-align:center" href="https://www.apdaparkinson.org/article/apda-applauds-seating-of-the-national-parkinsons-planadvisory-council/" target="_blank" rel="noopener">APDA on the National Plan</a>
-          <a class="btn btn-outline" style="flex:1 1 0;min-width:0;justify-content:center;text-align:center" href="https://docs.google.com/forms/d/e/1FAIpQLSfCE2FRTIJls7vTWWl-b4qGsHOaak4I7dOHsPadVXDJSzuv8g/viewform" target="_blank" rel="noopener">Sign the Petition</a>
-          <a class="btn btn-outline" style="flex:1 1 0;min-width:0;justify-content:center;text-align:center" href="https://www.apdaparkinson.org/article/breaking-news-parkinsons-national-advisory-council-december-meeting-focuses-on-opportunities-to-improve-care-and-services/" target="_blank" rel="noopener">Dec 7 Meeting Recap</a>
+        <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:24px;min-width:0">
+          <a class="btn btn-outline" style="flex:1 1 160px;min-width:0;justify-content:center;text-align:center" href="https://www.ninds.nih.gov/current-research/trans-agency-activities/national-plan-end-parkinsons" target="_blank" rel="noopener">The National Plan at NIH</a>
+          <a class="btn btn-outline" style="flex:1 1 160px;min-width:0;justify-content:center;text-align:center" href="https://www.apdaparkinson.org/article/apda-applauds-seating-of-the-national-parkinsons-planadvisory-council/" target="_blank" rel="noopener">APDA on the National Plan</a>
+          <a class="btn btn-outline" style="flex:1 1 160px;min-width:0;justify-content:center;text-align:center" href="https://docs.google.com/forms/d/e/1FAIpQLSfCE2FRTIJls7vTWWl-b4qGsHOaak4I7dOHsPadVXDJSzuv8g/viewform" target="_blank" rel="noopener">Sign the Petition</a>
+          <a class="btn btn-outline" style="flex:1 1 160px;min-width:0;justify-content:center;text-align:center" href="https://www.apdaparkinson.org/article/breaking-news-parkinsons-national-advisory-council-december-meeting-focuses-on-opportunities-to-improve-care-and-services/" target="_blank" rel="noopener">Dec 7 Meeting Recap</a>
         </div>
       </div>
         <figure class="recap-photo">
@@ -4441,7 +4442,7 @@
           <div class="sub2">Total de este año</div>
         </div>
         <div class="stat">
-          <div class="num">103%</div>
+          <div class="num">104%</div>
           <div class="lbl">de la meta</div>
           <div class="sub2">¡Meta superada!</div>
         </div>
@@ -4472,9 +4473,9 @@
           <span class="event-badge event-badge-chapter">Evento del capítulo APDA Rhode Island</span>
           <h2>2026 fue nuestro año más grande</h2>
           <p style="margin-top:14px">El <strong>3 de octubre de 2026</strong>, Team Golomboski salió a caminar en la <strong>Rhode Island Optimism Walk</strong> — y esta comunidad respondió en grande.</p>
-          <p>Nuestro equipo recaudó <strong>$7,273.75</strong>, superó nuestra <strong>meta de $7,000</strong> y terminó en el <strong>103% de la meta</strong>. En conjunto, la Rhode Island Optimism Walk de 2026 recaudó <strong>$193,430.95</strong>. Cada dólar apoya al capítulo APDA Rhode Island y a las familias locales a las que sirve.</p>
+          <p>Nuestro equipo recaudó <strong>$7,273.75</strong>, superó nuestra <strong>meta de $7,000</strong> y terminó en el <strong>104% de la meta</strong>. En conjunto, la Rhode Island Optimism Walk de 2026 recaudó <strong>$193,430.95</strong>. Cada dólar apoya al capítulo APDA Rhode Island y a las familias locales a las que sirve.</p>
           <div class="goal-bar" data-bar role="img" aria-label="Barra de la meta de recaudación, llena más allá del 100 por ciento: $7,273.75 recaudados de una meta de $7,000"><div class="goal-fill" data-bar-fill></div></div>
-          <div class="goal-note"><span class="goal-amount">$7,273.75</span> recaudados · meta de $7,000 · 103%</div>
+          <div class="goal-note"><span class="goal-amount">$7,273.75</span> recaudados · meta de $7,000 · 104%</div>
           <div class="thankyou">
             <strong>Gracias.</strong> A cada donante que aportó, cada patrocinador que nos acompañó y cada voluntario y caminante que dio su tiempo — este resultado es de todos ustedes.
           </div>
@@ -4495,7 +4496,7 @@
           <div class="rule" aria-hidden="true"></div>
           <span class="event-badge event-badge-team">Evento de Team Golomboski</span>
           <h2>Rock the Resort</h2>
-          <p style="margin-top:14px">Nuestro <strong>Concert for a Cure</strong> anual — una noche de música en vivo para APDA RI, con el retrato de Joseph Sr. velando por el espectáculo.</p>
+          <p style="margin-top:14px">Nuestro <strong>Concert for a Cure</strong> anual — una tarde de música en vivo para APDA RI, con el retrato de Joseph Sr. velando por el espectáculo.</p>
           <p>El primer concierto llenó <strong>The Last Resort</strong> en Smithfield el <strong>26 de abril de 2026</strong>. Rock the Resort II regresa el <strong>domingo 11 de abril de 2027 a las 12:00 PM</strong>.</p>
           <p style="margin-top:18px;display:flex;gap:12px;flex-wrap:wrap"><a class="btn btn-outline btn-outline-surface" href="#/rock-the-resort">Ver el concierto</a> <a class="btn btn-spotify" href="https://open.spotify.com/playlist/3hizfTbhLeLEOgd8L1SuKl" target="_blank" rel="noopener">Escuchar en Spotify</a></p>
         </div>
@@ -4534,7 +4535,7 @@
             <span class="event-badge event-badge-team">Evento de Team Golomboski</span>
             <h3>Rock the Resort II — Concert for a Cure</h3>
             <p>Nuestro Concert for a Cure anual — <strong>domingo 11 de abril de 2027 a las 12:00 PM</strong> en The Last Resort, Smithfield.</p>
-            <p style="margin-top:10px">Agregar al calendario: <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Rock%20the%20Resort%20II%20%E2%80%94%20Concert%20for%20a%20Cure&amp;dates=20270411T120000/20270411T180000&amp;details=Team%20Golomboski%27s%20annual%20Concert%20for%20a%20Cure%20benefiting%20the%20APDA%20Rhode%20Island%20Chapter.%20Event%20page%3A%20https%3A//teamgolomboski.com/%23/rock-the-resort&amp;location=The%20Last%20Resort%2C%20Smithfield%2C%20RI" target="_blank" rel="noopener">Google</a> · <a href="assets/rock-the-resort-2.ics">Apple / Outlook</a></p>
+            <p style="margin-top:10px">Agregar al calendario: <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Rock%20the%20Resort%20II%20%E2%80%94%20Concert%20for%20a%20Cure&amp;dates=20270411T120000/20270411T180000&amp;ctz=America/New_York&amp;details=Team%20Golomboski%27s%20annual%20Concert%20for%20a%20Cure%20benefiting%20the%20APDA%20Rhode%20Island%20Chapter.%20Event%20page%3A%20https%3A//teamgolomboski.com/%23/rock-the-resort&amp;location=The%20Last%20Resort%2C%20Smithfield%2C%20RI" target="_blank" rel="noopener">Google</a> · <a href="assets/rock-the-resort-2.ics">Apple / Outlook</a></p>
           </div>
         </article>
         <article class="gift-card">
@@ -4879,11 +4880,11 @@
           <p style="font-family:'Public Sans',system-ui,sans-serif;font-style:normal;font-size:.98rem;line-height:1.5;margin-top:14px;color:var(--muted)">— Joseph Golomboski, Capitán del equipo, Team Golomboski</p>
         </div>
         <p style="margin-top:24px">Agregue su nombre: firme la petición de la comunidad del Parkinson que insta al Consejo a seguir escuchando — un esfuerzo conjunto de APDA, The Michael J. Fox Foundation y la Parkinson's Foundation.</p>
-        <div style="display:flex;gap:14px;flex-wrap:nowrap;margin-top:24px;min-width:0">
-          <a class="btn btn-outline" style="flex:1 1 0;min-width:0;justify-content:center;text-align:center" href="https://www.ninds.nih.gov/current-research/trans-agency-activities/national-plan-end-parkinsons" target="_blank" rel="noopener">El Plan Nacional en los NIH</a>
-          <a class="btn btn-outline" style="flex:1 1 0;min-width:0;justify-content:center;text-align:center" href="https://www.apdaparkinson.org/article/apda-applauds-seating-of-the-national-parkinsons-planadvisory-council/" target="_blank" rel="noopener">APDA sobre el Plan Nacional</a>
-          <a class="btn btn-outline" style="flex:1 1 0;min-width:0;justify-content:center;text-align:center" href="https://docs.google.com/forms/d/e/1FAIpQLSfCE2FRTIJls7vTWWl-b4qGsHOaak4I7dOHsPadVXDJSzuv8g/viewform" target="_blank" rel="noopener">Firmar la petición</a>
-          <a class="btn btn-outline" style="flex:1 1 0;min-width:0;justify-content:center;text-align:center" href="https://www.apdaparkinson.org/article/breaking-news-parkinsons-national-advisory-council-december-meeting-focuses-on-opportunities-to-improve-care-and-services/" target="_blank" rel="noopener">Resumen de la reunión del 7 de diciembre</a>
+        <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:24px;min-width:0">
+          <a class="btn btn-outline" style="flex:1 1 160px;min-width:0;justify-content:center;text-align:center" href="https://www.ninds.nih.gov/current-research/trans-agency-activities/national-plan-end-parkinsons" target="_blank" rel="noopener">El Plan Nacional en los NIH</a>
+          <a class="btn btn-outline" style="flex:1 1 160px;min-width:0;justify-content:center;text-align:center" href="https://www.apdaparkinson.org/article/apda-applauds-seating-of-the-national-parkinsons-planadvisory-council/" target="_blank" rel="noopener">APDA sobre el Plan Nacional</a>
+          <a class="btn btn-outline" style="flex:1 1 160px;min-width:0;justify-content:center;text-align:center" href="https://docs.google.com/forms/d/e/1FAIpQLSfCE2FRTIJls7vTWWl-b4qGsHOaak4I7dOHsPadVXDJSzuv8g/viewform" target="_blank" rel="noopener">Firmar la petición</a>
+          <a class="btn btn-outline" style="flex:1 1 160px;min-width:0;justify-content:center;text-align:center" href="https://www.apdaparkinson.org/article/breaking-news-parkinsons-national-advisory-council-december-meeting-focuses-on-opportunities-to-improve-care-and-services/" target="_blank" rel="noopener">Resumen de la reunión del 7 de diciembre</a>
         </div>
       </div>
         <figure class="recap-photo">
@@ -5032,7 +5033,7 @@
           <div class="sub2">Suma z tego roku</div>
         </div>
         <div class="stat">
-          <div class="num">103%</div>
+          <div class="num">104%</div>
           <div class="lbl">celu</div>
           <div class="sub2">Cel przekroczony!</div>
         </div>
@@ -5063,9 +5064,9 @@
           <span class="event-badge event-badge-chapter">Wydarzenie oddziału APDA Rhode Island</span>
           <h2>2026 był naszym największym rokiem</h2>
           <p style="margin-top:14px">W dniu <strong>3 października 2026</strong> Team Golomboski wyruszył na trasę <strong>Rhode Island Optimism Walk</strong> — a ta społeczność stawiła się w wielkim stylu.</p>
-          <p>Nasz zespół zebrał <strong>$7,273.75</strong>, przekraczając nasz <strong>cel $7,000</strong> i kończąc na poziomie <strong>103% celu</strong>. Łącznie cały Rhode Island Optimism Walk 2026 zebrał <strong>$193,430.95</strong>. Każdy dolar wspiera oddział APDA Rhode Island i lokalne rodziny, którym służy.</p>
+          <p>Nasz zespół zebrał <strong>$7,273.75</strong>, przekraczając nasz <strong>cel $7,000</strong> i kończąc na poziomie <strong>104% celu</strong>. Łącznie cały Rhode Island Optimism Walk 2026 zebrał <strong>$193,430.95</strong>. Każdy dolar wspiera oddział APDA Rhode Island i lokalne rodziny, którym służy.</p>
           <div class="goal-bar" data-bar role="img" aria-label="Pasek celu zbiórki wypełniony powyżej 100 procent: zebrano $7,273.75 z celu $7,000"><div class="goal-fill" data-bar-fill></div></div>
-          <div class="goal-note"><span class="goal-amount">$7,273.75</span> zebrano · cel $7,000 · 103%</div>
+          <div class="goal-note"><span class="goal-amount">$7,273.75</span> zebrano · cel $7,000 · 104%</div>
           <div class="thankyou">
             <strong>Dziękujemy.</strong> Każdemu darczyńcy, który wsparł zbiórkę, każdemu sponsorowi, który stanął przy nas, oraz każdemu wolontariuszowi i uczestnikowi marszu, który poświęcił swój czas — ten wynik należy do was wszystkich.
           </div>
@@ -5086,7 +5087,7 @@
           <div class="rule" aria-hidden="true"></div>
           <span class="event-badge event-badge-team">Wydarzenie Team Golomboski</span>
           <h2>Rock the Resort</h2>
-          <p style="margin-top:14px">Nasz coroczny <strong>Concert for a Cure</strong> — wieczór muzyki na żywo dla APDA RI, z portretem Josepha Sr. czuwającym nad koncertem.</p>
+          <p style="margin-top:14px">Nasz coroczny <strong>Concert for a Cure</strong> — popołudnie z muzyką na żywo dla APDA RI, z portretem Josepha Sr. czuwającym nad koncertem.</p>
           <p>Pierwszy koncert wypełnił po brzegi <strong>The Last Resort</strong> w Smithfield <strong>26 kwietnia 2026</strong>. Rock the Resort II powraca w <strong>niedzielę, 11 kwietnia 2027 o 12:00</strong>.</p>
           <p style="margin-top:18px;display:flex;gap:12px;flex-wrap:wrap"><a class="btn btn-outline btn-outline-surface" href="#/rock-the-resort">Zobacz koncert</a> <a class="btn btn-spotify" href="https://open.spotify.com/playlist/3hizfTbhLeLEOgd8L1SuKl" target="_blank" rel="noopener">Słuchaj na Spotify</a></p>
         </div>
@@ -5125,7 +5126,7 @@
             <span class="event-badge event-badge-team">Wydarzenie Team Golomboski</span>
             <h3>Rock the Resort II — Concert for a Cure</h3>
             <p>Nasz coroczny Concert for a Cure — <strong>niedziela, 11 kwietnia 2027 o 12:00</strong> w The Last Resort, Smithfield.</p>
-            <p style="margin-top:10px">Dodaj do kalendarza: <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Rock%20the%20Resort%20II%20%E2%80%94%20Concert%20for%20a%20Cure&amp;dates=20270411T120000/20270411T180000&amp;details=Team%20Golomboski%27s%20annual%20Concert%20for%20a%20Cure%20benefiting%20the%20APDA%20Rhode%20Island%20Chapter.%20Event%20page%3A%20https%3A//teamgolomboski.com/%23/rock-the-resort&amp;location=The%20Last%20Resort%2C%20Smithfield%2C%20RI" target="_blank" rel="noopener">Google</a> · <a href="assets/rock-the-resort-2.ics">Apple / Outlook</a></p>
+            <p style="margin-top:10px">Dodaj do kalendarza: <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Rock%20the%20Resort%20II%20%E2%80%94%20Concert%20for%20a%20Cure&amp;dates=20270411T120000/20270411T180000&amp;ctz=America/New_York&amp;details=Team%20Golomboski%27s%20annual%20Concert%20for%20a%20Cure%20benefiting%20the%20APDA%20Rhode%20Island%20Chapter.%20Event%20page%3A%20https%3A//teamgolomboski.com/%23/rock-the-resort&amp;location=The%20Last%20Resort%2C%20Smithfield%2C%20RI" target="_blank" rel="noopener">Google</a> · <a href="assets/rock-the-resort-2.ics">Apple / Outlook</a></p>
           </div>
         </article>
         <article class="gift-card">
@@ -5470,11 +5471,11 @@
           <p style="font-family:'Public Sans',system-ui,sans-serif;font-style:normal;font-size:.98rem;line-height:1.5;margin-top:14px;color:var(--muted)">— Joseph Golomboski, kapitan zespołu, Team Golomboski</p>
         </div>
         <p style="margin-top:24px">Dodaj swoje nazwisko: podpisz petycję społeczności osób z chorobą Parkinsona, wzywającą Radę, by nadal słuchała — wspólna inicjatywa APDA, The Michael J. Fox Foundation i Parkinson's Foundation.</p>
-        <div style="display:flex;gap:14px;flex-wrap:nowrap;margin-top:24px;min-width:0">
-          <a class="btn btn-outline" style="flex:1 1 0;min-width:0;justify-content:center;text-align:center" href="https://www.ninds.nih.gov/current-research/trans-agency-activities/national-plan-end-parkinsons" target="_blank" rel="noopener">Plan krajowy w NIH</a>
-          <a class="btn btn-outline" style="flex:1 1 0;min-width:0;justify-content:center;text-align:center" href="https://www.apdaparkinson.org/article/apda-applauds-seating-of-the-national-parkinsons-planadvisory-council/" target="_blank" rel="noopener">APDA o planie krajowym</a>
-          <a class="btn btn-outline" style="flex:1 1 0;min-width:0;justify-content:center;text-align:center" href="https://docs.google.com/forms/d/e/1FAIpQLSfCE2FRTIJls7vTWWl-b4qGsHOaak4I7dOHsPadVXDJSzuv8g/viewform" target="_blank" rel="noopener">Podpisz petycję</a>
-          <a class="btn btn-outline" style="flex:1 1 0;min-width:0;justify-content:center;text-align:center" href="https://www.apdaparkinson.org/article/breaking-news-parkinsons-national-advisory-council-december-meeting-focuses-on-opportunities-to-improve-care-and-services/" target="_blank" rel="noopener">Podsumowanie spotkania z 7 grudnia</a>
+        <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:24px;min-width:0">
+          <a class="btn btn-outline" style="flex:1 1 160px;min-width:0;justify-content:center;text-align:center" href="https://www.ninds.nih.gov/current-research/trans-agency-activities/national-plan-end-parkinsons" target="_blank" rel="noopener">Plan krajowy w NIH</a>
+          <a class="btn btn-outline" style="flex:1 1 160px;min-width:0;justify-content:center;text-align:center" href="https://www.apdaparkinson.org/article/apda-applauds-seating-of-the-national-parkinsons-planadvisory-council/" target="_blank" rel="noopener">APDA o planie krajowym</a>
+          <a class="btn btn-outline" style="flex:1 1 160px;min-width:0;justify-content:center;text-align:center" href="https://docs.google.com/forms/d/e/1FAIpQLSfCE2FRTIJls7vTWWl-b4qGsHOaak4I7dOHsPadVXDJSzuv8g/viewform" target="_blank" rel="noopener">Podpisz petycję</a>
+          <a class="btn btn-outline" style="flex:1 1 160px;min-width:0;justify-content:center;text-align:center" href="https://www.apdaparkinson.org/article/breaking-news-parkinsons-national-advisory-council-december-meeting-focuses-on-opportunities-to-improve-care-and-services/" target="_blank" rel="noopener">Podsumowanie spotkania z 7 grudnia</a>
         </div>
       </div>
         <figure class="recap-photo">
@@ -5623,7 +5624,7 @@
           <div class="sub2">Total deste ano</div>
         </div>
         <div class="stat">
-          <div class="num" data-count="103" data-format="percent">103%</div>
+          <div class="num" data-count="104" data-format="percent">104%</div>
           <div class="lbl">do objetivo</div>
           <div class="sub2">Objetivo superado!</div>
         </div>
@@ -5654,9 +5655,9 @@
           <span class="event-badge event-badge-chapter">Evento do Capítulo APDA Rhode Island</span>
           <h2>2026 Foi o Nosso Maior Ano de Sempre</h2>
           <p style="margin-top:14px">A <strong>3 de outubro de 2026</strong>, a Team Golomboski foi para o caminho na <strong>Rhode Island Optimism Walk</strong> — e esta comunidade apareceu em grande.</p>
-          <p>A nossa equipa angariou <strong>$7,273.75</strong>, ultrapassando o nosso <strong>objetivo de $7,000</strong> e terminando nos <strong>103% do objetivo</strong>. No total, a Rhode Island Optimism Walk 2026 angariou <strong>$193,430.95</strong>. Cada dólar apoia o Capítulo APDA Rhode Island e as famílias locais que ele serve.</p>
+          <p>A nossa equipa angariou <strong>$7,273.75</strong>, ultrapassando o nosso <strong>objetivo de $7,000</strong> e terminando nos <strong>104% do objetivo</strong>. No total, a Rhode Island Optimism Walk 2026 angariou <strong>$193,430.95</strong>. Cada dólar apoia o Capítulo APDA Rhode Island e as famílias locais que ele serve.</p>
           <div class="goal-bar" data-bar role="img" aria-label="Barra do objetivo de angariação preenchida para além dos 100 por cento: $7,273.75 angariados de um objetivo de $7,000"><div class="goal-fill" data-bar-fill></div></div>
-          <div class="goal-note"><span class="goal-amount">$7,273.75</span> angariados · objetivo de $7,000 · 103%</div>
+          <div class="goal-note"><span class="goal-amount">$7,273.75</span> angariados · objetivo de $7,000 · 104%</div>
           <div class="thankyou">
             <strong>Obrigado.</strong> A cada doador que contribuiu, a cada patrocinador que esteve connosco e a cada voluntário e participante que deu o seu tempo — este resultado pertence a todos vocês.
           </div>
@@ -5677,7 +5678,7 @@
           <div class="rule" aria-hidden="true"></div>
           <span class="event-badge event-badge-team">Evento da Team Golomboski</span>
           <h2>Rock the Resort</h2>
-          <p style="margin-top:14px">O nosso <strong>Concert for a Cure</strong> anual — uma noite de música ao vivo para a APDA RI, com o retrato de Joseph Sr. a olhar pelo espetáculo.</p>
+          <p style="margin-top:14px">O nosso <strong>Concert for a Cure</strong> anual — uma tarde de música ao vivo para a APDA RI, com o retrato de Joseph Sr. a olhar pelo espetáculo.</p>
           <p>O primeiro concerto encheu o <strong>The Last Resort</strong>, em Smithfield, a <strong>26 de abril de 2026</strong>. O Rock the Resort II regressa no <strong>domingo, 11 de abril de 2027 às 12:00 PM</strong>.</p>
           <p style="margin-top:18px;display:flex;gap:12px;flex-wrap:wrap"><a class="btn btn-outline btn-outline-surface" href="#/rock-the-resort">Ver o Concerto</a> <a class="btn btn-spotify" href="https://open.spotify.com/playlist/3hizfTbhLeLEOgd8L1SuKl" target="_blank" rel="noopener">Ouvir no Spotify</a></p>
         </div>
@@ -5716,7 +5717,7 @@
             <span class="event-badge event-badge-team">Evento da Team Golomboski</span>
             <h3>Rock the Resort II — Concert for a Cure</h3>
             <p>O nosso Concert for a Cure anual — <strong>domingo, 11 de abril de 2027 às 12:00 PM</strong> no The Last Resort, Smithfield.</p>
-            <p style="margin-top:10px">Adicionar ao calendário: <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Rock%20the%20Resort%20II%20%E2%80%94%20Concert%20for%20a%20Cure&amp;dates=20270411T120000/20270411T180000&amp;details=Team%20Golomboski%27s%20annual%20Concert%20for%20a%20Cure%20benefiting%20the%20APDA%20Rhode%20Island%20Chapter.%20Event%20page%3A%20https%3A//teamgolomboski.com/%23/rock-the-resort&amp;location=The%20Last%20Resort%2C%20Smithfield%2C%20RI" target="_blank" rel="noopener">Google</a> · <a href="assets/rock-the-resort-2.ics">Apple / Outlook</a></p>
+            <p style="margin-top:10px">Adicionar ao calendário: <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Rock%20the%20Resort%20II%20%E2%80%94%20Concert%20for%20a%20Cure&amp;dates=20270411T120000/20270411T180000&amp;ctz=America/New_York&amp;details=Team%20Golomboski%27s%20annual%20Concert%20for%20a%20Cure%20benefiting%20the%20APDA%20Rhode%20Island%20Chapter.%20Event%20page%3A%20https%3A//teamgolomboski.com/%23/rock-the-resort&amp;location=The%20Last%20Resort%2C%20Smithfield%2C%20RI" target="_blank" rel="noopener">Google</a> · <a href="assets/rock-the-resort-2.ics">Apple / Outlook</a></p>
           </div>
         </article>
         <article class="gift-card">
@@ -6061,11 +6062,11 @@
           <p style="font-family:'Public Sans',system-ui,sans-serif;font-style:normal;font-size:.98rem;line-height:1.5;margin-top:14px;color:var(--muted)">— Joseph Golomboski, Capitão da Equipa, Team Golomboski</p>
         </div>
         <p style="margin-top:24px">Junte o seu nome: assine a petição da comunidade do Parkinson que pede ao Conselho que continue a ouvir — um esforço conjunto da APDA, da The Michael J. Fox Foundation e da Parkinson's Foundation.</p>
-        <div style="display:flex;gap:14px;flex-wrap:nowrap;margin-top:24px;min-width:0">
-          <a class="btn btn-outline" style="flex:1 1 0;min-width:0;justify-content:center;text-align:center" href="https://www.ninds.nih.gov/current-research/trans-agency-activities/national-plan-end-parkinsons" target="_blank" rel="noopener">O Plano Nacional no NIH</a>
-          <a class="btn btn-outline" style="flex:1 1 0;min-width:0;justify-content:center;text-align:center" href="https://www.apdaparkinson.org/article/apda-applauds-seating-of-the-national-parkinsons-planadvisory-council/" target="_blank" rel="noopener">A APDA sobre o Plano Nacional</a>
-          <a class="btn btn-outline" style="flex:1 1 0;min-width:0;justify-content:center;text-align:center" href="https://docs.google.com/forms/d/e/1FAIpQLSfCE2FRTIJls7vTWWl-b4qGsHOaak4I7dOHsPadVXDJSzuv8g/viewform" target="_blank" rel="noopener">Assinar a Petição</a>
-          <a class="btn btn-outline" style="flex:1 1 0;min-width:0;justify-content:center;text-align:center" href="https://www.apdaparkinson.org/article/breaking-news-parkinsons-national-advisory-council-december-meeting-focuses-on-opportunities-to-improve-care-and-services/" target="_blank" rel="noopener">Resumo da reunião de 7 de dez.</a>
+        <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:24px;min-width:0">
+          <a class="btn btn-outline" style="flex:1 1 160px;min-width:0;justify-content:center;text-align:center" href="https://www.ninds.nih.gov/current-research/trans-agency-activities/national-plan-end-parkinsons" target="_blank" rel="noopener">O Plano Nacional no NIH</a>
+          <a class="btn btn-outline" style="flex:1 1 160px;min-width:0;justify-content:center;text-align:center" href="https://www.apdaparkinson.org/article/apda-applauds-seating-of-the-national-parkinsons-planadvisory-council/" target="_blank" rel="noopener">A APDA sobre o Plano Nacional</a>
+          <a class="btn btn-outline" style="flex:1 1 160px;min-width:0;justify-content:center;text-align:center" href="https://docs.google.com/forms/d/e/1FAIpQLSfCE2FRTIJls7vTWWl-b4qGsHOaak4I7dOHsPadVXDJSzuv8g/viewform" target="_blank" rel="noopener">Assinar a Petição</a>
+          <a class="btn btn-outline" style="flex:1 1 160px;min-width:0;justify-content:center;text-align:center" href="https://www.apdaparkinson.org/article/breaking-news-parkinsons-national-advisory-council-december-meeting-focuses-on-opportunities-to-improve-care-and-services/" target="_blank" rel="noopener">Resumo da reunião de 7 de dez.</a>
         </div>
       </div>
         <figure class="recap-photo">
@@ -7883,7 +7884,7 @@
         <div class="rule" aria-hidden="true"></div>
         <h2>What We've Built Together</h2>
         <p style="margin-top:14px">Joseph Golomboski Jr. and Alicia Golomboski co-founded <strong>Team Golomboski in 2014</strong> in honor of their father, <strong>Joseph P. Golomboski Sr. (1960–2019)</strong>, who was diagnosed with early-onset Parkinson's disease at age 44 and passed away on August 9, 2019.</p>
-        <p>What began as a family walk team has grown through consistency and community. Year after year, Joseph and Alicia have walked, fundraised, and invited neighbors, friends, sponsors, and local businesses to stand with Rhode Island families living with Parkinson's. Since 2014, Team Golomboski has raised <strong>over $40,000 for APDA RI</strong> — including <strong>$7,273.75 in 2026, 103% of the team's $7,000 goal</strong>. The team has grown beyond family to include friends, colleagues, and community members — and everyone is welcome to join.</p>
+        <p>What began as a family walk team has grown through consistency and community. Year after year, Joseph and Alicia have walked, fundraised, and invited neighbors, friends, sponsors, and local businesses to stand with Rhode Island families living with Parkinson's. Since 2014, Team Golomboski has raised <strong>over $40,000 for APDA RI</strong> — including <strong>$7,273.75 in 2026, 104% of the team's $7,000 goal</strong>. The team has grown beyond family to include friends, colleagues, and community members — and everyone is welcome to join.</p>
         <p>Together, they have helped shape a calendar of events that brings people together for the cause throughout the year — not only on walk day, but in concert halls, comedy rooms, and neighborhoods across the state.</p>
         </div>
         <figure class="recap-photo beside-figure">
@@ -8158,7 +8159,7 @@
         <div class="rule" aria-hidden="true"></div>
         <h2>Lo que hemos construido juntos</h2>
         <p style="margin-top:14px">Joseph Golomboski Jr. y Alicia Golomboski cofundaron <strong>Team Golomboski en 2014</strong> en honor a su padre, <strong>Joseph P. Golomboski Sr. (1960–2019)</strong>, a quien le diagnosticaron Parkinson de inicio temprano a los 44 años y que falleció el 9 de agosto de 2019.</p>
-        <p>Lo que empezó como un equipo familiar de caminata ha crecido a base de constancia y comunidad. Año tras año, Joseph y Alicia han caminado, recaudado fondos e invitado a vecinos, amigos, patrocinadores y negocios locales a acompañar a las familias de Rhode Island que viven con Parkinson. Desde 2014, Team Golomboski ha recaudado <strong>más de $40,000 para APDA RI</strong> — incluidos <strong>$7,273.75 en 2026, el 103% de la meta de $7,000 del equipo</strong>. El equipo ha crecido más allá de la familia para incluir amigos, colegas y miembros de la comunidad — y todas las personas son bienvenidas a unirse.</p>
+        <p>Lo que empezó como un equipo familiar de caminata ha crecido a base de constancia y comunidad. Año tras año, Joseph y Alicia han caminado, recaudado fondos e invitado a vecinos, amigos, patrocinadores y negocios locales a acompañar a las familias de Rhode Island que viven con Parkinson. Desde 2014, Team Golomboski ha recaudado <strong>más de $40,000 para APDA RI</strong> — incluidos <strong>$7,273.75 en 2026, el 104% de la meta de $7,000 del equipo</strong>. El equipo ha crecido más allá de la familia para incluir amigos, colegas y miembros de la comunidad — y todas las personas son bienvenidas a unirse.</p>
         <p>Juntos, han ayudado a dar forma a un calendario de eventos que reúne a la gente por la causa durante todo el año — no solo el día de la caminata, sino en salas de conciertos, salas de comedia y barrios de todo el estado.</p>
         </div>
         <figure class="recap-photo beside-figure">
@@ -8433,7 +8434,7 @@
         <div class="rule" aria-hidden="true"></div>
         <h2>Co zbudowaliśmy razem</h2>
         <p style="margin-top:14px">Joseph Golomboski Jr. i Alicia Golomboski współzałożyli <strong>Team Golomboski w 2014</strong> roku na cześć swojego ojca, <strong>Josepha P. Golomboski Sr. (1960–2019)</strong>, u którego zdiagnozowano chorobę Parkinsona o wczesnym początku w wieku 44 lat i który zmarł 9 sierpnia 2019 roku.</p>
-        <p>To, co zaczęło się jako rodzinny zespół marszowy, urosło dzięki konsekwencji i społeczności. Rok po roku Joseph i Alicia maszerowali, prowadzili zbiórki i zapraszali sąsiadów, przyjaciół, sponsorów i lokalne firmy, by stanęli przy rodzinach z Rhode Island żyjących z chorobą Parkinsona. Od 2014 roku Team Golomboski zebrał <strong>ponad $40,000 dla APDA RI</strong> — w tym <strong>$7,273.75 w 2026 roku, 103% celu zespołu wynoszącego $7,000</strong>. Zespół urósł poza rodzinę, obejmując przyjaciół, współpracowników i członków społeczności — a każdy jest mile widziany, by dołączyć.</p>
+        <p>To, co zaczęło się jako rodzinny zespół marszowy, urosło dzięki konsekwencji i społeczności. Rok po roku Joseph i Alicia maszerowali, prowadzili zbiórki i zapraszali sąsiadów, przyjaciół, sponsorów i lokalne firmy, by stanęli przy rodzinach z Rhode Island żyjących z chorobą Parkinsona. Od 2014 roku Team Golomboski zebrał <strong>ponad $40,000 dla APDA RI</strong> — w tym <strong>$7,273.75 w 2026 roku, 104% celu zespołu wynoszącego $7,000</strong>. Zespół urósł poza rodzinę, obejmując przyjaciół, współpracowników i członków społeczności — a każdy jest mile widziany, by dołączyć.</p>
         <p>Razem pomogli ukształtować kalendarz wydarzeń, który jednoczy ludzi wokół sprawy przez cały rok — nie tylko w dniu marszu, lecz także w salach koncertowych, klubach komediowych i dzielnicach w całym stanie.</p>
         </div>
         <figure class="recap-photo beside-figure">
@@ -8708,7 +8709,7 @@
         <div class="rule" aria-hidden="true"></div>
         <h2>O que Construímos Juntos</h2>
         <p style="margin-top:14px">Joseph Golomboski Jr. e Alicia Golomboski cofundaram a <strong>Team Golomboski em 2014</strong> em honra do seu pai, <strong>Joseph P. Golomboski Sr. (1960–2019)</strong>, que foi diagnosticado com doença de Parkinson de início precoce aos 44 anos e faleceu a 9 de agosto de 2019.</p>
-        <p>O que começou como uma equipa familiar de caminhada cresceu através da consistência e da comunidade. Ano após ano, Joseph e Alicia caminharam, angariaram fundos e convidaram vizinhos, amigos, patrocinadores e empresas locais a estar ao lado das famílias de Rhode Island que vivem com Parkinson. Desde 2014, a Team Golomboski angariou <strong>mais de $40,000 para a APDA RI</strong> — incluindo <strong>$7,273.75 em 2026, 103% do objetivo de $7,000 da equipa</strong>. A equipa cresceu para além da família, incluindo amigos, colegas e membros da comunidade — e todos são bem-vindos a juntar-se.</p>
+        <p>O que começou como uma equipa familiar de caminhada cresceu através da consistência e da comunidade. Ano após ano, Joseph e Alicia caminharam, angariaram fundos e convidaram vizinhos, amigos, patrocinadores e empresas locais a estar ao lado das famílias de Rhode Island que vivem com Parkinson. Desde 2014, a Team Golomboski angariou <strong>mais de $40,000 para a APDA RI</strong> — incluindo <strong>$7,273.75 em 2026, 104% do objetivo de $7,000 da equipa</strong>. A equipa cresceu para além da família, incluindo amigos, colegas e membros da comunidade — e todos são bem-vindos a juntar-se.</p>
         <p>Juntos, ajudaram a moldar um calendário de eventos que junta as pessoas pela causa ao longo de todo o ano — não só no dia da caminhada, mas em salas de concertos, salas de comédia e bairros de todo o estado.</p>
         </div>
         <figure class="recap-photo beside-figure">
@@ -9001,7 +9002,7 @@
           <div class="sub2">Our biggest year yet</div>
         </div>
         <div class="stat">
-          <div class="num" data-count="103" data-format="percent">103%</div>
+          <div class="num" data-count="104" data-format="percent">104%</div>
           <div class="lbl">of the 2026 goal</div>
           <div class="sub2">$7,000 goal surpassed</div>
         </div>
@@ -9070,9 +9071,9 @@
           <div class="rule" aria-hidden="true"></div>
           <span class="event-badge event-badge-chapter">APDA Rhode Island Chapter Event</span>
           <h2>2026: The Goal, Beaten</h2>
-          <p style="margin-top:14px">For the <strong>2026 Rhode Island Optimism Walk</strong>, Team Golomboski set a goal of <strong>$7,000</strong> — and this community pushed past it. The team finished with <strong>$7,273.75</strong>, or <strong>103% of goal</strong>.</p>
+          <p style="margin-top:14px">For the <strong>2026 Rhode Island Optimism Walk</strong>, Team Golomboski set a goal of <strong>$7,000</strong> — and this community pushed past it. The team finished with <strong>$7,273.75</strong>, or <strong>104% of goal</strong>.</p>
           <div class="goal-bar" data-bar role="img" aria-label="Fundraising goal bar filled past 100 percent: $7,273.75 raised of a $7,000 goal"><div class="goal-fill" data-bar-fill></div></div>
-          <div class="goal-note"><span class="goal-amount">$7,273.75</span> raised · $7,000 goal · 103%</div>
+          <div class="goal-note"><span class="goal-amount">$7,273.75</span> raised · $7,000 goal · 104%</div>
           <p class="impact-chapter-line">Team Golomboski was part of something even bigger: the full <strong>2026 Rhode Island Optimism Walk raised $193,430.95</strong> for APDA RI — proof of what this state does when it shows up together.</p>
           <div class="thankyou">
             <strong>Thank you.</strong> To every donor who gave, every sponsor who stood with us, and every walker and volunteer who gave their time — this result belongs to all of you.
@@ -9396,7 +9397,7 @@
           <div class="sub2">Nuestro año más grande</div>
         </div>
         <div class="stat">
-          <div class="num">103%</div>
+          <div class="num">104%</div>
           <div class="lbl">de la meta de 2026</div>
           <div class="sub2">Meta de $7,000 superada</div>
         </div>
@@ -9465,9 +9466,9 @@
           <div class="rule" aria-hidden="true"></div>
           <span class="event-badge event-badge-chapter">Evento del capítulo APDA Rhode Island</span>
           <h2>2026: la meta, superada</h2>
-          <p style="margin-top:14px">Para la <strong>Rhode Island Optimism Walk de 2026</strong>, Team Golomboski se fijó una meta de <strong>$7,000</strong> — y esta comunidad la superó. El equipo terminó con <strong>$7,273.75</strong>, el <strong>103% de la meta</strong>.</p>
+          <p style="margin-top:14px">Para la <strong>Rhode Island Optimism Walk de 2026</strong>, Team Golomboski se fijó una meta de <strong>$7,000</strong> — y esta comunidad la superó. El equipo terminó con <strong>$7,273.75</strong>, el <strong>104% de la meta</strong>.</p>
           <div class="goal-bar" data-bar role="img" aria-label="Barra de la meta de recaudación, llena más allá del 100 por ciento: $7,273.75 recaudados de una meta de $7,000"><div class="goal-fill" data-bar-fill></div></div>
-          <div class="goal-note"><span class="goal-amount">$7,273.75</span> recaudados · meta de $7,000 · 103%</div>
+          <div class="goal-note"><span class="goal-amount">$7,273.75</span> recaudados · meta de $7,000 · 104%</div>
           <p class="impact-chapter-line">Team Golomboski formó parte de algo aún más grande: la <strong>Rhode Island Optimism Walk de 2026 recaudó $193,430.95</strong> para APDA RI — la prueba de lo que este estado hace cuando se presenta unido.</p>
           <div class="thankyou">
             <strong>Gracias.</strong> A cada donante que aportó, cada patrocinador que nos acompañó y cada caminante y voluntario que dio su tiempo — este resultado es de todos ustedes.
@@ -9789,7 +9790,7 @@
           <div class="sub2">Nasz największy rok do tej pory</div>
         </div>
         <div class="stat">
-          <div class="num">103%</div>
+          <div class="num">104%</div>
           <div class="lbl">celu na 2026 rok</div>
           <div class="sub2">Cel $7,000 przekroczony</div>
         </div>
@@ -9858,9 +9859,9 @@
           <div class="rule" aria-hidden="true"></div>
           <span class="event-badge event-badge-chapter">Wydarzenie oddziału APDA Rhode Island</span>
           <h2>2026: Cel pobity</h2>
-          <p style="margin-top:14px">Na <strong>Rhode Island Optimism Walk 2026</strong> Team Golomboski postawił sobie cel <strong>$7,000</strong> — a ta społeczność popchnęła go dalej. Zespół zakończył z kwotą <strong>$7,273.75</strong>, czyli <strong>103% celu</strong>.</p>
+          <p style="margin-top:14px">Na <strong>Rhode Island Optimism Walk 2026</strong> Team Golomboski postawił sobie cel <strong>$7,000</strong> — a ta społeczność popchnęła go dalej. Zespół zakończył z kwotą <strong>$7,273.75</strong>, czyli <strong>104% celu</strong>.</p>
           <div class="goal-bar" data-bar role="img" aria-label="Pasek celu zbiórki wypełniony powyżej 100 procent: zebrano $7,273.75 z celu $7,000"><div class="goal-fill" data-bar-fill></div></div>
-          <div class="goal-note"><span class="goal-amount">$7,273.75</span> zebrano · cel $7,000 · 103%</div>
+          <div class="goal-note"><span class="goal-amount">$7,273.75</span> zebrano · cel $7,000 · 104%</div>
           <p class="impact-chapter-line">Team Golomboski był częścią czegoś jeszcze większego: cały <strong>Rhode Island Optimism Walk 2026 zebrał $193,430.95</strong> dla APDA RI — dowód na to, co ten stan robi, gdy pojawia się razem.</p>
           <div class="thankyou">
             <strong>Dziękujemy.</strong> Każdemu darczyńcy, który wsparł zbiórkę, każdemu sponsorowi, który stanął przy nas, oraz każdemu uczestnikowi marszu i wolontariuszowi, który poświęcił swój czas — ten wynik należy do was wszystkich.
@@ -10183,7 +10184,7 @@
           <div class="sub2">O nosso maior ano de sempre</div>
         </div>
         <div class="stat">
-          <div class="num" data-count="103" data-format="percent">103%</div>
+          <div class="num" data-count="104" data-format="percent">104%</div>
           <div class="lbl">do objetivo de 2026</div>
           <div class="sub2">Objetivo de $7,000 superado</div>
         </div>
@@ -10252,9 +10253,9 @@
           <div class="rule" aria-hidden="true"></div>
           <span class="event-badge event-badge-chapter">Evento do Capítulo APDA Rhode Island</span>
           <h2>2026: O Objetivo, Superado</h2>
-          <p style="margin-top:14px">Para a <strong>Rhode Island Optimism Walk 2026</strong>, a Team Golomboski definiu um objetivo de <strong>$7,000</strong> — e esta comunidade ultrapassou-o. A equipa terminou com <strong>$7,273.75</strong>, ou seja, <strong>103% do objetivo</strong>.</p>
+          <p style="margin-top:14px">Para a <strong>Rhode Island Optimism Walk 2026</strong>, a Team Golomboski definiu um objetivo de <strong>$7,000</strong> — e esta comunidade ultrapassou-o. A equipa terminou com <strong>$7,273.75</strong>, ou seja, <strong>104% do objetivo</strong>.</p>
           <div class="goal-bar" data-bar role="img" aria-label="Barra do objetivo de angariação preenchida para além dos 100 por cento: $7,273.75 angariados de um objetivo de $7,000"><div class="goal-fill" data-bar-fill></div></div>
-          <div class="goal-note"><span class="goal-amount">$7,273.75</span> angariados · objetivo de $7,000 · 103%</div>
+          <div class="goal-note"><span class="goal-amount">$7,273.75</span> angariados · objetivo de $7,000 · 104%</div>
           <p class="impact-chapter-line">A Team Golomboski fez parte de algo ainda maior: a <strong>Rhode Island Optimism Walk 2026, no seu conjunto, angariou $193,430.95</strong> para a APDA RI — a prova do que este estado faz quando aparece unido.</p>
           <div class="thankyou">
             <strong>Obrigado.</strong> A cada doador que contribuiu, a cada patrocinador que esteve connosco e a cada participante e voluntário que deu o seu tempo — este resultado pertence a todos vocês.
@@ -10724,17 +10725,17 @@
           <div class="event-body">
             <span class="event-badge event-badge-chapter">APDA Rhode Island Chapter Event</span>
             <h3>2026 Rhode Island Optimism Walk &amp; 5K</h3>
-            <p>Team Golomboski's biggest walk yet. The team raised <strong>$7,273.75</strong>, finishing at <strong>103% of its $7,000 goal</strong> for the APDA RI Chapter.</p>
+            <p>Team Golomboski's biggest walk yet. The team raised <strong>$7,273.75</strong>, finishing at <strong>104% of its $7,000 goal</strong> for the APDA RI Chapter.</p>
             <figure class="event-photo">
               <a href="#/galleries" aria-label="See photos from the 2026 Rhode Island Optimism Walk and 5K in the Photo Galleries"><img src="assets/walk-ribbon-cutting-thumb.jpg" alt="Joseph Golomboski Jr. at the left with a group holding a ceremonial ribbon outdoors under balloons at the Optimism Walk, with the walk crowd behind them, including the walk honoree, APDA RI Executive Director Michelle Mach, and Warwick Mayor Frank Picozzi" width="640" height="427" loading="lazy" /></a>
               <figcaption>Ribbon cutting at the 28th Annual APDA RI Optimism Walk &amp; 5K Fun Run — with the walk honoree, APDA RI Executive Director Michelle Mach, and Warwick Mayor Frank Picozzi. Warwick City Park, October 3, 2026.</figcaption>
             </figure>
             <div class="team-progress" data-bar>
-              <p class="team-progress-label" id="teamProgressLabel">Team Golomboski raised <strong>$7,273.75</strong> — 103% of its $7,000 goal.</p>
-              <div class="team-progress-track" role="progressbar" aria-labelledby="teamProgressLabel" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" aria-valuetext="103% of the $7,000 goal — $7,273.75 raised">
+              <p class="team-progress-label" id="teamProgressLabel">Team Golomboski raised <strong>$7,273.75</strong> — 104% of its $7,000 goal.</p>
+              <div class="team-progress-track" role="progressbar" aria-labelledby="teamProgressLabel" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" aria-valuetext="104% of the $7,000 goal — $7,273.75 raised">
                 <div class="team-progress-fill" data-bar-fill></div>
               </div>
-              <p class="team-progress-caption">103% of the $7,000 goal.</p>
+              <p class="team-progress-caption">104% of the $7,000 goal.</p>
               <span class="sr-only">Team Golomboski raised $7,273.75, which is 103 percent of its $7,000 goal. The goal was exceeded.</span>
             </div>
             <p class="walk-total">The 2026 walk raised <strong>$193,430.95</strong> for APDA RI.</p>
@@ -10752,7 +10753,7 @@
           <div class="event-body">
             <span class="event-badge event-badge-team">Team Golomboski Event</span>
             <h3>Rock the Resort: Concert for a Cure</h3>
-            <p>A night of live music in support of the Parkinson's community, hosted at The Last Resort — proof that a fundraiser can sound as good as it feels.</p>
+            <p>An afternoon of live music in support of the Parkinson's community, hosted at The Last Resort — proof that a fundraiser can sound as good as it feels.</p>
             <figure class="event-photo">
               <a href="#/rock-the-resort" aria-label="Visit the Rock the Resort page"><img src="assets/rock-the-resort-team-thumb.jpg" alt="Joseph Golomboski with Team Golomboski members and friends at a table at Rock the Resort, The Last Resort, Smithfield" width="640" height="427" loading="lazy" /></a>
               <figcaption>Team Golomboski and friends at Rock the Resort — The Last Resort, Smithfield, April 26, 2026.</figcaption>
@@ -10951,7 +10952,7 @@
             <span class="event-badge event-badge-team">Evento de Team Golomboski</span>
             <h3>Rock the Resort II — Concert for a Cure</h3>
             <p>Nuestro Concert for a Cure anual regresa a <strong>The Last Resort</strong> en Smithfield el <strong>domingo 11 de abril de 2027 a las 12:00 PM</strong>.</p>
-            <p style="margin-top:14px">Agregar al calendario: <a class="more-link" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Rock%20the%20Resort%20II%20%E2%80%94%20Concert%20for%20a%20Cure&amp;dates=20270411T120000/20270411T180000&amp;details=Team%20Golomboski%27s%20annual%20Concert%20for%20a%20Cure%20benefiting%20the%20APDA%20Rhode%20Island%20Chapter.%20Event%20page%3A%20https%3A//teamgolomboski.com/%23/rock-the-resort&amp;location=The%20Last%20Resort%2C%20Smithfield%2C%20RI" target="_blank" rel="noopener">Google Calendar</a> · <a class="more-link" href="assets/rock-the-resort-2.ics">Apple / Outlook (.ics)</a></p>
+            <p style="margin-top:14px">Agregar al calendario: <a class="more-link" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Rock%20the%20Resort%20II%20%E2%80%94%20Concert%20for%20a%20Cure&amp;dates=20270411T120000/20270411T180000&amp;ctz=America/New_York&amp;details=Team%20Golomboski%27s%20annual%20Concert%20for%20a%20Cure%20benefiting%20the%20APDA%20Rhode%20Island%20Chapter.%20Event%20page%3A%20https%3A//teamgolomboski.com/%23/rock-the-resort&amp;location=The%20Last%20Resort%2C%20Smithfield%2C%20RI" target="_blank" rel="noopener">Google Calendar</a> · <a class="more-link" href="assets/rock-the-resort-2.ics">Apple / Outlook (.ics)</a></p>
           </div>
         </article>
 
@@ -11046,17 +11047,17 @@
           <div class="event-body">
             <span class="event-badge event-badge-chapter">Evento del capítulo APDA Rhode Island</span>
             <h3>2026 Rhode Island Optimism Walk &amp; 5K</h3>
-            <p>La caminata más grande de Team Golomboski hasta ahora. El equipo recaudó <strong>$7,273.75</strong>, terminando en el <strong>103% de su meta de $7,000</strong> para el capítulo APDA RI.</p>
+            <p>La caminata más grande de Team Golomboski hasta ahora. El equipo recaudó <strong>$7,273.75</strong>, terminando en el <strong>104% de su meta de $7,000</strong> para el capítulo APDA RI.</p>
             <figure class="event-photo">
               <a href="#/galleries" aria-label="Ver fotos de la Rhode Island Optimism Walk y 5K de 2026 en las Galerías de fotos"><img src="assets/walk-ribbon-cutting-thumb.jpg" alt="Joseph Golomboski Jr. a la izquierda con un grupo sosteniendo una cinta ceremonial al aire libre bajo globos en la Optimism Walk, con la multitud de la caminata detrás, incluida la homenajeada de la caminata, la directora ejecutiva de APDA RI Michelle Mach, y el alcalde de Warwick Frank Picozzi" width="640" height="427" loading="lazy" /></a>
               <figcaption>Corte de cinta en la 28.ª Rhode Island Optimism Walk &amp; 5K Fun Run anual de APDA RI — con la homenajeada de la caminata, la directora ejecutiva de APDA RI Michelle Mach, y el alcalde de Warwick Frank Picozzi. Warwick City Park, 3 de octubre de 2026.</figcaption>
             </figure>
             <div class="team-progress" data-bar>
-              <p class="team-progress-label" id="teamProgressLabelEs">Team Golomboski recaudó <strong>$7,273.75</strong> — el 103% de su meta de $7,000.</p>
-              <div class="team-progress-track" role="progressbar" aria-labelledby="teamProgressLabelEs" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" aria-valuetext="103% de la meta de $7,000 — $7,273.75 recaudados">
+              <p class="team-progress-label" id="teamProgressLabelEs">Team Golomboski recaudó <strong>$7,273.75</strong> — el 104% de su meta de $7,000.</p>
+              <div class="team-progress-track" role="progressbar" aria-labelledby="teamProgressLabelEs" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" aria-valuetext="104% de la meta de $7,000 — $7,273.75 recaudados">
                 <div class="team-progress-fill" data-bar-fill></div>
               </div>
-              <p class="team-progress-caption">103% de la meta de $7,000.</p>
+              <p class="team-progress-caption">104% de la meta de $7,000.</p>
               <span class="sr-only">Team Golomboski recaudó $7,273.75, que es el 103 por ciento de su meta de $7,000. La meta fue superada.</span>
             </div>
             <p class="walk-total">La caminata de 2026 recaudó <strong>$193,430.95</strong> para APDA RI.</p>
@@ -11074,7 +11075,7 @@
           <div class="event-body">
             <span class="event-badge event-badge-team">Evento de Team Golomboski</span>
             <h3>Rock the Resort: Concert for a Cure</h3>
-            <p>Una noche de música en vivo en apoyo a la comunidad del Parkinson, celebrada en The Last Resort — la prueba de que una recaudación puede sonar tan bien como se siente.</p>
+            <p>Una tarde de música en vivo en apoyo a la comunidad del Parkinson, celebrada en The Last Resort — la prueba de que una recaudación puede sonar tan bien como se siente.</p>
             <figure class="event-photo">
               <a href="#/rock-the-resort" aria-label="Visitar la página de Rock the Resort"><img src="assets/rock-the-resort-team-thumb.jpg" alt="Joseph Golomboski con miembros y amigos de Team Golomboski en una mesa en Rock the Resort, The Last Resort, Smithfield" width="640" height="427" loading="lazy" /></a>
               <figcaption>Team Golomboski y amigos en Rock the Resort — The Last Resort, Smithfield, 26 de abril de 2026.</figcaption>
@@ -11273,7 +11274,7 @@
             <span class="event-badge event-badge-team">Wydarzenie Team Golomboski</span>
             <h3>Rock the Resort II — Concert for a Cure</h3>
             <p>Nasz coroczny Concert for a Cure powraca do <strong>The Last Resort</strong> w Smithfield w <strong>niedzielę, 11 kwietnia 2027 o 12:00</strong>.</p>
-            <p style="margin-top:14px">Dodaj do kalendarza: <a class="more-link" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Rock%20the%20Resort%20II%20%E2%80%94%20Concert%20for%20a%20Cure&amp;dates=20270411T120000/20270411T180000&amp;details=Team%20Golomboski%27s%20annual%20Concert%20for%20a%20Cure%20benefiting%20the%20APDA%20Rhode%20Island%20Chapter.%20Event%20page%3A%20https%3A//teamgolomboski.com/%23/rock-the-resort&amp;location=The%20Last%20Resort%2C%20Smithfield%2C%20RI" target="_blank" rel="noopener">Kalendarz Google</a> · <a class="more-link" href="assets/rock-the-resort-2.ics">Apple / Outlook (.ics)</a></p>
+            <p style="margin-top:14px">Dodaj do kalendarza: <a class="more-link" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Rock%20the%20Resort%20II%20%E2%80%94%20Concert%20for%20a%20Cure&amp;dates=20270411T120000/20270411T180000&amp;ctz=America/New_York&amp;details=Team%20Golomboski%27s%20annual%20Concert%20for%20a%20Cure%20benefiting%20the%20APDA%20Rhode%20Island%20Chapter.%20Event%20page%3A%20https%3A//teamgolomboski.com/%23/rock-the-resort&amp;location=The%20Last%20Resort%2C%20Smithfield%2C%20RI" target="_blank" rel="noopener">Kalendarz Google</a> · <a class="more-link" href="assets/rock-the-resort-2.ics">Apple / Outlook (.ics)</a></p>
           </div>
         </article>
 
@@ -11368,17 +11369,17 @@
           <div class="event-body">
             <span class="event-badge event-badge-chapter">Wydarzenie oddziału APDA Rhode Island</span>
             <h3>2026 Rhode Island Optimism Walk &amp; 5K</h3>
-            <p>Największy marsz Team Golomboski do tej pory. Zespół zebrał <strong>$7,273.75</strong>, kończąc na poziomie <strong>103% swojego celu $7,000</strong> dla oddziału APDA RI.</p>
+            <p>Największy marsz Team Golomboski do tej pory. Zespół zebrał <strong>$7,273.75</strong>, kończąc na poziomie <strong>104% swojego celu $7,000</strong> dla oddziału APDA RI.</p>
             <figure class="event-photo">
               <a href="#/galleries" aria-label="Zobacz zdjęcia z Rhode Island Optimism Walk i 5K 2026 w Galeriach zdjęć"><img src="assets/walk-ribbon-cutting-thumb.jpg" alt="Joseph Golomboski Jr. po lewej z grupą trzymającą uroczystą wstęgę na zewnątrz pod balonami na Optimism Walk, z tłumem marszu za nimi, w tym honorowym gościem marszu, dyrektor wykonawczą APDA RI Michelle Mach i burmistrzem Warwick Frankiem Picozzi" width="640" height="427" loading="lazy" /></a>
               <figcaption>Przecięcie wstęgi na 28. dorocznym APDA RI Optimism Walk &amp; 5K Fun Run — z honorowym gościem marszu, dyrektor wykonawczą APDA RI Michelle Mach i burmistrzem Warwick Frankiem Picozzi. Warwick City Park, 3 października 2026.</figcaption>
             </figure>
             <div class="team-progress" data-bar>
-              <p class="team-progress-label" id="teamProgressLabelPl">Team Golomboski zebrał <strong>$7,273.75</strong> — 103% swojego celu $7,000.</p>
-              <div class="team-progress-track" role="progressbar" aria-labelledby="teamProgressLabelPl" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" aria-valuetext="103% celu $7,000 — zebrano $7,273.75">
+              <p class="team-progress-label" id="teamProgressLabelPl">Team Golomboski zebrał <strong>$7,273.75</strong> — 104% swojego celu $7,000.</p>
+              <div class="team-progress-track" role="progressbar" aria-labelledby="teamProgressLabelPl" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" aria-valuetext="104% celu $7,000 — zebrano $7,273.75">
                 <div class="team-progress-fill" data-bar-fill></div>
               </div>
-              <p class="team-progress-caption">103% celu $7,000.</p>
+              <p class="team-progress-caption">104% celu $7,000.</p>
               <span class="sr-only">Team Golomboski zebrał $7,273.75, co stanowi 103 procent jego celu $7,000. Cel został przekroczony.</span>
             </div>
             <p class="walk-total">Marsz 2026 zebrał <strong>$193,430.95</strong> dla APDA RI.</p>
@@ -11396,7 +11397,7 @@
           <div class="event-body">
             <span class="event-badge event-badge-team">Wydarzenie Team Golomboski</span>
             <h3>Rock the Resort: Concert for a Cure</h3>
-            <p>Wieczór muzyki na żywo wspierający społeczność osób z chorobą Parkinsona, zorganizowany w The Last Resort — dowód na to, że zbiórka może brzmieć tak dobrze, jak się czuje.</p>
+            <p>Popołudnie z muzyką na żywo wspierające społeczność osób z chorobą Parkinsona, zorganizowany w The Last Resort — dowód na to, że zbiórka może brzmieć tak dobrze, jak się czuje.</p>
             <figure class="event-photo">
               <a href="#/rock-the-resort" aria-label="Odwiedź stronę Rock the Resort"><img src="assets/rock-the-resort-team-thumb.jpg" alt="Joseph Golomboski z członkami i przyjaciółmi Team Golomboski przy stole na Rock the Resort, The Last Resort, Smithfield" width="640" height="427" loading="lazy" /></a>
               <figcaption>Team Golomboski i przyjaciele na Rock the Resort — The Last Resort, Smithfield, 26 kwietnia 2026.</figcaption>
@@ -11595,7 +11596,7 @@
             <span class="event-badge event-badge-team">Evento da Team Golomboski</span>
             <h3>Rock the Resort II — Concert for a Cure</h3>
             <p>O nosso Concert for a Cure anual regressa ao <strong>The Last Resort</strong>, em Smithfield, no <strong>domingo, 11 de abril de 2027 às 12:00 PM</strong>.</p>
-            <p style="margin-top:14px">Adicionar ao calendário: <a class="more-link" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Rock%20the%20Resort%20II%20%E2%80%94%20Concert%20for%20a%20Cure&amp;dates=20270411T120000/20270411T180000&amp;details=Team%20Golomboski%27s%20annual%20Concert%20for%20a%20Cure%20benefiting%20the%20APDA%20Rhode%20Island%20Chapter.%20Event%20page%3A%20https%3A//teamgolomboski.com/%23/rock-the-resort&amp;location=The%20Last%20Resort%2C%20Smithfield%2C%20RI" target="_blank" rel="noopener">Google Calendar</a> · <a class="more-link" href="assets/rock-the-resort-2.ics">Apple / Outlook (.ics)</a></p>
+            <p style="margin-top:14px">Adicionar ao calendário: <a class="more-link" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Rock%20the%20Resort%20II%20%E2%80%94%20Concert%20for%20a%20Cure&amp;dates=20270411T120000/20270411T180000&amp;ctz=America/New_York&amp;details=Team%20Golomboski%27s%20annual%20Concert%20for%20a%20Cure%20benefiting%20the%20APDA%20Rhode%20Island%20Chapter.%20Event%20page%3A%20https%3A//teamgolomboski.com/%23/rock-the-resort&amp;location=The%20Last%20Resort%2C%20Smithfield%2C%20RI" target="_blank" rel="noopener">Google Calendar</a> · <a class="more-link" href="assets/rock-the-resort-2.ics">Apple / Outlook (.ics)</a></p>
           </div>
         </article>
 
@@ -11690,17 +11691,17 @@
           <div class="event-body">
             <span class="event-badge event-badge-chapter">Evento do Capítulo APDA Rhode Island</span>
             <h3>2026 Rhode Island Optimism Walk &amp; 5K</h3>
-            <p>A maior caminhada de sempre da Team Golomboski. A equipa angariou <strong>$7,273.75</strong>, terminando nos <strong>103% do seu objetivo de $7,000</strong> para o Capítulo APDA RI.</p>
+            <p>A maior caminhada de sempre da Team Golomboski. A equipa angariou <strong>$7,273.75</strong>, terminando nos <strong>104% do seu objetivo de $7,000</strong> para o Capítulo APDA RI.</p>
             <figure class="event-photo">
               <a href="#/galleries" aria-label="Ver fotografias da Rhode Island Optimism Walk and 5K 2026 nas Galerias de Fotos"><img src="assets/walk-ribbon-cutting-thumb.jpg" alt="Joseph Golomboski Jr. à esquerda, com um grupo a segurar uma fita cerimonial ao ar livre, sob balões, na Optimism Walk, com a multidão da caminhada atrás deles, incluindo a homenageada da caminhada, a Diretora Executiva da APDA RI, Michelle Mach, e o Presidente da Câmara de Warwick, Frank Picozzi" width="640" height="427" loading="lazy" /></a>
               <figcaption>Corte da fita na 28.ª APDA RI Optimism Walk &amp; 5K Fun Run Anual — com a homenageada da caminhada, a Diretora Executiva da APDA RI, Michelle Mach, e o Presidente da Câmara de Warwick, Frank Picozzi. Warwick City Park, 3 de outubro de 2026.</figcaption>
             </figure>
             <div class="team-progress" data-bar>
-              <p class="team-progress-label" id="teamProgressLabelPt">A Team Golomboski angariou <strong>$7,273.75</strong> — 103% do seu objetivo de $7,000.</p>
-              <div class="team-progress-track" role="progressbar" aria-labelledby="teamProgressLabelPt" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" aria-valuetext="103% do objetivo de $7,000 — $7,273.75 angariados">
+              <p class="team-progress-label" id="teamProgressLabelPt">A Team Golomboski angariou <strong>$7,273.75</strong> — 104% do seu objetivo de $7,000.</p>
+              <div class="team-progress-track" role="progressbar" aria-labelledby="teamProgressLabelPt" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" aria-valuetext="104% do objetivo de $7,000 — $7,273.75 angariados">
                 <div class="team-progress-fill" data-bar-fill></div>
               </div>
-              <p class="team-progress-caption">103% do objetivo de $7,000.</p>
+              <p class="team-progress-caption">104% do objetivo de $7,000.</p>
               <span class="sr-only">A Team Golomboski angariou $7,273.75, o que corresponde a 103 por cento do seu objetivo de $7,000. O objetivo foi superado.</span>
             </div>
             <p class="walk-total">A caminhada de 2026 angariou <strong>$193,430.95</strong> para a APDA RI.</p>
@@ -11718,7 +11719,7 @@
           <div class="event-body">
             <span class="event-badge event-badge-team">Evento da Team Golomboski</span>
             <h3>Rock the Resort: Concert for a Cure</h3>
-            <p>Uma noite de música ao vivo em apoio à comunidade do Parkinson, no The Last Resort — a prova de que uma angariação de fundos pode soar tão bem como sabe.</p>
+            <p>Uma tarde de música ao vivo em apoio à comunidade do Parkinson, no The Last Resort — a prova de que uma angariação de fundos pode soar tão bem como sabe.</p>
             <figure class="event-photo">
               <a href="#/rock-the-resort" aria-label="Visitar a página do Rock the Resort"><img src="assets/rock-the-resort-team-thumb.jpg" alt="Joseph Golomboski com membros e amigos da Team Golomboski numa mesa no Rock the Resort, The Last Resort, Smithfield" width="640" height="427" loading="lazy" /></a>
               <figcaption>Team Golomboski e amigos no Rock the Resort — The Last Resort, Smithfield, 26 de abril de 2026.</figcaption>
@@ -11824,7 +11825,7 @@
       <div class="page-hero-text">
       <div class="crumb"><a href="#/">Home</a> · Rock the Resort</div>
       <h1>Rock the Resort</h1>
-      <p>Concert for a Cure — a night of live music at The Last Resort, and now an annual Team Golomboski tradition.</p>
+      <p>Concert for a Cure — an afternoon of live music at The Last Resort, and now an annual Team Golomboski tradition.</p>
       <span class="event-badge event-badge-team" style="margin:18px 0 0">Team Golomboski Event</span>
       </div>
       <figure class="page-hero-photo">
@@ -12049,7 +12050,7 @@
       <div class="page-hero-text">
       <div class="crumb"><a href="#/">Inicio</a> · Rock the Resort</div>
       <h1>Rock the Resort</h1>
-      <p>Concert for a Cure — una noche de música en vivo en The Last Resort, y ahora una tradición anual de Team Golomboski.</p>
+      <p>Concert for a Cure — una tarde de música en vivo en The Last Resort, y ahora una tradición anual de Team Golomboski.</p>
       <span class="event-badge event-badge-team" style="margin:18px 0 0">Evento de Team Golomboski</span>
       </div>
       <figure class="page-hero-photo">
@@ -12092,7 +12093,7 @@
       </div>
       <div class="rtr-logo-block">
         <img src="assets/rock-the-resort-2-logo.png" alt="Rock the Resort 2 — A Concert for a Cure — domingo 11 de abril de 2027, The Last Resort, Smithfield, RI" width="1600" height="1600" loading="lazy" style="display:block;width:100%;max-width:360px;height:auto;margin:24px auto 4px" />
-        <p class="cal-btns" style="margin-top:20px"><a class="btn btn-green btn-lg" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Rock%20the%20Resort%20II%20%E2%80%94%20Concert%20for%20a%20Cure&amp;dates=20270411T120000/20270411T180000&amp;details=Team%20Golomboski%27s%20annual%20Concert%20for%20a%20Cure%20benefiting%20the%20APDA%20Rhode%20Island%20Chapter.%20Event%20page%3A%20https%3A//teamgolomboski.com/%23/rock-the-resort&amp;location=The%20Last%20Resort%2C%20Smithfield%2C%20RI" target="_blank" rel="noopener">Agregar al calendario</a> <a class="btn btn-outline btn-lg" href="assets/rock-the-resort-2.ics">Apple / Outlook (.ics)</a></p>
+        <p class="cal-btns" style="margin-top:20px"><a class="btn btn-green btn-lg" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Rock%20the%20Resort%20II%20%E2%80%94%20Concert%20for%20a%20Cure&amp;dates=20270411T120000/20270411T180000&amp;ctz=America/New_York&amp;details=Team%20Golomboski%27s%20annual%20Concert%20for%20a%20Cure%20benefiting%20the%20APDA%20Rhode%20Island%20Chapter.%20Event%20page%3A%20https%3A//teamgolomboski.com/%23/rock-the-resort&amp;location=The%20Last%20Resort%2C%20Smithfield%2C%20RI" target="_blank" rel="noopener">Agregar al calendario</a> <a class="btn btn-outline btn-lg" href="assets/rock-the-resort-2.ics">Apple / Outlook (.ics)</a></p>
         <p style="margin-top:20px"><a class="btn btn-outline btn-lg" href="https://www.apdaparkinson.org/community/rhode-island/" target="_blank" rel="noopener">Recibir noticias de APDA RI</a></p>
       </div>
     </div>
@@ -12274,7 +12275,7 @@
       <div class="page-hero-text">
       <div class="crumb"><a href="#/">Strona główna</a> · Rock the Resort</div>
       <h1>Rock the Resort</h1>
-      <p>Concert for a Cure — wieczór muzyki na żywo w The Last Resort, a teraz coroczna tradycja Team Golomboski.</p>
+      <p>Concert for a Cure — popołudnie z muzyką na żywo w The Last Resort, a teraz coroczna tradycja Team Golomboski.</p>
       <span class="event-badge event-badge-team" style="margin:18px 0 0">Wydarzenie Team Golomboski</span>
       </div>
       <figure class="page-hero-photo">
@@ -12317,7 +12318,7 @@
       </div>
       <div class="rtr-logo-block">
         <img src="assets/rock-the-resort-2-logo.png" alt="Rock the Resort 2 — A Concert for a Cure — Sunday, April 11, 2027, The Last Resort, Smithfield, RI" width="1600" height="1600" loading="lazy" style="display:block;width:100%;max-width:360px;height:auto;margin:24px auto 4px" />
-        <p class="cal-btns" style="margin-top:20px"><a class="btn btn-green btn-lg" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Rock%20the%20Resort%20II%20%E2%80%94%20Concert%20for%20a%20Cure&amp;dates=20270411T120000/20270411T180000&amp;details=Team%20Golomboski%27s%20annual%20Concert%20for%20a%20Cure%20benefiting%20the%20APDA%20Rhode%20Island%20Chapter.%20Event%20page%3A%20https%3A//teamgolomboski.com/%23/rock-the-resort&amp;location=The%20Last%20Resort%2C%20Smithfield%2C%20RI" target="_blank" rel="noopener">Dodaj do kalendarza</a> <a class="btn btn-outline btn-lg" href="assets/rock-the-resort-2.ics">Apple / Outlook (.ics)</a></p>
+        <p class="cal-btns" style="margin-top:20px"><a class="btn btn-green btn-lg" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Rock%20the%20Resort%20II%20%E2%80%94%20Concert%20for%20a%20Cure&amp;dates=20270411T120000/20270411T180000&amp;ctz=America/New_York&amp;details=Team%20Golomboski%27s%20annual%20Concert%20for%20a%20Cure%20benefiting%20the%20APDA%20Rhode%20Island%20Chapter.%20Event%20page%3A%20https%3A//teamgolomboski.com/%23/rock-the-resort&amp;location=The%20Last%20Resort%2C%20Smithfield%2C%20RI" target="_blank" rel="noopener">Dodaj do kalendarza</a> <a class="btn btn-outline btn-lg" href="assets/rock-the-resort-2.ics">Apple / Outlook (.ics)</a></p>
         <p style="margin-top:20px"><a class="btn btn-outline btn-lg" href="https://www.apdaparkinson.org/community/rhode-island/" target="_blank" rel="noopener">Otrzymuj wiadomości APDA RI</a></p>
       </div>
     </div>
@@ -12499,7 +12500,7 @@
       <div class="page-hero-text">
       <div class="crumb"><a href="#/">Início</a> · Rock the Resort</div>
       <h1>Rock the Resort</h1>
-      <p>Concert for a Cure — uma noite de música ao vivo no The Last Resort, e agora uma tradição anual da Team Golomboski.</p>
+      <p>Concert for a Cure — uma tarde de música ao vivo no The Last Resort, e agora uma tradição anual da Team Golomboski.</p>
       <span class="event-badge event-badge-team" style="margin:18px 0 0">Evento da Team Golomboski</span>
       </div>
       <figure class="page-hero-photo">
@@ -12542,7 +12543,7 @@
       </div>
       <div class="rtr-logo-block">
         <img src="assets/rock-the-resort-2-logo.png" alt="Rock the Resort 2 — A Concert for a Cure — Domingo, 11 de abril de 2027, The Last Resort, Smithfield, RI" width="1600" height="1600" loading="lazy" style="display:block;width:100%;max-width:360px;height:auto;margin:24px auto 4px" />
-        <p class="cal-btns" style="margin-top:20px"><a class="btn btn-green btn-lg" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Rock%20the%20Resort%20II%20%E2%80%94%20Concert%20for%20a%20Cure&amp;dates=20270411T120000/20270411T180000&amp;details=Team%20Golomboski%27s%20annual%20Concert%20for%20a%20Cure%20benefiting%20the%20APDA%20Rhode%20Island%20Chapter.%20Event%20page%3A%20https%3A//teamgolomboski.com/%23/rock-the-resort&amp;location=The%20Last%20Resort%2C%20Smithfield%2C%20RI" target="_blank" rel="noopener">Adicionar ao Calendário</a> <a class="btn btn-outline btn-lg" href="assets/rock-the-resort-2.ics">Apple / Outlook (.ics)</a></p>
+        <p class="cal-btns" style="margin-top:20px"><a class="btn btn-green btn-lg" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Rock%20the%20Resort%20II%20%E2%80%94%20Concert%20for%20a%20Cure&amp;dates=20270411T120000/20270411T180000&amp;ctz=America/New_York&amp;details=Team%20Golomboski%27s%20annual%20Concert%20for%20a%20Cure%20benefiting%20the%20APDA%20Rhode%20Island%20Chapter.%20Event%20page%3A%20https%3A//teamgolomboski.com/%23/rock-the-resort&amp;location=The%20Last%20Resort%2C%20Smithfield%2C%20RI" target="_blank" rel="noopener">Adicionar ao Calendário</a> <a class="btn btn-outline btn-lg" href="assets/rock-the-resort-2.ics">Apple / Outlook (.ics)</a></p>
         <p style="margin-top:20px"><a class="btn btn-outline btn-lg" href="https://www.apdaparkinson.org/community/rhode-island/" target="_blank" rel="noopener">Receber Notícias da APDA RI</a></p>
       </div>
     </div>
@@ -21765,7 +21766,7 @@
       </div>
       <div class="prose">
         <p><strong>April 11 is World Parkinson's Day</strong> — the day the worldwide Parkinson's community speaks with one voice, in the middle of Rhode Island's own Awareness Month.</p>
-        <p>In 2027, the two meet: <strong>Rock the Resort II falls on Sunday, April 11, 2027 at 12:00 PM — World Parkinson's Day itself</strong> — at The Last Resort in Smithfield. A night of live music for the cause, on the cause's biggest day.</p>
+        <p>In 2027, the two meet: <strong>Rock the Resort II falls on Sunday, April 11, 2027 at 12:00 PM — World Parkinson's Day itself</strong> — at The Last Resort in Smithfield. An afternoon of live music for the cause, on the cause's biggest day.</p>
         <p><a class="more-link" href="#/rock-the-resort">See Rock the Resort →</a></p>
         <p>All April long, the APDA Rhode Island Chapter runs programs, support groups, and events for Rhode Island families.</p>
         <p><a class="btn btn-green" href="https://www.apdaparkinson.org/community/rhode-island/" target="_blank" rel="noopener">See APDA Rhode Island</a></p>
@@ -21827,7 +21828,7 @@
         <li><strong>$40,000+</strong> Raised for APDA RI since 2014</li>
         <li><strong>12 years</strong> Active in the Rhode Island Optimism Walk</li>
         <li><strong>$7,273.75</strong> Raised by the team in 2026</li>
-        <li><strong>103%</strong> Of the team's $7,000 goal in 2026</li>
+        <li><strong>104%</strong> Of the team's $7,000 goal in 2026</li>
         <li><strong>Oct 3, 2026</strong> Most recent Rhode Island Optimism Walk &amp; 5K</li>
       </ul>
     </div>
@@ -24165,10 +24166,30 @@
         var setDrop = function (open) {
           if (dropParent) { dropParent.setAttribute("aria-expanded", open ? "true" : "false"); }
         };
+        var closeDrop = function (drop) {
+          drop.classList.add("closed");
+          var parent = drop.querySelector(".nav-drop-parent");
+          if (parent) { parent.setAttribute("aria-expanded", "false"); }
+        };
         navDrop.addEventListener("mouseenter", function () {
+          for (var s2 = 0; s2 < navDrops.length; s2++) {
+            if (navDrops[s2] !== navDrop) { closeDrop(navDrops[s2]); }
+          }
           navDrop.classList.remove("closed");
           setDrop(true);
         });
+        // Clicking the parent or any panel item navigates; close the
+        // panel so it does not linger over the new page while the
+        // pointer still hovers the dropdown.
+        var dropLinks = navDrop.querySelectorAll("a");
+        for (var dl = 0; dl < dropLinks.length; dl++) {
+          dropLinks[dl].addEventListener("click", function () {
+            closeDrop(navDrop);
+            // Same as Escape: drop focus too, or :focus-within would
+            // reopen the panel once mouseleave clears .closed.
+            if (navDrop.contains(document.activeElement)) { document.activeElement.blur(); }
+          });
+        }
         navDrop.addEventListener("mouseleave", function () {
           navDrop.classList.remove("closed");
           setDrop(false);
@@ -24496,96 +24517,6 @@
         finderInput.dispatchEvent(evt);
       }
       window.location.hash = "#/pd-resources/programs";
-    });
-  })();
-
-  // Impact stats — count-up as pure decoration. The numbers are final
-  // in the static HTML ($40,000+ / 12 years / $7,273.75 / 103% on the
-  // homepage and Impact bands; 2nd / 1 in 10 / Every 6 min
-  // on the homepage closing band, and ~1 million / 10 million+ /
-  // Every 6 min on Resources & Support), and that static markup is the only state
-  // the page source ever holds — there is no $0 / 0 placeholder text
-  // anywhere in it. The first time a band scrolls into view, this
-  // script plays a one-time count-up over each number and lands on
-  // exactly the value already in the markup (the original text is
-  // restored verbatim on the final frame). If JavaScript is off, the
-  // visitor prefers reduced motion, or the band is never scrolled to,
-  // nothing is rewritten and the real values simply remain displayed.
-  // The fade/slide entrance on each stat is unchanged.
-  (function () {
-    var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduceMotion || !("IntersectionObserver" in window)) { return; }
-    var bands = document.querySelectorAll(".impact");
-    if (!bands.length) { return; }
-    function formatCount(value, format) {
-      switch (format) {
-        case "usd":
-          return "$" + value.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-        case "usd-plus":
-          return "$" + Math.round(value).toLocaleString("en-US") + "+";
-        case "years":
-          return Math.round(value) + " years";
-        case "percent":
-          return Math.round(value) + "%";
-        case "tilde-million":
-          return "~" + (Math.round(value * 10) / 10).toLocaleString("en-US", { maximumFractionDigits: 1 }) + " million";
-        case "million-plus":
-          return Math.round(value) + " million+";
-        case "every-min":
-          return "Every " + Math.round(value) + " min";
-        default:
-          return Math.round(value).toLocaleString("en-US");
-      }
-    }
-    function countUp(el, delay) {
-      var target = parseFloat(el.getAttribute("data-count"));
-      if (!isFinite(target)) { return; }
-      var format = el.getAttribute("data-format") || "";
-      var finalText = el.textContent;
-      var duration = 1600;
-      var startTime = null;
-      // The counting face is decoration only: hide the transient values
-      // from assistive tech while the count runs, then restore.
-      el.setAttribute("aria-hidden", "true");
-      function frame(now) {
-        if (startTime === null) { startTime = now; }
-        var elapsed = now - startTime - delay;
-        if (elapsed < 0) { requestAnimationFrame(frame); return; }
-        var t = Math.min(elapsed / duration, 1);
-        var eased = 1 - Math.pow(1 - t, 3); // ease-out cubic
-        if (t >= 1) {
-          el.textContent = finalText; // land on the exact static value
-          el.removeAttribute("aria-hidden");
-          return;
-        }
-        el.textContent = formatCount(target * eased, format);
-        requestAnimationFrame(frame);
-      }
-      requestAnimationFrame(frame);
-    }
-    bands.forEach(function (band) {
-      var stats = band.querySelectorAll(".stat");
-      if (!stats.length) { return; }
-      var observer = new IntersectionObserver(function (records) {
-        for (var r = 0; r < records.length; r++) {
-          if (!records[r].isIntersecting) { continue; }
-          observer.disconnect(); // once per page view — never repeats
-          // Calm motion (language bar): leave the static final
-          // values exactly as they stand in the markup.
-          if (document.documentElement.classList.contains("tg-motion")) { return; }
-          stats.forEach(function (stat, idx) {
-            if (stat.animate) {
-              stat.animate(
-                [{ opacity: 0, transform: "translateY(14px)" }, { opacity: 1, transform: "translateY(0)" }],
-                { duration: 700, delay: idx * 90, easing: "ease" }
-              );
-            }
-            var num = stat.querySelector(".num[data-count]");
-            if (num) { countUp(num, idx * 90); }
-          });
-        }
-      }, { threshold: 0.25 });
-      observer.observe(band);
     });
   })();
 
