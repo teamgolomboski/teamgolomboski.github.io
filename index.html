@@ -2909,6 +2909,25 @@
   [data-page="rock-the-resort"] .rtr-faq li.open .timeline-toggle .when-closed{display:none}
   [data-page="rock-the-resort"] .rtr-faq .timeline-panel{margin:2px 0 20px}
   [data-page="rock-the-resort"] .rtr-faq .timeline-panel p{margin:0;color:#33475c;font-size:1rem;line-height:1.6}
+  /* Rock the Resort page — Rock the Resort II lineup: confirmed
+     acts with set times, centered under the event logo/calendar
+     block in The Tradition Continues. Schedule rows on white,
+     time column in navy, closing set picked out in soft blue. */
+  [data-page="rock-the-resort"] .rtr-lineup-block{max-width:760px;margin:48px auto 0;text-align:center}
+  [data-page="rock-the-resort"] .rtr-lineup-block .rule{margin:0 auto 16px}
+  [data-page="rock-the-resort"] .rtr-lineup-block h3{font-size:1.6rem;font-weight:800;color:#0a2340;margin:0}
+  [data-page="rock-the-resort"] .rtr-lineup-block > p{color:#33475c;font-size:1.05rem;line-height:1.6;margin:12px auto 0;max-width:620px}
+  [data-page="rock-the-resort"] .rtr-lineup{list-style:none;margin:26px 0 0;padding:0;text-align:left;background:#fff;border:1px solid #d3dde7;border-radius:var(--radius);box-shadow:0 8px 24px rgba(19,36,51,.08);overflow:hidden}
+  [data-page="rock-the-resort"] .rtr-lineup li{display:flex;align-items:baseline;gap:20px;padding:16px 24px;border-top:1px solid #d3dde7}
+  [data-page="rock-the-resort"] .rtr-lineup li:first-child{border-top:none}
+  [data-page="rock-the-resort"] .rtr-lineup .set-time{flex:0 0 150px;font-weight:800;color:#005eb8;font-variant-numeric:tabular-nums;white-space:nowrap}
+  [data-page="rock-the-resort"] .rtr-lineup .set-act{font-size:1.12rem;font-weight:700;color:#132433}
+  [data-page="rock-the-resort"] .rtr-lineup li.closing{background:#e2ecf5}
+  @media (max-width:560px){
+    [data-page="rock-the-resort"] .rtr-lineup li{gap:14px;padding:14px 18px}
+    [data-page="rock-the-resort"] .rtr-lineup .set-time{flex-basis:118px;font-size:.92rem}
+    [data-page="rock-the-resort"] .rtr-lineup .set-act{font-size:1.02rem}
+  }
   /* Awareness Month page — scoped additions. The hero photo is
      shown whole (no crop, so no heads are cut); the countdown is a
      navy / APDA-blue panel inside the navy hero; the Year by Year
@@ -11859,7 +11878,7 @@
         <h2>The Tradition Continues</h2>
         <p style="margin-top:14px">Rock the Resort is now a yearly tradition — a night this community can look forward to every year. It carries the same spirit as walk day: neighbors, music, and showing up for Rhode Island families living with Parkinson's.</p>
         <p>Each year's concert supports the same mission as everything Team Golomboski does — funding the APDA RI Chapter's local programs, support services, and research toward a cure.</p>
-        <p><strong>Rock the Resort II is set for Sunday, April 11, 2027 at 12:00 PM</strong> — back at The Last Resort in Smithfield. More details will be posted here and shared through APDA RI Chapter news as the date gets closer.</p>
+        <p><strong>Rock the Resort II is set for Sunday, April 11, 2027 at 12:00 PM — back at The Last Resort in Smithfield.</strong> The lineup is set &mdash; see below.</p>
         </div>
         <figure class="recap-photo beside-figure">
           <img src="assets/rock-resort-crowd.jpg" alt="Concert crowd with hands raised toward the stage at Rock the Resort 2026." width="1079" height="723" />
@@ -11870,6 +11889,19 @@
         <img src="assets/rock-the-resort-2-logo.png" alt="Rock the Resort 2 — A Concert for a Cure — Sunday, April 11, 2027, The Last Resort, Smithfield, RI" width="1600" height="1600" loading="lazy" style="display:block;width:100%;max-width:360px;height:auto;margin:24px auto 4px" />
         <p class="cal-btns" style="margin-top:20px"><a class="btn btn-green btn-lg" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Rock%20the%20Resort%20II%20%E2%80%94%20Concert%20for%20a%20Cure&dates=20270411T120000/20270411T180000&details=Team%20Golomboski%27s%20annual%20Concert%20for%20a%20Cure%20benefiting%20the%20APDA%20Rhode%20Island%20Chapter.%20Event%20page%3A%20https%3A//teamgolomboski.com/%23/rock-the-resort&location=The%20Last%20Resort%2C%20Smithfield%2C%20RI" target="_blank" rel="noopener">Add to Calendar</a> <a class="btn btn-outline btn-lg" href="assets/rock-the-resort-2.ics">Apple / Outlook (.ics)</a></p>
         <p style="margin-top:20px"><a class="btn btn-outline btn-lg" href="https://www.apdaparkinson.org/community/rhode-island/" target="_blank" rel="noopener">Get APDA RI News</a></p>
+      </div>
+      <div class="rtr-lineup-block">
+        <div class="rule" aria-hidden="true"></div>
+        <h3>The Rock the Resort II Lineup</h3>
+        <p>Six acts, one afternoon &mdash; <strong>Sunday, April 11, 2027</strong> at <strong>The Last Resort</strong> in Smithfield. A Team Golomboski event benefiting APDA Rhode Island.</p>
+        <ol class="rtr-lineup" aria-label="Rock the Resort II lineup and set times">
+          <li><span class="set-time">12:00&ndash;12:45 PM</span><span class="set-act">Kendra &amp; Keith (719)</span></li>
+          <li><span class="set-time">1:00&ndash;1:45 PM</span><span class="set-act">Smashbox</span></li>
+          <li><span class="set-time">2:00&ndash;2:45 PM</span><span class="set-act">Don&rsquo;t Think Twice</span></li>
+          <li><span class="set-time">3:00&ndash;3:45 PM</span><span class="set-act">Project Alice</span></li>
+          <li><span class="set-time">4:00&ndash;4:45 PM</span><span class="set-act">Rose Gold Glasses</span></li>
+          <li class="closing"><span class="set-time">5:00&ndash;5:45 PM</span><span class="set-act">21 Guns</span></li>
+        </ol>
       </div>
     </div>
   </section>
@@ -12084,7 +12116,7 @@
         <h2>La tradición continúa</h2>
         <p style="margin-top:14px">Rock the Resort es ahora una tradición anual — una noche que esta comunidad puede esperar cada año. Lleva el mismo espíritu del día de la caminata: vecinos, música y estar presente para las familias de Rhode Island que viven con Parkinson.</p>
         <p>El concierto de cada año apoya la misma misión que todo lo que hace Team Golomboski — financiar los programas locales, los servicios de apoyo y la investigación hacia una cura del capítulo APDA RI.</p>
-        <p><strong>Rock the Resort II está fijado para el domingo 11 de abril de 2027 a las 12:00 PM — de vuelta en The Last Resort en Smithfield.</strong> Se publicarán más detalles aquí y se compartirán a través de las noticias del capítulo APDA RI a medida que se acerque la fecha.</p>
+        <p><strong>Rock the Resort II está fijado para el domingo 11 de abril de 2027 a las 12:00 PM — de vuelta en The Last Resort en Smithfield.</strong> El cartel ya está confirmado &mdash; véalo abajo.</p>
         </div>
         <figure class="recap-photo beside-figure">
           <img src="assets/rock-resort-crowd.jpg" alt="Multitud del concierto con las manos en alto hacia el escenario en Rock the Resort 2026." width="1079" height="723" />
@@ -12095,6 +12127,19 @@
         <img src="assets/rock-the-resort-2-logo.png" alt="Rock the Resort 2 — A Concert for a Cure — domingo 11 de abril de 2027, The Last Resort, Smithfield, RI" width="1600" height="1600" loading="lazy" style="display:block;width:100%;max-width:360px;height:auto;margin:24px auto 4px" />
         <p class="cal-btns" style="margin-top:20px"><a class="btn btn-green btn-lg" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Rock%20the%20Resort%20II%20%E2%80%94%20Concert%20for%20a%20Cure&amp;dates=20270411T120000/20270411T180000&amp;ctz=America/New_York&amp;details=Team%20Golomboski%27s%20annual%20Concert%20for%20a%20Cure%20benefiting%20the%20APDA%20Rhode%20Island%20Chapter.%20Event%20page%3A%20https%3A//teamgolomboski.com/%23/rock-the-resort&amp;location=The%20Last%20Resort%2C%20Smithfield%2C%20RI" target="_blank" rel="noopener">Agregar al calendario</a> <a class="btn btn-outline btn-lg" href="assets/rock-the-resort-2.ics">Apple / Outlook (.ics)</a></p>
         <p style="margin-top:20px"><a class="btn btn-outline btn-lg" href="https://www.apdaparkinson.org/community/rhode-island/" target="_blank" rel="noopener">Recibir noticias de APDA RI</a></p>
+      </div>
+      <div class="rtr-lineup-block">
+        <div class="rule" aria-hidden="true"></div>
+        <h3>El cartel de Rock the Resort II</h3>
+        <p>Seis actuaciones, una tarde &mdash; <strong>domingo 11 de abril de 2027</strong> en <strong>The Last Resort</strong>, Smithfield. Un evento de Team Golomboski a beneficio de APDA Rhode Island.</p>
+        <ol class="rtr-lineup" aria-label="Cartel y horarios de Rock the Resort II">
+          <li><span class="set-time">12:00&ndash;12:45 PM</span><span class="set-act">Kendra &amp; Keith (719)</span></li>
+          <li><span class="set-time">1:00&ndash;1:45 PM</span><span class="set-act">Smashbox</span></li>
+          <li><span class="set-time">2:00&ndash;2:45 PM</span><span class="set-act">Don&rsquo;t Think Twice</span></li>
+          <li><span class="set-time">3:00&ndash;3:45 PM</span><span class="set-act">Project Alice</span></li>
+          <li><span class="set-time">4:00&ndash;4:45 PM</span><span class="set-act">Rose Gold Glasses</span></li>
+          <li class="closing"><span class="set-time">5:00&ndash;5:45 PM</span><span class="set-act">21 Guns</span></li>
+        </ol>
       </div>
     </div>
   </section>
@@ -12309,7 +12354,7 @@
         <h2>Tradycja trwa</h2>
         <p style="margin-top:14px">Rock the Resort jest teraz coroczną tradycją — wieczorem, na który ta społeczność może czekać każdego roku. Niesie tego samego ducha co dzień marszu: sąsiedzi, muzyka i obecność dla rodzin z Rhode Island żyjących z chorobą Parkinsona.</p>
         <p>Każdy doroczny koncert wspiera tę samą misję co wszystko, co robi Team Golomboski — finansowanie lokalnych programów oddziału APDA RI, usług wsparcia i badań na rzecz leku.</p>
-        <p><strong>Rock the Resort II odbędzie się w niedzielę, 11 kwietnia 2027 o 12:00 — ponownie w The Last Resort w Smithfield.</strong> Więcej szczegółów pojawi się tutaj i będzie udostępnianych w wiadomościach oddziału APDA RI, gdy data się zbliży.</p>
+        <p><strong>Rock the Resort II odbędzie się w niedzielę, 11 kwietnia 2027 o 12:00 — ponownie w The Last Resort w Smithfield.</strong> Skład jest już potwierdzony &mdash; zobacz poniżej.</p>
         </div>
         <figure class="recap-photo beside-figure">
           <img src="assets/rock-resort-crowd.jpg" alt="Tłum koncertowy z rękami uniesionymi w stronę sceny na Rock the Resort 2026." width="1079" height="723" />
@@ -12320,6 +12365,19 @@
         <img src="assets/rock-the-resort-2-logo.png" alt="Rock the Resort 2 — A Concert for a Cure — Sunday, April 11, 2027, The Last Resort, Smithfield, RI" width="1600" height="1600" loading="lazy" style="display:block;width:100%;max-width:360px;height:auto;margin:24px auto 4px" />
         <p class="cal-btns" style="margin-top:20px"><a class="btn btn-green btn-lg" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Rock%20the%20Resort%20II%20%E2%80%94%20Concert%20for%20a%20Cure&amp;dates=20270411T120000/20270411T180000&amp;ctz=America/New_York&amp;details=Team%20Golomboski%27s%20annual%20Concert%20for%20a%20Cure%20benefiting%20the%20APDA%20Rhode%20Island%20Chapter.%20Event%20page%3A%20https%3A//teamgolomboski.com/%23/rock-the-resort&amp;location=The%20Last%20Resort%2C%20Smithfield%2C%20RI" target="_blank" rel="noopener">Dodaj do kalendarza</a> <a class="btn btn-outline btn-lg" href="assets/rock-the-resort-2.ics">Apple / Outlook (.ics)</a></p>
         <p style="margin-top:20px"><a class="btn btn-outline btn-lg" href="https://www.apdaparkinson.org/community/rhode-island/" target="_blank" rel="noopener">Otrzymuj wiadomości APDA RI</a></p>
+      </div>
+      <div class="rtr-lineup-block">
+        <div class="rule" aria-hidden="true"></div>
+        <h3>Skład Rock the Resort II</h3>
+        <p>Sześć występów, jedno popołudnie &mdash; <strong>niedziela, 11 kwietnia 2027</strong> w <strong>The Last Resort</strong> w Smithfield. Wydarzenie Team Golomboski na rzecz APDA Rhode Island.</p>
+        <ol class="rtr-lineup" aria-label="Skład i godziny występów Rock the Resort II">
+          <li><span class="set-time">12:00&ndash;12:45</span><span class="set-act">Kendra &amp; Keith (719)</span></li>
+          <li><span class="set-time">13:00&ndash;13:45</span><span class="set-act">Smashbox</span></li>
+          <li><span class="set-time">14:00&ndash;14:45</span><span class="set-act">Don&rsquo;t Think Twice</span></li>
+          <li><span class="set-time">15:00&ndash;15:45</span><span class="set-act">Project Alice</span></li>
+          <li><span class="set-time">16:00&ndash;16:45</span><span class="set-act">Rose Gold Glasses</span></li>
+          <li class="closing"><span class="set-time">17:00&ndash;17:45</span><span class="set-act">21 Guns</span></li>
+        </ol>
       </div>
     </div>
   </section>
@@ -12534,7 +12592,7 @@
         <h2>A Tradição Continua</h2>
         <p style="margin-top:14px">O Rock the Resort é agora uma tradição anual — uma noite que esta comunidade pode aguardar com expectativa todos os anos. Tem o mesmo espírito do dia da caminhada: vizinhos, música e estar presente pelas famílias de Rhode Island que vivem com Parkinson.</p>
         <p>Cada concerto anual apoia a mesma missão de tudo o que a Team Golomboski faz — financiar os programas locais do Capítulo APDA RI, os serviços de apoio e a investigação em busca de uma cura.</p>
-        <p><strong>O Rock the Resort II está marcado para domingo, 11 de abril de 2027 às 12:00 PM — de volta ao The Last Resort, em Smithfield.</strong> Mais detalhes serão publicados aqui e partilhados através das notícias do Capítulo APDA RI à medida que a data se aproximar.</p>
+        <p><strong>O Rock the Resort II está marcado para domingo, 11 de abril de 2027 às 12:00 PM — de volta ao The Last Resort, em Smithfield.</strong> O cartaz já está confirmado &mdash; veja abaixo.</p>
         </div>
         <figure class="recap-photo beside-figure">
           <img src="assets/rock-resort-crowd.jpg" alt="Multidão do concerto com as mãos levantadas em direção ao palco no Rock the Resort 2026." width="1079" height="723" />
@@ -12545,6 +12603,19 @@
         <img src="assets/rock-the-resort-2-logo.png" alt="Rock the Resort 2 — A Concert for a Cure — Domingo, 11 de abril de 2027, The Last Resort, Smithfield, RI" width="1600" height="1600" loading="lazy" style="display:block;width:100%;max-width:360px;height:auto;margin:24px auto 4px" />
         <p class="cal-btns" style="margin-top:20px"><a class="btn btn-green btn-lg" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Rock%20the%20Resort%20II%20%E2%80%94%20Concert%20for%20a%20Cure&amp;dates=20270411T120000/20270411T180000&amp;ctz=America/New_York&amp;details=Team%20Golomboski%27s%20annual%20Concert%20for%20a%20Cure%20benefiting%20the%20APDA%20Rhode%20Island%20Chapter.%20Event%20page%3A%20https%3A//teamgolomboski.com/%23/rock-the-resort&amp;location=The%20Last%20Resort%2C%20Smithfield%2C%20RI" target="_blank" rel="noopener">Adicionar ao Calendário</a> <a class="btn btn-outline btn-lg" href="assets/rock-the-resort-2.ics">Apple / Outlook (.ics)</a></p>
         <p style="margin-top:20px"><a class="btn btn-outline btn-lg" href="https://www.apdaparkinson.org/community/rhode-island/" target="_blank" rel="noopener">Receber Notícias da APDA RI</a></p>
+      </div>
+      <div class="rtr-lineup-block">
+        <div class="rule" aria-hidden="true"></div>
+        <h3>O Cartaz do Rock the Resort II</h3>
+        <p>Seis atuações, uma tarde &mdash; <strong>domingo, 11 de abril de 2027</strong>, no <strong>The Last Resort</strong>, em Smithfield. Um evento da Team Golomboski a beneficiar a APDA Rhode Island.</p>
+        <ol class="rtr-lineup" aria-label="Cartaz e horários do Rock the Resort II">
+          <li><span class="set-time">12:00&ndash;12:45 PM</span><span class="set-act">Kendra &amp; Keith (719)</span></li>
+          <li><span class="set-time">1:00&ndash;1:45 PM</span><span class="set-act">Smashbox</span></li>
+          <li><span class="set-time">2:00&ndash;2:45 PM</span><span class="set-act">Don&rsquo;t Think Twice</span></li>
+          <li><span class="set-time">3:00&ndash;3:45 PM</span><span class="set-act">Project Alice</span></li>
+          <li><span class="set-time">4:00&ndash;4:45 PM</span><span class="set-act">Rose Gold Glasses</span></li>
+          <li class="closing"><span class="set-time">5:00&ndash;5:45 PM</span><span class="set-act">21 Guns</span></li>
+        </ol>
       </div>
     </div>
   </section>
