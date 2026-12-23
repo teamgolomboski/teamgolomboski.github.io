@@ -3047,64 +3047,185 @@
      green and blue. Orange appears only on the Donate button.
      English page in every language mode, like News/Programs.
      ========================================================== */
-  .wrapped{background:var(--navy-deep);color:#fff;padding:0}
-  .wrapped-stage{position:relative;max-width:700px;margin:0 auto;height:calc(100dvh - 68px);min-height:560px;max-height:940px;overflow:hidden;background:linear-gradient(160deg,#071a30 0%,#0a2340 55%,#0e2f56 100%)}
-  @media (max-width:768px){ .wrapped-stage{height:calc(100dvh - 118px);min-height:520px} }
-  .wrapped-progress{position:absolute;top:14px;left:16px;right:16px;z-index:6;display:flex;gap:5px}
-  .wrapped-progress span{flex:1;height:5px;border-radius:99px;background:rgba(255,255,255,.28)}
-  .wrapped-progress span.is-done{background:#3ecf7a}
-  .wrapped-mute{position:absolute;top:30px;right:16px;z-index:7;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 14px;font:inherit;font-weight:700;font-size:.86rem;color:#fff;background:rgba(7,26,48,.72);border:1.5px solid rgba(255,255,255,.55);border-radius:999px;cursor:pointer}
-  .wrapped-mute:hover{background:rgba(14,47,86,.9)}
+  .wrapped{background:radial-gradient(120% 90% at 50% 0%,#0e2f56 0%,var(--navy-deep) 62%);color:#fff;padding:0}
+  .wrapped-stage{position:relative;width:min(560px,100%);margin:0 auto;height:calc(100dvh - 68px);min-height:560px;max-height:940px;overflow:hidden;background:linear-gradient(160deg,#071a30 0%,#0a2340 55%,#0e2f56 100%);isolation:isolate}
+  @media (min-width:641px){
+    .wrapped{padding:22px 16px 30px}
+    .wrapped-stage{height:calc(100dvh - 122px);min-height:600px;max-height:880px;border-radius:30px;box-shadow:0 30px 70px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.14)}
+  }
+  @media (max-width:640px){ .wrapped-stage{height:calc(100dvh - 118px);min-height:520px} }
+  /* Story progress + brand row */
+  .wrapped-progress{position:absolute;top:14px;left:16px;right:16px;z-index:7;display:flex;gap:5px;pointer-events:none}
+  .wrapped-progress span{flex:1;height:5px;border-radius:99px;background:rgba(255,255,255,.3);overflow:hidden}
+  .wrapped-progress span i{display:block;height:100%;border-radius:inherit;background:#fff;transform:scaleX(0);transform-origin:left center;transition:transform .45s cubic-bezier(.22,.9,.28,1)}
+  .wrapped-progress span.is-done i,.wrapped-progress span.is-current i{transform:scaleX(1)}
+  .wrapped-brand{position:absolute;top:31px;left:18px;z-index:7;margin:0;font-family:"Archivo",system-ui,sans-serif;font-size:.68rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#fff;text-shadow:0 1px 10px rgba(7,26,48,.55);pointer-events:none;white-space:nowrap}
+  .wrapped-stage[data-card="6"] .wrapped-brand{color:#0a2340;text-shadow:none}
+  .wrapped-stage[data-card="6"] .wrapped-progress span{background:rgba(10,35,64,.22)}
+  .wrapped-stage[data-card="6"] .wrapped-progress span i{background:#0a2340}
+  .wrapped-mute{position:absolute;top:27px;right:16px;z-index:8;display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:8px 13px;font:inherit;font-weight:700;font-size:.85rem;color:#fff;background:rgba(7,26,48,.55);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1.5px solid rgba(255,255,255,.5);border-radius:999px;cursor:pointer;transition:transform .15s ease,background .15s ease}
+  .wrapped-mute:hover{background:rgba(14,47,86,.85)}
+  .wrapped-mute:active{transform:scale(.97)}
   .wrapped-mute:focus-visible{outline:3px solid #8ec5ff;outline-offset:2px}
-  .wrapped-card{position:absolute;inset:0;display:flex;flex-direction:column;padding:72px 24px 86px;opacity:0;visibility:hidden;transform:translateX(26px);transition:opacity .32s ease,transform .32s ease,visibility 0s linear .32s;overflow-y:auto}
-  .wrapped-card.is-active{opacity:1;visibility:visible;transform:none;transition:opacity .32s ease,transform .32s ease}
-  .wrapped-kicker{font-size:.82rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#3ecf7a;margin:0 0 10px}
-  .wrapped-card h1,.wrapped-card h2{color:#fff;font-weight:900;font-size:clamp(1.75rem,7.2vw,2.7rem);line-height:1.05;margin:0 0 10px}
-  .wrapped-card p{color:#dbe7f3;font-size:1rem;line-height:1.5;margin:0 0 10px;max-width:34em}
+  /* Cards: direction-aware slide (cards before the active one
+     rest to the left, cards after it to the right). */
+  .wrapped-card{position:absolute;inset:0;display:flex;flex-direction:column;padding:96px 26px 92px;opacity:0;visibility:hidden;transform:translateX(46px) scale(.985);transition:opacity .42s cubic-bezier(.22,.9,.28,1),transform .42s cubic-bezier(.22,.9,.28,1),visibility 0s linear .42s;overflow-y:auto;scrollbar-width:none}
+  .wrapped-card::-webkit-scrollbar{display:none}
+  .wrapped-card.is-before{transform:translateX(-46px) scale(.985)}
+  .wrapped-card.is-active{opacity:1;visibility:visible;transform:none;transition:opacity .42s cubic-bezier(.22,.9,.28,1),transform .42s cubic-bezier(.22,.9,.28,1)}
+  .wrapped-card>*:not(.wrapped-bg){position:relative;z-index:1}
+  .wrapped-card a,.wrapped-card button{position:relative;z-index:6}
+  /* Staggered entrance, replaying each activation (JS-gated so
+     no-JS still shows the first card in full). */
+  .wrapped-stage.is-live .wrapped-card.is-active>*:not(.wrapped-bg):not(.wrapped-stats):not(.wrapped-photo-pair),
+  .wrapped-stage.is-live .wrapped-card.is-active .wrapped-stats>*,
+  .wrapped-stage.is-live .wrapped-card.is-active .wrapped-photo-pair>*{animation:wrapped-rise .6s cubic-bezier(.2,.8,.25,1) both;animation-delay:calc(.08s + (var(--i,1) - 1)*.09s)}
+  .wrapped-card>*:nth-child(1){--i:1}.wrapped-card>*:nth-child(2){--i:2}.wrapped-card>*:nth-child(3){--i:3}
+  .wrapped-card>*:nth-child(4){--i:4}.wrapped-card>*:nth-child(5){--i:5}.wrapped-card>*:nth-child(6){--i:6}
+  .wrapped-card>*:nth-child(7){--i:7}.wrapped-card>*:nth-child(8){--i:8}.wrapped-card>*:nth-child(9){--i:9}
+  .wrapped-stats>*:nth-child(1){--i:4}.wrapped-stats>*:nth-child(2){--i:5}.wrapped-stats>*:nth-child(3){--i:6}.wrapped-stats>*:nth-child(4){--i:7}
+  .wrapped-photo-pair>*:nth-child(1){--i:1}.wrapped-photo-pair>*:nth-child(2){--i:2;--rise-end:16px}
+  @keyframes wrapped-rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:translateY(var(--rise-end,0px))}}
+  .wrapped-photo-pair .wrapped-photo:last-child{transform:translateY(16px)}
+  /* Type */
+  .wrapped-kicker{font-size:.8rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:#3ecf7a;margin:0 0 10px}
+  .wrapped-card h1,.wrapped-card h2{color:#fff;font-weight:900;font-size:clamp(2.15rem,10vw,3.4rem);line-height:1.02;letter-spacing:-.015em;text-wrap:balance;margin:0 0 12px}
+  .wrapped-card p{color:#dbe7f3;font-size:1.02rem;line-height:1.5;margin:0 0 10px;max-width:34em}
   .wrapped-card p strong{color:#fff}
-  .wrapped-big{font-family:"Archivo",system-ui,sans-serif;font-weight:900;font-size:clamp(2.3rem,10.5vw,3.8rem);line-height:1;color:#fff;margin:4px 0 10px}
+  .wrapped-big{font-family:"Archivo",system-ui,sans-serif;font-weight:900;font-size:clamp(3rem,14vw,5.6rem);line-height:.98;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:#fff;margin:2px 0 12px;white-space:nowrap}
   .wrapped-big .wrapped-unit{color:#3ecf7a}
-  .wrapped-photo{border-radius:16px;overflow:hidden;margin:0 0 16px;flex:none}
-  .wrapped-photo img{width:100%;height:min(25dvh,240px);object-fit:cover}
-  .wrapped-photo-pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 20px}
+  /* Photos */
+  .wrapped-photo{position:relative;border-radius:20px;overflow:hidden;margin:0 0 18px;flex:none;box-shadow:0 18px 40px rgba(0,0,0,.28)}
+  .wrapped-photo img{width:100%;height:min(22dvh,230px);object-fit:cover;display:block}
+  .wrapped-photo-pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 26px}
   .wrapped-photo-pair .wrapped-photo{margin:0}
-  .wrapped-photo-pair .wrapped-photo img{height:min(19dvh,180px)}
-  .wrapped-logo{background:#fff;border-radius:16px;padding:18px;margin:0 0 20px}
-  .wrapped-logo img{width:100%;max-height:170px;object-fit:contain;margin:0 auto}
-  .wrapped-tap{margin-top:auto;display:inline-flex;align-items:center;gap:8px;font-weight:800;color:#fff;background:rgba(255,255,255,.14);border:1.5px solid rgba(255,255,255,.5);border-radius:999px;padding:12px 22px;align-self:flex-start}
-  .wrapped-badge{display:inline-block;font-weight:800;color:#071a30;background:#3ecf7a;border-radius:999px;padding:9px 18px;margin:4px 0 14px}
-  .wrapped-stats{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:8px 0 18px}
-  .wrapped-stat{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.22);border-radius:16px;padding:14px}
-  .wrapped-stat .wrapped-num{font-family:"Archivo",system-ui,sans-serif;font-weight:900;font-size:2.2rem;line-height:1;color:#3ecf7a}
-  .wrapped-stat p{font-size:.96rem;margin:8px 0 0}
-  .wrapped-langs{font-family:"Archivo",system-ui,sans-serif;font-weight:800;letter-spacing:.14em;color:#8ec5ff;font-size:1.05rem}
-  .wrapped-summary{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.22);border-radius:16px;padding:4px 18px;margin:4px 0 12px}
+  .wrapped-photo-pair .wrapped-photo img{height:min(21dvh,220px)}
+  .wrapped-photo figcaption{position:absolute;left:8px;bottom:8px;background:rgba(7,26,48,.74);color:#fff;font-size:.72rem;font-weight:700;padding:5px 9px;border-radius:999px;white-space:nowrap}
+  .wrapped-bg{position:absolute;inset:0;margin:0;z-index:0}
+  .wrapped-bg img{width:100%;height:100%;object-fit:cover;display:block}
+  .wrapped-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,26,48,.22) 0%,rgba(7,26,48,.42) 46%,rgba(7,26,48,.93) 82%)}
+  .wrapped-logo{background:#fff;border-radius:20px;padding:20px;margin:0 0 20px;box-shadow:0 18px 40px rgba(0,0,0,.3)}
+  .wrapped-logo img{width:100%;max-height:min(19dvh,190px);object-fit:contain;margin:0 auto;display:block}
+  /* Per-card color worlds */
+  .wrapped-card[data-card="1"]{background:#071a30;justify-content:flex-end}
+  .wrapped-card[data-card="1"] h1{font-size:clamp(2.6rem,12vw,3.4rem)}
+  .wrapped-year{display:block;font-size:clamp(4.4rem,23vw,7.2rem);line-height:.95;letter-spacing:-.03em;background:linear-gradient(92deg,#3ecf7a 10%,#38bdf8 90%);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .wrapped-card[data-card="2"]{background:linear-gradient(165deg,#4ade80 0%,#22b573 58%,#15935c 100%)}
+  .wrapped-card[data-card="2"] .wrapped-kicker{color:#06351f}
+  .wrapped-card[data-card="2"] .wrapped-big{color:#052e1b}
+  .wrapped-card[data-card="2"] p{color:#0a3d24}
+  .wrapped-card[data-card="2"] p strong{color:#052e1b}
+  .wrapped-card[data-card="3"]{background:linear-gradient(165deg,#2f8fd6 0%,#1c63a8 55%,#0e3a6e 100%)}
+  .wrapped-card[data-card="3"] .wrapped-kicker{color:#bfe3ff}
+  .wrapped-card[data-card="3"] .wrapped-big{font-size:clamp(2.5rem,12.5vw,4.6rem)}
+  .wrapped-card[data-card="3"] .wrapped-photo img{height:min(18dvh,190px)}
+  .wrapped-card[data-card="4"]{background:linear-gradient(180deg,#050f1d 0%,#081a30 100%)}
+  .wrapped-card[data-card="4"] .wrapped-photo--bleed{margin:-96px -26px 22px;border-radius:0 0 22px 22px;box-shadow:none}
+  .wrapped-card[data-card="4"] .wrapped-photo--bleed img{height:min(34dvh,340px)}
+  .wrapped-card[data-card="5"]{background:linear-gradient(165deg,#071a30 0%,#0e3a6e 60%,#1c63a8 100%)}
+  .wrapped-card[data-card="6"]{background:linear-gradient(170deg,#f2f7f3 0%,#e3efe7 100%)}
+  .wrapped-card[data-card="6"] .wrapped-kicker{color:#147a45}
+  .wrapped-card[data-card="6"] h2{color:#0a2340}
+  .wrapped-card[data-card="6"] p{color:#33475c}
+  .wrapped-card[data-card="6"] p strong{color:#0a2340}
+  .wrapped-card[data-card="6"] .wrapped-photo img{height:min(24dvh,250px)}
+  .wrapped-card[data-card="7"]{background:linear-gradient(165deg,#071a30 0%,#0b2e3a 55%,#14532d 100%)}
+  .wrapped-card[data-card="7"] h2{font-size:clamp(2rem,9vw,3rem);margin-bottom:8px}
+  .wrapped-card[data-card="8"]{background:#071a30;justify-content:flex-end}
+  .wrapped-card[data-card="8"] .wrapped-bg::after{background:linear-gradient(180deg,rgba(7,26,48,.3) 0%,rgba(7,26,48,.45) 42%,rgba(7,26,48,.95) 80%)}
+  .wrapped-card[data-card="8"] p strong{color:#7fe3a8;font-size:1.14em}
+  .wrapped-bignum{display:block;font-size:clamp(4.2rem,20vw,6.4rem);line-height:.95;color:#3ecf7a;letter-spacing:-.03em}
+  .wrapped-card[data-card="9"]{background:linear-gradient(155deg,#071a30 0%,#14508c 52%,#1f7a4d 115%)}
+  .wrapped-card[data-card="10"]{background:linear-gradient(165deg,#15935c 0%,#1c63a8 55%,#071a30 100%);padding-top:82px;padding-bottom:66px}
+  .wrapped-card[data-card="10"] .wrapped-kicker{margin-bottom:6px}
+  .wrapped-card[data-card="10"] h2{font-size:clamp(1.9rem,8.4vw,2.6rem);margin-bottom:8px}
+  .wrapped-card[data-card="10"] .wrapped-kicker{color:#d9ffe7}
+  /* Pills, badge, goal bar */
+  .wrapped-tap{margin-top:16px;display:inline-flex;align-items:center;gap:10px;font-weight:800;color:#fff;background:rgba(255,255,255,.14);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1.5px solid rgba(255,255,255,.55);border-radius:999px;padding:12px 20px;align-self:flex-start}
+  .wrapped-tap-dot{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#3ecf7a;color:#052e1b;font-size:1rem;animation:wrapped-nudge 1.5s ease-in-out infinite}
+  @keyframes wrapped-nudge{0%,100%{transform:translateX(0) scale(1)}50%{transform:translateX(5px) scale(1.08)}}
+  .wrapped-badge{display:inline-block;align-self:flex-start;font-weight:800;color:#fff;background:#052e1b;border-radius:999px;padding:9px 18px;margin:4px 0 2px}
+  .wrapped-goal{height:10px;border-radius:99px;background:rgba(5,46,27,.25);overflow:hidden;margin-top:16px}
+  .wrapped-goal i{display:block;height:100%;width:0;border-radius:inherit;background:#052e1b}
+  .wrapped-card.is-active .wrapped-goal i{width:100%;transition:width 1s cubic-bezier(.22,.9,.28,1) .35s}
+  /* Stats, summary, actions */
+  .wrapped-stats{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin:6px 0 12px}
+  .wrapped-stat{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.24);border-radius:18px;padding:12px}
+  .wrapped-stat .wrapped-num{font-family:"Archivo",system-ui,sans-serif;font-weight:900;font-size:2.3rem;line-height:1;color:#3ecf7a;font-variant-numeric:tabular-nums}
+  .wrapped-stat:nth-child(even) .wrapped-num{color:#8ec5ff}
+  .wrapped-stat p{font-size:.93rem;line-height:1.42;margin:7px 0 0}
+  .wrapped-langs{font-family:"Archivo",system-ui,sans-serif;font-weight:800;letter-spacing:.14em;color:#8ec5ff;font-size:1.05rem;margin-bottom:6px}
+  .wrapped-summary{font-size:.95rem;line-height:1.35;background:rgba(7,26,48,.42);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.28);border-radius:20px;padding:4px 18px;margin:4px 0 8px}
   .wrapped-summary dl{margin:0}
-  .wrapped-summary .wrapped-row{display:flex;justify-content:space-between;gap:18px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.16)}
+  .wrapped-summary .wrapped-row{display:flex;justify-content:space-between;gap:18px;padding:3px 0;border-bottom:1px solid rgba(255,255,255,.18)}
   .wrapped-summary .wrapped-row:last-child{border-bottom:0}
   .wrapped-summary dt{color:#dbe7f3;font-weight:600}
   .wrapped-summary dd{margin:0;font-weight:900;color:#fff;text-align:right;white-space:nowrap}
-  .wrapped-footnote{font-size:.86rem;color:#aebfd2}
-  .wrapped-actions{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:6px 0 16px}
-  .wrapped-actions .btn{justify-content:center;min-height:48px;padding:10px 14px;font-size:.96rem;text-align:center}
-  .wrapped-actions .btn-outline{--ol-ink:#fff;--ol-bg:rgba(255,255,255,.08);--ol-hover:rgba(255,255,255,.18)}
-  .wrapped-site{font-weight:800;color:#8ec5ff;letter-spacing:.02em}
-  .wrapped-nav{position:absolute;left:16px;right:16px;bottom:16px;z-index:7;display:flex;align-items:center;justify-content:space-between;gap:12px}
-  .wrapped-nav button{min-height:48px;padding:10px 20px;font:inherit;font-weight:800;color:#fff;background:rgba(7,26,48,.72);border:1.5px solid rgba(255,255,255,.55);border-radius:999px;cursor:pointer}
-  .wrapped-nav button:hover{background:rgba(14,47,86,.92)}
-  .wrapped-nav button:disabled{opacity:.35;cursor:default}
+  .wrapped-footnote{font-size:.82rem;color:#e3edf7;margin-bottom:6px}
+  .wrapped-card>.wrapped-actions{z-index:6}
+  .wrapped-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:4px 0 10px;position:relative;z-index:6}
+  .wrapped-actions .btn{justify-content:center;min-height:42px;padding:8px 12px;font-size:.93rem;text-align:center;transition:transform .15s ease}
+  .wrapped-actions .btn:active{transform:scale(.97)}
+  .wrapped-actions .btn:focus-visible{outline:3px solid #8ec5ff;outline-offset:2px}
+  .wrapped-actions .btn-outline{--ol-ink:#fff;--ol-bg:rgba(255,255,255,.1);--ol-hover:rgba(255,255,255,.2)}
+  .wrapped-site{font-weight:800;color:#8ec5ff;letter-spacing:.02em;margin:0}
+  .wrapped-card[data-card="7"] .wrapped-site{color:#7fe3a8}
+  /* Invisible tap zones: left 32% back, right 68% next. They
+     stop short of the progress/brand/mute row and the nav. */
+  .wrapped-tapzone{position:absolute;top:88px;bottom:84px;z-index:4;touch-action:pan-y;-webkit-tap-highlight-color:transparent}
+  .wrapped-tapzone--prev{left:0;width:32%}
+  .wrapped-tapzone--next{left:32%;width:68%}
+  .wrapped-stage[data-card="1"] .wrapped-tapzone--prev{display:none}
+  .wrapped-stage[data-card="10"] .wrapped-tapzone--next{display:none}
+  /* Bottom nav */
+  .wrapped-nav{position:absolute;left:16px;right:16px;bottom:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:8;display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .wrapped-nav button{width:52px;height:52px;flex:none;display:grid;place-items:center;font:inherit;font-size:1.3rem;font-weight:800;color:#fff;background:rgba(7,26,48,.55);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1.5px solid rgba(255,255,255,.5);border-radius:50%;cursor:pointer;transition:transform .15s ease,background .15s ease}
+  .wrapped-nav button:hover{background:rgba(14,47,86,.88)}
+  .wrapped-nav button:active{transform:scale(.97)}
+  .wrapped-nav button:disabled{opacity:.3;cursor:default}
   .wrapped-nav button:focus-visible{outline:3px solid #8ec5ff;outline-offset:2px}
-  .wrapped-count{font-weight:700;color:#dbe7f3;font-size:.92rem}
-  .wrapped-confetti{position:absolute;inset:0;z-index:5;overflow:hidden;pointer-events:none}
+  .wrapped-count{font-weight:800;color:#fff;font-size:.92rem;background:rgba(7,26,48,.5);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:8px 16px;font-variant-numeric:tabular-nums}
+  .wrapped-confetti{position:absolute;inset:0;z-index:6;overflow:hidden;pointer-events:none}
   .wrapped-confetti i{position:absolute;top:-14px;width:9px;height:14px;border-radius:2px;opacity:0;animation:wrapped-fall 2.6s ease-in forwards}
   @keyframes wrapped-fall{0%{opacity:1;transform:translateY(0) rotate(0deg)}100%{opacity:0;transform:translateY(105dvh) rotate(620deg)}}
-  /* Calm motion: no card slide, no confetti (the script also
-     skips generating confetti and any count-up). */
-  html.tg-motion .wrapped-card{transition:none;transform:none}
+  /* Short viewports: shrink so cards still fit without scrolling. */
+  @media (max-height:760px){
+    .wrapped-card{padding:86px 22px 82px}
+    .wrapped-card h1,.wrapped-card h2{font-size:clamp(1.85rem,8.6vw,2.7rem)}
+    .wrapped-card p{font-size:.96rem}
+    .wrapped-big{font-size:clamp(2.5rem,12vw,4.4rem)}
+    .wrapped-card[data-card="3"] .wrapped-big{font-size:clamp(2.15rem,11vw,3.8rem)}
+    .wrapped-photo img{height:min(17dvh,180px)}
+    .wrapped-photo-pair .wrapped-photo img{height:min(18dvh,190px)}
+    .wrapped-card[data-card="4"] .wrapped-photo--bleed{margin:-86px -22px 18px}
+    .wrapped-card[data-card="4"] .wrapped-photo--bleed img{height:min(26dvh,260px)}
+    .wrapped-stat{padding:12px}
+    .wrapped-stat .wrapped-num{font-size:2.1rem}
+    .wrapped-year{font-size:clamp(3.6rem,19vw,5.6rem)}
+    .wrapped-bignum{font-size:clamp(3.4rem,16vw,5rem)}
+  }
+  /* Calm motion: no card slide, no stagger, no progress or
+     goal animation, no confetti (the script also skips
+     generating confetti and shows final count-up numbers). */
+  html.tg-motion .wrapped-card{transition:none !important;transform:none}
+  html.tg-motion .wrapped-stage.is-live .wrapped-card.is-active>*,
+  html.tg-motion .wrapped-stage.is-live .wrapped-card.is-active .wrapped-stats>*,
+  html.tg-motion .wrapped-stage.is-live .wrapped-card.is-active .wrapped-photo-pair>*{animation:none !important}
+  html.tg-motion .wrapped-progress span i{transition:none !important}
+  html.tg-motion .wrapped-card .wrapped-goal i{width:100%;transition:none !important}
+  html.tg-motion .wrapped-tap-dot{animation:none}
   html.tg-motion .wrapped-confetti{display:none}
+  html.tg-motion .wrapped-nav button,html.tg-motion .wrapped-mute,html.tg-motion .wrapped-actions .btn{transition:none}
   @media (prefers-reduced-motion: reduce){
-    .wrapped-card{transition:none;transform:none}
+    .wrapped-card{transition:none !important;transform:none}
+    .wrapped-stage.is-live .wrapped-card.is-active>*,
+    .wrapped-stage.is-live .wrapped-card.is-active .wrapped-stats>*,
+    .wrapped-stage.is-live .wrapped-card.is-active .wrapped-photo-pair>*{animation:none !important}
+    .wrapped-progress span i{transition:none !important}
+    .wrapped-card .wrapped-goal i{width:100%;transition:none !important}
+    .wrapped-tap-dot{animation:none}
     .wrapped-confetti{display:none}
+    .wrapped-nav button,.wrapped-mute,.wrapped-actions .btn{transition:none}
   }
 </style>
 <style>
@@ -23860,40 +23981,42 @@
      ============================================================ -->
 <div class="page" data-page="2026-wrapped">
   <section class="wrapped" aria-label="Team Golomboski 2026 Wrapped">
-    <div class="wrapped-stage" id="wrappedStage">
-      <div class="wrapped-progress" id="wrappedProgress" aria-hidden="true"><span class="is-done"></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    <div class="wrapped-stage" id="wrappedStage" data-card="1">
+      <div class="wrapped-progress" id="wrappedProgress" aria-hidden="true"><span class="is-current"><i></i></span><span><i></i></span><span><i></i></span><span><i></i></span><span><i></i></span><span><i></i></span><span><i></i></span><span><i></i></span><span><i></i></span><span><i></i></span></div>
+      <p class="wrapped-brand" aria-hidden="true">Team Golomboski 💚💙 2026 Wrapped</p>
       <button type="button" class="wrapped-mute" id="wrappedMute" aria-pressed="false" aria-label="Mute music"><span aria-hidden="true">♪</span><span id="wrappedMuteLabel">Mute</span></button>
       <div class="wrapped-confetti" id="wrappedConfetti" aria-hidden="true"></div>
 
       <article class="wrapped-card is-active" data-card="1" aria-label="Card 1 of 10">
-        <figure class="wrapped-photo"><img src="assets/hero-walk-2026.jpg" alt="Walkers on the path at the 2026 Rhode Island Optimism Walk, Warwick City Park" /></figure>
+        <figure class="wrapped-bg"><img src="assets/hero-walk-2026.jpg" alt="Walkers on the path at the 2026 Rhode Island Optimism Walk, Warwick City Park" /></figure>
         <p class="wrapped-kicker">Team Golomboski 💚💙</p>
-        <h1>2026 Wrapped</h1>
+        <h1><span class="wrapped-year">2026</span> Wrapped</h1>
         <p><strong>Your year, wrapped</strong></p>
         <p>One team. One big year. Here is what we did together for Parkinson's families across Rhode Island.</p>
-        <span class="wrapped-tap">Tap to start →</span>
+        <span class="wrapped-tap">Tap to start <span class="wrapped-tap-dot" aria-hidden="true">→</span></span>
       </article>
 
       <article class="wrapped-card" data-card="2" aria-label="Card 2 of 10">
         <figure class="wrapped-photo"><img src="assets/walk2026-canopy-group.jpg" alt="Team Golomboski gathered under the canopy at the 2026 Rhode Island Optimism Walk" /></figure>
         <p class="wrapped-kicker">Our top track</p>
-        <div class="wrapped-big">$7,273.75</div>
+        <div class="wrapped-big" data-count="7273.75" data-format="money">$7,273.75</div>
         <p>Team Golomboski raised <strong>$7,273.75</strong> at the 2026 Rhode Island Optimism Walk, October 3 at Warwick City Park.</p>
         <span class="wrapped-badge">104% of our $7,000 goal 🎉</span>
+        <div class="wrapped-goal" aria-hidden="true"><i></i></div>
       </article>
 
       <article class="wrapped-card" data-card="3" aria-label="Card 3 of 10">
         <figure class="wrapped-photo"><img src="assets/walk2026-apdari-sign.jpg" alt="The APDA Rhode Island sign at the 2026 Rhode Island Optimism Walk" /></figure>
         <p class="wrapped-kicker">The whole album</p>
         <h2>Rhode Island showed up.</h2>
-        <div class="wrapped-big">$196,656.15</div>
+        <div class="wrapped-big" data-count="196656.15" data-format="money">$196,656.15</div>
         <p><strong>$196,656.15</strong> raised by the full 2026 Rhode Island Optimism Walk for APDA Rhode Island.</p>
         <p><strong>And counting, as of December 21</strong></p>
         <p>Just $3,343.85 from $200,000. Every team, every walker, every donor got us here.</p>
       </article>
 
       <article class="wrapped-card" data-card="4" aria-label="Card 4 of 10">
-        <figure class="wrapped-photo"><img src="assets/rock-resort-crowd.jpg" alt="Concert crowd with hands raised toward the stage at Rock the Resort 2026" /></figure>
+        <figure class="wrapped-photo wrapped-photo--bleed"><img src="assets/rock-resort-crowd.jpg" alt="Concert crowd with hands raised toward the stage at Rock the Resort 2026" /></figure>
         <p class="wrapped-kicker">New release</p>
         <h2>We launched Rock the Resort.</h2>
         <p>Over <strong>$6,500</strong> raised at our first Rock the Resort on April 26, 2026. Live music, a packed room, and a brand new tradition for the team.</p>
@@ -23902,8 +24025,8 @@
 
       <article class="wrapped-card" data-card="5" aria-label="Card 5 of 10">
         <div class="wrapped-photo-pair">
-          <figure class="wrapped-photo"><img src="assets/mawalk-letters.jpg" alt="At the Massachusetts Optimism Walk in Framingham" /></figure>
-          <figure class="wrapped-photo"><img src="assets/christmas-city-hall.jpg" alt="Warwick City Hall in Apponaug, with snow in the air" /></figure>
+          <figure class="wrapped-photo"><img src="assets/mawalk-letters.jpg" alt="At the Massachusetts Optimism Walk in Framingham" /><figcaption>Framingham, MA</figcaption></figure>
+          <figure class="wrapped-photo"><img src="assets/christmas-city-hall.jpg" alt="Warwick City Hall in Apponaug, with snow in the air" /><figcaption>Apponaug Winterfest</figcaption></figure>
         </div>
         <p class="wrapped-kicker">On tour</p>
         <h2>We took the show on the road.</h2>
@@ -23923,10 +24046,10 @@
         <p class="wrapped-kicker">Streaming everywhere</p>
         <h2>Our website, by the numbers.</h2>
         <div class="wrapped-stats">
-          <div class="wrapped-stat"><div class="wrapped-num">4</div><p>4 languages: English, Spanish, Polish, Portuguese</p></div>
-          <div class="wrapped-stat"><div class="wrapped-num">620</div><p>620 photos across 29 albums</p></div>
-          <div class="wrapped-stat"><div class="wrapped-num">2</div><p>2 games to play: trivia and Fact or Myth</p></div>
-          <div class="wrapped-stat"><div class="wrapped-num">10</div><p>10 Famous Faces profiles</p></div>
+          <div class="wrapped-stat"><div class="wrapped-num" data-count="4">4</div><p>4 languages: English, Spanish, Polish, Portuguese</p></div>
+          <div class="wrapped-stat"><div class="wrapped-num" data-count="620">620</div><p>620 photos across 29 albums</p></div>
+          <div class="wrapped-stat"><div class="wrapped-num" data-count="2">2</div><p>2 games to play: trivia and Fact or Myth</p></div>
+          <div class="wrapped-stat"><div class="wrapped-num" data-count="10">10</div><p>10 Famous Faces profiles</p></div>
         </div>
         <p class="wrapped-langs">EN · ES · PL · PT</p>
         <p>One team story, told four ways, so more families can find us.</p>
@@ -23934,9 +24057,9 @@
       </article>
 
       <article class="wrapped-card" data-card="8" aria-label="Card 8 of 10">
-        <figure class="wrapped-photo"><img src="assets/hero-standstrong-team.jpg" alt="Team Golomboski in light-blue Optimism Walk shirts at Warwick City Park, with Joseph holding the team's #STANDSTRONG sign" /></figure>
+        <figure class="wrapped-bg"><img src="assets/hero-standstrong-team.jpg" alt="Team Golomboski in light-blue Optimism Walk shirts at Warwick City Park, with Joseph holding the team's #STANDSTRONG sign" /></figure>
         <p class="wrapped-kicker">The back catalog</p>
-        <h2>12 years strong.</h2>
+        <h2><span class="wrapped-bignum">12</span> years strong.</h2>
         <p><strong>$40,000+</strong> raised by Team Golomboski since 2014, founded in honor of Joseph Golomboski Sr. and walking in his memory since 2019.</p>
         <p>Our mission stays the same: helping people who are newly diagnosed or have early onset Parkinson's, and their families, so they don't feel alone.</p>
       </article>
@@ -23972,10 +24095,12 @@
         <p class="wrapped-site">www.teamgolomboski.com</p>
       </article>
 
+      <div class="wrapped-tapzone wrapped-tapzone--prev" id="wrappedTapPrev" aria-hidden="true"></div>
+      <div class="wrapped-tapzone wrapped-tapzone--next" id="wrappedTapNext" aria-hidden="true"></div>
       <div class="wrapped-nav">
-        <button type="button" id="wrappedPrev" aria-label="Previous card" disabled>← Back</button>
+        <button type="button" id="wrappedPrev" aria-label="Previous card" disabled>←</button>
         <span class="wrapped-count" id="wrappedCount" aria-live="polite">1 / 10</span>
-        <button type="button" id="wrappedNext" aria-label="Next card">Next →</button>
+        <button type="button" id="wrappedNext" aria-label="Next card">→</button>
       </div>
       <audio id="wrappedMusic" src="assets/wrapped-2026-music.mp3" loop preload="none"></audio>
     </div>
@@ -28432,11 +28557,12 @@
 
   // ============================================================
   // 2026 WRAPPED (#/2026-wrapped): ten tap/swipe cards.
-  // Music starts only on the tap that leaves card 1, loops,
-  // and pauses when the visitor leaves the route. Confetti
-  // fires once, when card 3 first becomes active, and never
-  // under calm motion or prefers-reduced-motion. Numbers are
-  // real in the static HTML; nothing counts up.
+  // Music starts only on the first advance, loops, and pauses
+  // when the visitor leaves the route. Confetti fires once,
+  // when card 3 first becomes active. Numbers are real in the
+  // static HTML; count-ups run only via JS after load and land
+  // on the exact value. Calm motion / prefers-reduced-motion
+  // suppress confetti and count-ups (final numbers at once).
   // ============================================================
   (function () {
     var stage = document.getElementById("wrappedStage");
@@ -28453,6 +28579,7 @@
     var index = 0;
     var started = false;
     var confettiDone = false;
+    var suppressClickUntil = 0;
 
     function calm() {
       return document.documentElement.classList.contains("tg-motion") ||
@@ -28461,6 +28588,35 @@
     function onWrappedRoute() {
       var parts = window.location.hash.split("#");
       return (parts[1] || "").replace(/^\//, "").replace(/\/$/, "") === "2026-wrapped";
+    }
+    function formatCount(el, value) {
+      if (el.getAttribute("data-format") === "money") {
+        return "$" + value.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      }
+      return String(Math.round(value));
+    }
+    function countUp(el) {
+      var target = parseFloat(el.getAttribute("data-count"));
+      if (isNaN(target)) { return; }
+      var token = (el._wrappedToken || 0) + 1;
+      el._wrappedToken = token;
+      if (calm() || !window.requestAnimationFrame) {
+        el.textContent = formatCount(el, target);
+        return;
+      }
+      var duration = 1100;
+      var start = null;
+      function frame(now) {
+        if (el._wrappedToken !== token) { return; }
+        if (start === null) { start = now; }
+        var t = Math.min(1, (now - start) / duration);
+        var eased = 1 - Math.pow(1 - t, 3);
+        el.textContent = formatCount(el, target * eased);
+        if (t < 1) { window.requestAnimationFrame(frame); }
+        else { el.textContent = formatCount(el, target); }
+      }
+      el.textContent = formatCount(el, 0);
+      window.requestAnimationFrame(frame);
     }
     function confetti() {
       if (confettiDone || calm() || !confettiBox) { return; }
@@ -28480,12 +28636,20 @@
       index = Math.max(0, Math.min(cards.length - 1, next));
       for (var i = 0; i < cards.length; i++) {
         cards[i].classList.toggle("is-active", i === index);
+        cards[i].classList.toggle("is-before", i < index);
         cards[i].setAttribute("aria-hidden", i === index ? "false" : "true");
+        if (i === index) { cards[i].scrollTop = 0; }
       }
-      for (var b = 0; b < bars.length; b++) { bars[b].classList.toggle("is-done", b <= index); }
+      for (var b = 0; b < bars.length; b++) {
+        bars[b].classList.toggle("is-done", b < index);
+        bars[b].classList.toggle("is-current", b === index);
+      }
+      stage.setAttribute("data-card", String(index + 1));
       count.textContent = (index + 1) + " / " + cards.length;
       prevBtn.disabled = index === 0;
       nextBtn.disabled = index === cards.length - 1;
+      var counters = cards[index].querySelectorAll("[data-count]");
+      for (var c = 0; c < counters.length; c++) { countUp(counters[c]); }
       if (index === 2) { confetti(); }
     }
     function advance() {
@@ -28502,19 +28666,27 @@
     nextBtn.addEventListener("click", advance);
     prevBtn.addEventListener("click", back);
     stage.addEventListener("click", function (event) {
+      if (Date.now() < suppressClickUntil) { return; }
       if (event.target.closest("a, button")) { return; }
       var rect = stage.getBoundingClientRect();
+      var y = event.clientY - rect.top;
+      if (y < 88 || y > rect.height - 84) { return; }
       if (event.clientX - rect.left < rect.width * 0.32) { back(); } else { advance(); }
     });
     var touchX = null;
+    var touchY = null;
     stage.addEventListener("touchstart", function (event) {
       touchX = event.changedTouches[0].clientX;
+      touchY = event.changedTouches[0].clientY;
     }, { passive: true });
     stage.addEventListener("touchend", function (event) {
       if (touchX === null) { return; }
       var dx = event.changedTouches[0].clientX - touchX;
+      var dy = event.changedTouches[0].clientY - touchY;
       touchX = null;
-      if (Math.abs(dx) < 42) { return; }
+      touchY = null;
+      if (Math.abs(dx) < 48 || Math.abs(dx) <= 1.4 * Math.abs(dy)) { return; }
+      suppressClickUntil = Date.now() + 450;
       if (dx < 0) { advance(); } else { back(); }
     }, { passive: true });
     document.addEventListener("keydown", function (event) {
@@ -28561,6 +28733,7 @@
     window.addEventListener("hashchange", function () {
       if (!onWrappedRoute() && music && !music.paused) { music.pause(); }
     });
+    stage.classList.add("is-live");
     show(0);
   })();
 </script>
