@@ -3119,7 +3119,7 @@
   .wrapped-card[data-card="3"] .wrapped-kicker{color:#bfe3ff}
   .wrapped-card[data-card="3"] .wrapped-big{font-size:clamp(2.5rem,12.5vw,4.6rem)}
   .wrapped-card[data-card="2"] .wrapped-photo img{object-position:center 18%}
-  .wrapped-card[data-card="3"] .wrapped-photo img{height:min(18dvh,190px);object-position:center 10%}
+  .wrapped-card[data-card="3"] .wrapped-photo img{height:min(18dvh,190px);object-position:center 0%}
   .wrapped-card[data-card="4"]{background:linear-gradient(180deg,#050f1d 0%,#081a30 100%)}
   .wrapped-card[data-card="4"] .wrapped-photo--bleed{margin:-96px -26px 22px;border-radius:0 0 22px 22px;box-shadow:none}
   .wrapped-card[data-card="4"] .wrapped-photo--bleed img{height:min(34dvh,340px)}
@@ -3267,6 +3267,33 @@
   /* Calm motion: no card slide, no stagger, no progress or
      goal animation, no confetti (the script also skips
      generating confetti and shows final count-up numbers). */
+  /* Wrapped route chrome (Dec 22, 2026 fix round 2): on #/2026-wrapped only, compact site header to one slim row (Resources/Donate row hidden, brand sub-line hidden; brand + language/accessibility + Menu stay as way back) and hide footer, so stage gets real remaining phone viewport. Other routes untouched: every rule gated on Wrapped page active. */
+  body:has(.page[data-page="2026-wrapped"].active) .nav-actions{display:none}
+  body:has(.page[data-page="2026-wrapped"].active) .brand-sub{display:none}
+  body:has(.page[data-page="2026-wrapped"].active) .nav-inner{min-height:0;padding-top:6px;padding-bottom:6px}
+  body:has(.page[data-page="2026-wrapped"].active) footer{display:none}
+  @media (min-width:641px){
+    body:has(.page[data-page="2026-wrapped"].active) .wrapped-stage{height:calc(100dvh - 100px)}
+  }
+  @media (max-width:640px){
+    body:has(.page[data-page="2026-wrapped"].active) .wrapped-stage{height:calc(100dvh - 56px);min-height:0}
+    .wrapped-brand{top:34px;left:16px;font-size:.55rem;letter-spacing:.06em;max-width:calc(100% - 132px)}
+    .wrapped-mute{top:26px;right:14px;min-height:38px;padding:6px 11px;font-size:.8rem}
+    .wrapped-card{padding-top:74px}
+    .wrapped-card[data-card="4"] .wrapped-photo--bleed{margin-top:-74px}
+    .wrapped-card[data-card="10"]{padding-top:70px}
+    body:has(.page[data-page="2026-wrapped"].active) .menu-btn,body:has(.page[data-page="2026-wrapped"].active) .hdr-btn{min-height:40px}
+    .wrapped-card[data-card="3"] .wrapped-photo img{height:min(17dvh,150px)}
+    .wrapped-card[data-card="6"] .wrapped-photo img{height:min(15dvh,150px)}
+    .wrapped-photo-pair .wrapped-photo img{height:min(14.5dvh,140px)}
+    .wrapped-stat{padding:8px 10px}
+    .wrapped-stat .wrapped-num{font-size:1.6rem}
+    .wrapped-stat p{font-size:.8rem}
+    .wrapped-summary{font-size:.88rem}
+    .wrapped-summary .wrapped-row{padding:2px 0}
+    .wrapped-actions .btn{min-height:38px}
+    .wrapped-footnote{font-size:.78rem}
+  }
   html.tg-motion .wrapped-card{transition:none !important;transform:none}
   html.tg-motion .wrapped-stage.is-live .wrapped-card.is-active>*,
   html.tg-motion .wrapped-stage.is-live .wrapped-card.is-active .wrapped-stats>*,
@@ -24066,7 +24093,7 @@
       </article>
 
       <article class="wrapped-card" data-card="3" aria-label="Card 3 of 10">
-        <figure class="wrapped-photo"><img src="assets/walk2026-apdari-sign.jpg" alt="The APDA Rhode Island sign at the 2026 Rhode Island Optimism Walk" /></figure>
+        <figure class="wrapped-photo"><img src="assets/walk-ribbon-cutting.jpg" alt="Joseph Golomboski Jr. at the left with a group holding a ceremonial ribbon outdoors under balloons at the Optimism Walk, with the walk crowd behind them, including the walk honoree, APDA RI Executive Director Michelle Mach, and Warwick Mayor Frank Picozzi" /></figure>
         <p class="wrapped-kicker">The whole album</p>
         <h2>Rhode Island showed up.</h2>
         <div class="wrapped-big" data-count="196656.15" data-format="money">$196,656.15</div>
