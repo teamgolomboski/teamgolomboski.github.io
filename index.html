@@ -3118,7 +3118,8 @@
   .wrapped-card[data-card="3"]{background:linear-gradient(165deg,#2f8fd6 0%,#1c63a8 55%,#0e3a6e 100%)}
   .wrapped-card[data-card="3"] .wrapped-kicker{color:#bfe3ff}
   .wrapped-card[data-card="3"] .wrapped-big{font-size:clamp(2.5rem,12.5vw,4.6rem)}
-  .wrapped-card[data-card="3"] .wrapped-photo img{height:min(18dvh,190px)}
+  .wrapped-card[data-card="2"] .wrapped-photo img{object-position:center 18%}
+  .wrapped-card[data-card="3"] .wrapped-photo img{height:min(18dvh,190px);object-position:center 10%}
   .wrapped-card[data-card="4"]{background:linear-gradient(180deg,#050f1d 0%,#081a30 100%)}
   .wrapped-card[data-card="4"] .wrapped-photo--bleed{margin:-96px -26px 22px;border-radius:0 0 22px 22px;box-shadow:none}
   .wrapped-card[data-card="4"] .wrapped-photo--bleed img{height:min(34dvh,340px)}
@@ -3136,7 +3137,7 @@
   .wrapped-card[data-card="8"] p strong{color:#7fe3a8;font-size:1.14em}
   .wrapped-bignum{display:block;font-size:clamp(4.2rem,20vw,6.4rem);line-height:.95;color:#3ecf7a;letter-spacing:-.03em}
   .wrapped-card[data-card="9"]{background:linear-gradient(155deg,#071a30 0%,#14508c 52%,#1f7a4d 115%)}
-  .wrapped-card[data-card="10"]{background:linear-gradient(165deg,#15935c 0%,#1c63a8 55%,#071a30 100%);padding-top:82px;padding-bottom:66px}
+  .wrapped-card[data-card="10"]{background:linear-gradient(165deg,#15935c 0%,#1c63a8 55%,#071a30 100%);padding-top:82px;padding-bottom:84px}
   .wrapped-card[data-card="10"] .wrapped-kicker{margin-bottom:6px}
   .wrapped-card[data-card="10"] h2{font-size:clamp(1.9rem,8.4vw,2.6rem);margin-bottom:8px}
   .wrapped-card[data-card="10"] .wrapped-kicker{color:#d9ffe7}
@@ -3203,6 +3204,65 @@
     .wrapped-stat .wrapped-num{font-size:2.1rem}
     .wrapped-year{font-size:clamp(3.6rem,19vw,5.6rem)}
     .wrapped-bignum{font-size:clamp(3.4rem,16vw,5rem)}
+  }
+  /* Phones with the tall two-row site header visible (Dec 22,
+     2026 fix): the stage is exactly the viewport below the
+     ~116px header, and every card's content is sized to fit
+     inside it with clear space above the bottom nav (nav top
+     sits 68px from the stage bottom; card bottom padding is
+     80px), so no text hides behind the arrows/counter and no
+     card needs scrolling at 360x740 or 390x844. Photo crops
+     stay head-safe via the object-positions above. */
+  @media (max-width:640px){
+    .wrapped-stage{height:calc(100dvh - 118px);min-height:0}
+    .wrapped-card{padding:78px 22px 80px}
+    .wrapped-kicker{margin-bottom:8px}
+    .wrapped-card h1,.wrapped-card h2{font-size:clamp(1.8rem,8.4vw,2.5rem);margin-bottom:10px}
+    .wrapped-card[data-card="1"] h1{font-size:clamp(2.1rem,10vw,2.9rem)}
+    .wrapped-year{font-size:clamp(3.4rem,18vw,5.2rem)}
+    .wrapped-bignum{font-size:clamp(3.2rem,15vw,4.6rem)}
+    .wrapped-card p{font-size:.95rem;line-height:1.45;margin-bottom:8px}
+    .wrapped-big{font-size:clamp(2.4rem,11.5vw,3.9rem);margin-bottom:10px}
+    .wrapped-card[data-card="3"] .wrapped-big{font-size:clamp(2.05rem,10.2vw,3.4rem)}
+    .wrapped-photo{margin-bottom:14px}
+    .wrapped-photo img{height:min(16dvh,150px)}
+    .wrapped-card[data-card="3"] .wrapped-photo img{height:min(14.5dvh,132px)}
+    .wrapped-card[data-card="6"] .wrapped-photo img{height:min(17dvh,160px)}
+    .wrapped-photo-pair{margin-bottom:24px}
+    .wrapped-photo-pair .wrapped-photo img{height:min(16dvh,150px)}
+    .wrapped-card[data-card="4"] .wrapped-photo--bleed{margin:-78px -22px 16px}
+    .wrapped-card[data-card="4"] .wrapped-photo--bleed img{height:min(24dvh,220px)}
+    .wrapped-logo{padding:14px;margin-bottom:14px}
+    .wrapped-logo img{max-height:min(15dvh,140px)}
+    .wrapped-badge{padding:8px 16px}
+    .wrapped-goal{margin-top:12px}
+    .wrapped-tap{margin-top:12px;padding:11px 18px}
+    .wrapped-stats{gap:9px;margin:4px 0 10px}
+    .wrapped-stat{padding:9px 10px}
+    .wrapped-stat .wrapped-num{font-size:1.8rem}
+    .wrapped-stat p{font-size:.85rem;line-height:1.35;margin-top:5px}
+    .wrapped-summary{font-size:.9rem}
+    .wrapped-actions .btn{min-height:40px}
+    .wrapped-card[data-card="10"]{padding-top:74px;padding-bottom:80px}
+    .wrapped-card[data-card="10"] h2{font-size:clamp(1.7rem,7.8vw,2.3rem)}
+  }
+  /* Taller phones (390x844 class): restore some photo height
+     and type so cards fill the stage without crowding the nav. */
+  @media (max-width:640px) and (min-height:800px){
+    .wrapped-card{padding:88px 24px 84px}
+    .wrapped-card h1,.wrapped-card h2{font-size:clamp(2rem,9.2vw,2.9rem)}
+    .wrapped-card p{font-size:1rem}
+    .wrapped-big{font-size:clamp(2.7rem,12.5vw,4.3rem)}
+    .wrapped-card[data-card="3"] .wrapped-big{font-size:clamp(2.3rem,11.5vw,3.8rem)}
+    .wrapped-photo{margin-bottom:16px}
+    .wrapped-photo img{height:min(19dvh,175px)}
+    .wrapped-card[data-card="3"] .wrapped-photo img{height:min(17dvh,155px)}
+    .wrapped-card[data-card="6"] .wrapped-photo img{height:min(20dvh,185px)}
+    .wrapped-photo-pair .wrapped-photo img{height:min(19dvh,175px)}
+    .wrapped-card[data-card="4"] .wrapped-photo--bleed{margin:-88px -24px 18px}
+    .wrapped-card[data-card="4"] .wrapped-photo--bleed img{height:min(27dvh,250px)}
+    .wrapped-logo img{max-height:min(17dvh,160px)}
+    .wrapped-card[data-card="10"]{padding-top:82px;padding-bottom:84px}
   }
   /* Calm motion: no card slide, no stagger, no progress or
      goal animation, no confetti (the script also skips
@@ -23997,7 +24057,7 @@
       </article>
 
       <article class="wrapped-card" data-card="2" aria-label="Card 2 of 10">
-        <figure class="wrapped-photo"><img src="assets/walk2026-canopy-group.jpg" alt="Team Golomboski gathered under the canopy at the 2026 Rhode Island Optimism Walk" /></figure>
+        <figure class="wrapped-photo"><img src="assets/hero-standstrong-team.jpg" alt="Team Golomboski in light-blue Optimism Walk shirts at Warwick City Park, with Joseph holding the team's #STANDSTRONG sign" /></figure>
         <p class="wrapped-kicker">Our top track</p>
         <div class="wrapped-big" data-count="7273.75" data-format="money">$7,273.75</div>
         <p>Team Golomboski raised <strong>$7,273.75</strong> at the 2026 Rhode Island Optimism Walk, October 3 at Warwick City Park.</p>
@@ -24057,7 +24117,7 @@
       </article>
 
       <article class="wrapped-card" data-card="8" aria-label="Card 8 of 10">
-        <figure class="wrapped-bg"><img src="assets/hero-standstrong-team.jpg" alt="Team Golomboski in light-blue Optimism Walk shirts at Warwick City Park, with Joseph holding the team's #STANDSTRONG sign" /></figure>
+        <figure class="wrapped-bg"><img src="assets/impact-standstrong.jpg" alt="Team Golomboski group holding a framed #StandStrong Against Parkinson's Disease sign." /></figure>
         <p class="wrapped-kicker">The back catalog</p>
         <h2><span class="wrapped-bignum">12</span> years strong.</h2>
         <p><strong>$40,000+</strong> raised by Team Golomboski since 2014, founded in honor of Joseph Golomboski Sr. and walking in his memory since 2019.</p>
