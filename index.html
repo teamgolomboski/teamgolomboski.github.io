@@ -2967,6 +2967,144 @@
   [data-page="awareness-month"] .intro-card-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
   @media (max-width:760px){ [data-page="awareness-month"] .intro-card-grid{grid-template-columns:1fr} }
   .media-card .aw-card-img{width:calc(100% + 48px);max-width:none;height:auto;display:block;margin:-26px -24px 6px;border-radius:14px 14px 0 0}
+
+  /* ==========================================================
+     HEADER OPTION B (Dec 22, 2026): globe language button plus
+     accessibility-person button in every language header, one
+     dropdown panel per header. Panel buttons reuse the footer
+     bar's own classes and data attributes (lang-btn /
+     data-setlang, a11y-btn / data-settext / data-setcontrast /
+     data-setmotion), so the existing language and accessibility
+     scripts drive them and keep header and footer in sync on
+     the same html/body classes and localStorage keys.
+     ========================================================== */
+  .hdr-controls{position:relative;display:flex;align-items:center;gap:6px;flex:none}
+  .hdr-btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-width:44px;min-height:44px;padding:8px 10px;font:inherit;font-weight:700;font-size:.86rem;color:#fff;background:var(--navy-2);border:1.5px solid rgba(255,255,255,.45);border-radius:10px;cursor:pointer}
+  .hdr-btn:hover{background:#16406f}
+  .hdr-btn[aria-expanded="true"]{background:#16406f;border-color:#fff}
+  .hdr-btn:focus-visible{outline:3px solid #8ec5ff;outline-offset:2px}
+  .hdr-btn svg{flex:none}
+  .hdr-caret{font-size:.62rem;color:#9fb8d2}
+  .hdr-panel{position:absolute;right:0;top:calc(100% + 10px);z-index:70;width:min(324px,calc(100vw - 32px));background:#fff;color:#0a2340;border:1px solid #d3dde7;border-radius:14px;box-shadow:0 18px 44px rgba(3,12,24,.38);padding:16px;text-align:left}
+  .hdr-panel[hidden]{display:none}
+  .hdr-panel h3{font-size:.8rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#33475c;margin:14px 0 8px}
+  .hdr-panel h3:first-child{margin-top:0}
+  .hdr-seg{display:flex;flex-wrap:wrap;gap:6px}
+  .site-nav .hdr-panel .lang-btn,.site-nav .hdr-panel .a11y-btn{font:inherit;font-weight:700;font-size:.9rem;line-height:1.2;color:#0a2340;background:#eef3f8;border:1.5px solid #b9cbdf;border-radius:9px;padding:8px 12px;min-height:44px;min-width:48px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+  .site-nav .hdr-panel .lang-btn:hover,.site-nav .hdr-panel .a11y-btn:hover{background:#dbe7f3;color:#0a2340}
+  .site-nav .hdr-panel .lang-btn[aria-pressed="true"],.site-nav .hdr-panel .a11y-btn[aria-pressed="true"]{background:#0a2340;color:#fff;border-color:#0a2340}
+  .site-nav .hdr-panel .lang-btn:focus-visible,.site-nav .hdr-panel .a11y-btn:focus-visible{outline:3px solid #005eb8;outline-offset:2px}
+  .hdr-panel .hdr-toggle{width:100%;justify-content:space-between;margin-top:6px}
+  /* Desktop row: tighten links and pills just enough that the
+     globe and accessibility buttons fit the 1120px column on
+     one line beside Resources & Support and Donate. */
+  @media (min-width:1151px){
+    .site-nav .wrap{max-width:1260px}
+    .nav-inner{gap:6px}
+    .brand{flex:none}
+    .brand-name{font-size:.98rem}
+    .nav-links{gap:1px}
+    .nav-links a{font-size:.8rem;padding:10px 4px}
+    .nav-resources-pinned{font-size:.82rem;padding:10px 10px}
+    .nav-donate{font-size:.82rem;padding:10px 10px}
+    .hdr-btn{min-height:44px;padding:7px 9px}
+  }
+  /* Between 769px and 1240px the full link row plus the new
+     header buttons cannot fit without crowding the brand, so
+     that range uses the hamburger layout like narrower widths. */
+  @media (max-width:1240px) and (min-width:769px){
+    .brand{margin-right:auto}
+    .nav-links{display:none}
+    .menu-btn{display:inline-flex}
+  }
+  /* Phones and small tablets: brand, globe, accessibility and
+     Menu share the first row; Resources & Support and Donate
+     keep their full-width second row. Nothing is covered. */
+  @media (max-width:768px){
+    .nav-inner{flex-wrap:wrap;row-gap:8px}
+    .brand{order:1}
+    .hdr-controls{order:2;margin-left:auto}
+    .menu-btn{order:3;min-height:44px;padding:8px 12px;font-size:.9rem}
+    .nav-actions{order:4;flex:1 1 100%;margin-left:0;gap:8px}
+    .nav-resources-pinned{flex:1 1 0;min-height:44px;padding:10px 6px;font-size:.8rem;letter-spacing:-.01em}
+    .nav-donate{flex:1 1 0;justify-content:center;min-height:44px;padding:10px 6px;font-size:.88rem}
+    .hdr-panel{right:-52px;top:calc(100% + 62px)}
+  }
+  @media (max-width:420px){
+    .nav-inner{gap:6px}
+    .brand{flex:1 1 0;min-width:0}
+    .brand-name{font-size:.88rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .brand-sub{font-size:.58rem;letter-spacing:.08em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .hdr-controls{gap:4px}
+    .hdr-btn{padding:8px 6px;font-size:.8rem;min-width:42px}
+    .menu-btn{padding:8px 9px;font-size:.86rem}
+  }
+
+  /* ==========================================================
+     2026 WRAPPED (#/2026-wrapped, Dec 22, 2026): ten
+     full-screen tap/swipe cards, phone first, navy with APDA
+     green and blue. Orange appears only on the Donate button.
+     English page in every language mode, like News/Programs.
+     ========================================================== */
+  .wrapped{background:var(--navy-deep);color:#fff;padding:0}
+  .wrapped-stage{position:relative;max-width:700px;margin:0 auto;height:calc(100dvh - 68px);min-height:560px;max-height:940px;overflow:hidden;background:linear-gradient(160deg,#071a30 0%,#0a2340 55%,#0e2f56 100%)}
+  @media (max-width:768px){ .wrapped-stage{height:calc(100dvh - 118px);min-height:520px} }
+  .wrapped-progress{position:absolute;top:14px;left:16px;right:16px;z-index:6;display:flex;gap:5px}
+  .wrapped-progress span{flex:1;height:5px;border-radius:99px;background:rgba(255,255,255,.28)}
+  .wrapped-progress span.is-done{background:#3ecf7a}
+  .wrapped-mute{position:absolute;top:30px;right:16px;z-index:7;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 14px;font:inherit;font-weight:700;font-size:.86rem;color:#fff;background:rgba(7,26,48,.72);border:1.5px solid rgba(255,255,255,.55);border-radius:999px;cursor:pointer}
+  .wrapped-mute:hover{background:rgba(14,47,86,.9)}
+  .wrapped-mute:focus-visible{outline:3px solid #8ec5ff;outline-offset:2px}
+  .wrapped-card{position:absolute;inset:0;display:flex;flex-direction:column;padding:72px 24px 86px;opacity:0;visibility:hidden;transform:translateX(26px);transition:opacity .32s ease,transform .32s ease,visibility 0s linear .32s;overflow-y:auto}
+  .wrapped-card.is-active{opacity:1;visibility:visible;transform:none;transition:opacity .32s ease,transform .32s ease}
+  .wrapped-kicker{font-size:.82rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#3ecf7a;margin:0 0 10px}
+  .wrapped-card h1,.wrapped-card h2{color:#fff;font-weight:900;font-size:clamp(1.75rem,7.2vw,2.7rem);line-height:1.05;margin:0 0 10px}
+  .wrapped-card p{color:#dbe7f3;font-size:1rem;line-height:1.5;margin:0 0 10px;max-width:34em}
+  .wrapped-card p strong{color:#fff}
+  .wrapped-big{font-family:"Archivo",system-ui,sans-serif;font-weight:900;font-size:clamp(2.3rem,10.5vw,3.8rem);line-height:1;color:#fff;margin:4px 0 10px}
+  .wrapped-big .wrapped-unit{color:#3ecf7a}
+  .wrapped-photo{border-radius:16px;overflow:hidden;margin:0 0 16px;flex:none}
+  .wrapped-photo img{width:100%;height:min(25dvh,240px);object-fit:cover}
+  .wrapped-photo-pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 20px}
+  .wrapped-photo-pair .wrapped-photo{margin:0}
+  .wrapped-photo-pair .wrapped-photo img{height:min(19dvh,180px)}
+  .wrapped-logo{background:#fff;border-radius:16px;padding:18px;margin:0 0 20px}
+  .wrapped-logo img{width:100%;max-height:170px;object-fit:contain;margin:0 auto}
+  .wrapped-tap{margin-top:auto;display:inline-flex;align-items:center;gap:8px;font-weight:800;color:#fff;background:rgba(255,255,255,.14);border:1.5px solid rgba(255,255,255,.5);border-radius:999px;padding:12px 22px;align-self:flex-start}
+  .wrapped-badge{display:inline-block;font-weight:800;color:#071a30;background:#3ecf7a;border-radius:999px;padding:9px 18px;margin:4px 0 14px}
+  .wrapped-stats{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:8px 0 18px}
+  .wrapped-stat{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.22);border-radius:16px;padding:14px}
+  .wrapped-stat .wrapped-num{font-family:"Archivo",system-ui,sans-serif;font-weight:900;font-size:2.2rem;line-height:1;color:#3ecf7a}
+  .wrapped-stat p{font-size:.96rem;margin:8px 0 0}
+  .wrapped-langs{font-family:"Archivo",system-ui,sans-serif;font-weight:800;letter-spacing:.14em;color:#8ec5ff;font-size:1.05rem}
+  .wrapped-summary{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.22);border-radius:16px;padding:4px 18px;margin:4px 0 12px}
+  .wrapped-summary dl{margin:0}
+  .wrapped-summary .wrapped-row{display:flex;justify-content:space-between;gap:18px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.16)}
+  .wrapped-summary .wrapped-row:last-child{border-bottom:0}
+  .wrapped-summary dt{color:#dbe7f3;font-weight:600}
+  .wrapped-summary dd{margin:0;font-weight:900;color:#fff;text-align:right;white-space:nowrap}
+  .wrapped-footnote{font-size:.86rem;color:#aebfd2}
+  .wrapped-actions{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:6px 0 16px}
+  .wrapped-actions .btn{justify-content:center;min-height:48px;padding:10px 14px;font-size:.96rem;text-align:center}
+  .wrapped-actions .btn-outline{--ol-ink:#fff;--ol-bg:rgba(255,255,255,.08);--ol-hover:rgba(255,255,255,.18)}
+  .wrapped-site{font-weight:800;color:#8ec5ff;letter-spacing:.02em}
+  .wrapped-nav{position:absolute;left:16px;right:16px;bottom:16px;z-index:7;display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .wrapped-nav button{min-height:48px;padding:10px 20px;font:inherit;font-weight:800;color:#fff;background:rgba(7,26,48,.72);border:1.5px solid rgba(255,255,255,.55);border-radius:999px;cursor:pointer}
+  .wrapped-nav button:hover{background:rgba(14,47,86,.92)}
+  .wrapped-nav button:disabled{opacity:.35;cursor:default}
+  .wrapped-nav button:focus-visible{outline:3px solid #8ec5ff;outline-offset:2px}
+  .wrapped-count{font-weight:700;color:#dbe7f3;font-size:.92rem}
+  .wrapped-confetti{position:absolute;inset:0;z-index:5;overflow:hidden;pointer-events:none}
+  .wrapped-confetti i{position:absolute;top:-14px;width:9px;height:14px;border-radius:2px;opacity:0;animation:wrapped-fall 2.6s ease-in forwards}
+  @keyframes wrapped-fall{0%{opacity:1;transform:translateY(0) rotate(0deg)}100%{opacity:0;transform:translateY(105dvh) rotate(620deg)}}
+  /* Calm motion: no card slide, no confetti (the script also
+     skips generating confetti and any count-up). */
+  html.tg-motion .wrapped-card{transition:none;transform:none}
+  html.tg-motion .wrapped-confetti{display:none}
+  @media (prefers-reduced-motion: reduce){
+    .wrapped-card{transition:none;transform:none}
+    .wrapped-confetti{display:none}
+  }
 </style>
 <style>
   /* ==========================================================
@@ -3620,6 +3758,18 @@
       <a class="nav-resources-pinned" href="https://www.apdaparkinson.org/community/rhode-island/resources-support-ri/" target="_blank" rel="noopener">Resources &amp; Support</a>
       <a class="nav-donate" href="https://www.apdaparkinson.org/community/rhode-island/ways-donate/donate/" target="_blank" rel="noopener">Donate</a>
     </div>
+    <div class="hdr-controls">
+      <button type="button" class="hdr-btn hdr-globe" aria-haspopup="true" aria-expanded="false" aria-controls="hdrPanel" aria-label="Language and accessibility settings"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span class="hdr-lang-code">EN</span><span class="hdr-caret" aria-hidden="true">▾</span></button>
+      <button type="button" class="hdr-btn hdr-a11y" aria-haspopup="true" aria-expanded="false" aria-controls="hdrPanel" aria-label="Accessibility settings"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="4.5" r="2"/><path d="M3.5 9.5h17"/><path d="M12 9.5V15"/><path d="M12 15l-3.2 6.5"/><path d="M12 15l3.2 6.5"/></svg></button>
+      <div class="hdr-panel" id="hdrPanel" hidden>
+        <h3>Language</h3>
+        <div class="hdr-seg" role="group" aria-label="Language"><button type="button" class="lang-btn" data-setlang="en" aria-pressed="true">EN</button><button type="button" class="lang-btn" data-setlang="es" aria-pressed="false">ES</button><button type="button" class="lang-btn" data-setlang="pl" aria-pressed="false">PL</button><button type="button" class="lang-btn" data-setlang="pt" aria-pressed="false">PT</button></div>
+        <h3>Text size</h3>
+        <div class="hdr-seg" role="group" aria-label="Text size"><button type="button" class="a11y-btn" data-settext="normal" aria-pressed="true">Normal</button><button type="button" class="a11y-btn" data-settext="large" aria-pressed="false">Large</button><button type="button" class="a11y-btn" data-settext="xl" aria-pressed="false">Extra Large</button></div>
+        <button type="button" class="a11y-btn hdr-toggle" data-setcontrast aria-pressed="false">High contrast</button>
+        <button type="button" class="a11y-btn hdr-toggle" data-setmotion aria-pressed="false">Calm motion</button>
+      </div>
+    </div>
     <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="Open menu"><span aria-hidden="true">☰</span> Menu</button>
   </div>
   <div class="mobile-menu" id="mobileMenu">
@@ -3679,6 +3829,18 @@
     <div class="nav-actions">
       <a class="nav-resources-pinned" href="https://www.apdaparkinson.org/community/rhode-island/resources-support-ri/" target="_blank" rel="noopener">Recursos y apoyo</a>
       <a class="nav-donate" href="https://www.apdaparkinson.org/community/rhode-island/ways-donate/donate/" target="_blank" rel="noopener">Donar</a>
+    </div>
+    <div class="hdr-controls">
+      <button type="button" class="hdr-btn hdr-globe" aria-haspopup="true" aria-expanded="false" aria-controls="hdrPanelEs" aria-label="Ajustes de idioma y accesibilidad"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span class="hdr-lang-code">ES</span><span class="hdr-caret" aria-hidden="true">▾</span></button>
+      <button type="button" class="hdr-btn hdr-a11y" aria-haspopup="true" aria-expanded="false" aria-controls="hdrPanelEs" aria-label="Ajustes de accesibilidad"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="4.5" r="2"/><path d="M3.5 9.5h17"/><path d="M12 9.5V15"/><path d="M12 15l-3.2 6.5"/><path d="M12 15l3.2 6.5"/></svg></button>
+      <div class="hdr-panel" id="hdrPanelEs" hidden>
+        <h3>Idioma</h3>
+        <div class="hdr-seg" role="group" aria-label="Idioma"><button type="button" class="lang-btn" data-setlang="en" aria-pressed="false">EN</button><button type="button" class="lang-btn" data-setlang="es" aria-pressed="true">ES</button><button type="button" class="lang-btn" data-setlang="pl" aria-pressed="false">PL</button><button type="button" class="lang-btn" data-setlang="pt" aria-pressed="false">PT</button></div>
+        <h3>Tamaño del texto</h3>
+        <div class="hdr-seg" role="group" aria-label="Tamaño del texto"><button type="button" class="a11y-btn" data-settext="normal" aria-pressed="true">Normal</button><button type="button" class="a11y-btn" data-settext="large" aria-pressed="false">Grande</button><button type="button" class="a11y-btn" data-settext="xl" aria-pressed="false">Muy grande</button></div>
+        <button type="button" class="a11y-btn hdr-toggle" data-setcontrast aria-pressed="false">Contraste alto</button>
+        <button type="button" class="a11y-btn hdr-toggle" data-setmotion aria-pressed="false">Movimiento reducido</button>
+      </div>
     </div>
     <button class="menu-btn" id="menuBtnEs" type="button" aria-expanded="false" aria-controls="mobileMenuEs" aria-label="Abrir menú"><span aria-hidden="true">☰</span> Menú</button>
   </div>
@@ -3740,6 +3902,18 @@
       <a class="nav-resources-pinned" href="https://www.apdaparkinson.org/community/rhode-island/resources-support-ri/" target="_blank" rel="noopener">Zasoby i wsparcie</a>
       <a class="nav-donate" href="https://www.apdaparkinson.org/community/rhode-island/ways-donate/donate/" target="_blank" rel="noopener">Wesprzyj</a>
     </div>
+    <div class="hdr-controls">
+      <button type="button" class="hdr-btn hdr-globe" aria-haspopup="true" aria-expanded="false" aria-controls="hdrPanelPl" aria-label="Ustawienia języka i dostępności"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span class="hdr-lang-code">PL</span><span class="hdr-caret" aria-hidden="true">▾</span></button>
+      <button type="button" class="hdr-btn hdr-a11y" aria-haspopup="true" aria-expanded="false" aria-controls="hdrPanelPl" aria-label="Ustawienia dostępności"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="4.5" r="2"/><path d="M3.5 9.5h17"/><path d="M12 9.5V15"/><path d="M12 15l-3.2 6.5"/><path d="M12 15l3.2 6.5"/></svg></button>
+      <div class="hdr-panel" id="hdrPanelPl" hidden>
+        <h3>Język</h3>
+        <div class="hdr-seg" role="group" aria-label="Język"><button type="button" class="lang-btn" data-setlang="en" aria-pressed="false">EN</button><button type="button" class="lang-btn" data-setlang="es" aria-pressed="false">ES</button><button type="button" class="lang-btn" data-setlang="pl" aria-pressed="true">PL</button><button type="button" class="lang-btn" data-setlang="pt" aria-pressed="false">PT</button></div>
+        <h3>Rozmiar tekstu</h3>
+        <div class="hdr-seg" role="group" aria-label="Rozmiar tekstu"><button type="button" class="a11y-btn" data-settext="normal" aria-pressed="true">Normalny</button><button type="button" class="a11y-btn" data-settext="large" aria-pressed="false">Duży</button><button type="button" class="a11y-btn" data-settext="xl" aria-pressed="false">Bardzo duży</button></div>
+        <button type="button" class="a11y-btn hdr-toggle" data-setcontrast aria-pressed="false">Wysoki kontrast</button>
+        <button type="button" class="a11y-btn hdr-toggle" data-setmotion aria-pressed="false">Ograniczony ruch</button>
+      </div>
+    </div>
     <button class="menu-btn" id="menuBtnPl" type="button" aria-expanded="false" aria-controls="mobileMenuPl" aria-label="Otwórz menu"><span aria-hidden="true">☰</span> Menu</button>
   </div>
   <div class="mobile-menu" id="mobileMenuPl">
@@ -3800,6 +3974,18 @@
     <div class="nav-actions">
       <a class="nav-resources-pinned" href="https://www.apdaparkinson.org/community/rhode-island/resources-support-ri/" target="_blank" rel="noopener">Recursos e Apoio</a>
       <a class="nav-donate" href="https://www.apdaparkinson.org/community/rhode-island/ways-donate/donate/" target="_blank" rel="noopener">Doar</a>
+    </div>
+    <div class="hdr-controls">
+      <button type="button" class="hdr-btn hdr-globe" aria-haspopup="true" aria-expanded="false" aria-controls="hdrPanelPt" aria-label="Definições de língua e acessibilidade"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span class="hdr-lang-code">PT</span><span class="hdr-caret" aria-hidden="true">▾</span></button>
+      <button type="button" class="hdr-btn hdr-a11y" aria-haspopup="true" aria-expanded="false" aria-controls="hdrPanelPt" aria-label="Definições de acessibilidade"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="4.5" r="2"/><path d="M3.5 9.5h17"/><path d="M12 9.5V15"/><path d="M12 15l-3.2 6.5"/><path d="M12 15l3.2 6.5"/></svg></button>
+      <div class="hdr-panel" id="hdrPanelPt" hidden>
+        <h3>Língua</h3>
+        <div class="hdr-seg" role="group" aria-label="Língua"><button type="button" class="lang-btn" data-setlang="en" aria-pressed="false">EN</button><button type="button" class="lang-btn" data-setlang="es" aria-pressed="false">ES</button><button type="button" class="lang-btn" data-setlang="pl" aria-pressed="false">PL</button><button type="button" class="lang-btn" data-setlang="pt" aria-pressed="true">PT</button></div>
+        <h3>Tamanho do texto</h3>
+        <div class="hdr-seg" role="group" aria-label="Tamanho do texto"><button type="button" class="a11y-btn" data-settext="normal" aria-pressed="true">Normal</button><button type="button" class="a11y-btn" data-settext="large" aria-pressed="false">Grande</button><button type="button" class="a11y-btn" data-settext="xl" aria-pressed="false">Muito grande</button></div>
+        <button type="button" class="a11y-btn hdr-toggle" data-setcontrast aria-pressed="false">Contraste elevado</button>
+        <button type="button" class="a11y-btn hdr-toggle" data-setmotion aria-pressed="false">Movimento reduzido</button>
+      </div>
     </div>
     <button class="menu-btn" id="menuBtnPt" type="button" aria-expanded="false" aria-controls="mobileMenuPt" aria-label="Abrir menu"><span aria-hidden="true">☰</span> Menu</button>
   </div>
@@ -3912,6 +4098,7 @@
             <strong>Thank you.</strong> To every donor who gave, every sponsor who stood with us, and every volunteer and walker who gave their time — this result belongs to all of you.
           </div>
           <p style="margin-top:18px"><a class="more-link" href="#/events">See all our events →</a></p>
+          <p style="margin-top:10px"><a class="more-link" href="#/2026-wrapped">See our 2026 Wrapped →</a></p>
         </div>
         <figure class="recap-photo">
           <img src="assets/biggest-year-2026.jpg" alt="Joseph Golomboski Jr., Alicia Golomboski, and Donna Harrison Lerch beside the APDA RI sign at the 2026 Rhode Island Optimism Walk, Warwick City Park." width="1600" height="1067" />
@@ -4502,6 +4689,7 @@
             <strong>Gracias.</strong> A cada donante que aportó, cada patrocinador que nos acompañó y cada voluntario y caminante que dio su tiempo — este resultado es de todos ustedes.
           </div>
           <p style="margin-top:18px"><a class="more-link" href="#/events">Ver todos nuestros eventos →</a></p>
+          <p style="margin-top:10px"><a class="more-link" href="#/2026-wrapped">Mira nuestro resumen de 2026 →</a></p>
         </div>
         <figure class="recap-photo">
           <img src="assets/biggest-year-2026.jpg" alt="Joseph Golomboski Jr., Alicia Golomboski y Donna Harrison Lerch junto al letrero de APDA RI en la Rhode Island Optimism Walk 2026, Warwick City Park." width="1600" height="1067" />
@@ -5092,6 +5280,7 @@
             <strong>Dziękujemy.</strong> Każdemu darczyńcy, który wsparł zbiórkę, każdemu sponsorowi, który stanął przy nas, oraz każdemu wolontariuszowi i uczestnikowi marszu, który poświęcił swój czas — ten wynik należy do was wszystkich.
           </div>
           <p style="margin-top:18px"><a class="more-link" href="#/events">Zobacz wszystkie nasze wydarzenia →</a></p>
+          <p style="margin-top:10px"><a class="more-link" href="#/2026-wrapped">Zobacz nasze podsumowanie 2026 →</a></p>
         </div>
         <figure class="recap-photo">
           <img src="assets/biggest-year-2026.jpg" alt="Joseph Golomboski Jr., Alicia Golomboski i Donna Harrison Lerch przy znaku APDA RI podczas Rhode Island Optimism Walk 2026, Warwick City Park." width="1600" height="1067" />
@@ -5682,6 +5871,7 @@
             <strong>Obrigado.</strong> A cada doador que contribuiu, a cada patrocinador que esteve connosco e a cada voluntário e participante que deu o seu tempo — este resultado pertence a todos vocês.
           </div>
           <p style="margin-top:18px"><a class="more-link" href="#/events">Ver todos os nossos eventos →</a></p>
+          <p style="margin-top:10px"><a class="more-link" href="#/2026-wrapped">Veja o nosso resumo de 2026 →</a></p>
         </div>
         <figure class="recap-photo">
           <img src="assets/biggest-year-2026.jpg" alt="Joseph Golomboski Jr., Alicia Golomboski e Donna Harrison Lerch junto ao cartaz da APDA RI na Rhode Island Optimism Walk 2026, Warwick City Park." width="1600" height="1067" />
@@ -23664,6 +23854,133 @@
 
 </div><!-- /page famous-faces (pt) -->
 
+<!-- ============================================================
+     PAGE: 2026 WRAPPED (English in every language mode)
+     ============================================================ -->
+<div class="page" data-page="2026-wrapped">
+  <section class="wrapped" aria-label="Team Golomboski 2026 Wrapped">
+    <div class="wrapped-stage" id="wrappedStage">
+      <div class="wrapped-progress" id="wrappedProgress" aria-hidden="true"><span class="is-done"></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+      <button type="button" class="wrapped-mute" id="wrappedMute" aria-pressed="false" aria-label="Mute music"><span aria-hidden="true">♪</span><span id="wrappedMuteLabel">Mute</span></button>
+      <div class="wrapped-confetti" id="wrappedConfetti" aria-hidden="true"></div>
+
+      <article class="wrapped-card is-active" data-card="1" aria-label="Card 1 of 10">
+        <figure class="wrapped-photo"><img src="assets/hero-walk-2026.jpg" alt="Walkers on the path at the 2026 Rhode Island Optimism Walk, Warwick City Park" /></figure>
+        <p class="wrapped-kicker">Team Golomboski 💚💙</p>
+        <h1>2026 Wrapped</h1>
+        <p><strong>Your year, wrapped</strong></p>
+        <p>One team. One big year. Here is what we did together for Parkinson's families across Rhode Island.</p>
+        <span class="wrapped-tap">Tap to start →</span>
+      </article>
+
+      <article class="wrapped-card" data-card="2" aria-label="Card 2 of 10">
+        <figure class="wrapped-photo"><img src="assets/walk2026-canopy-group.jpg" alt="Team Golomboski gathered under the canopy at the 2026 Rhode Island Optimism Walk" /></figure>
+        <p class="wrapped-kicker">Our top track</p>
+        <div class="wrapped-big">$7,273.75</div>
+        <p>Team Golomboski raised <strong>$7,273.75</strong> at the 2026 Rhode Island Optimism Walk, October 3 at Warwick City Park.</p>
+        <span class="wrapped-badge">104% of our $7,000 goal 🎉</span>
+      </article>
+
+      <article class="wrapped-card" data-card="3" aria-label="Card 3 of 10">
+        <figure class="wrapped-photo"><img src="assets/walk2026-apdari-sign.jpg" alt="The APDA Rhode Island sign at the 2026 Rhode Island Optimism Walk" /></figure>
+        <p class="wrapped-kicker">The whole album</p>
+        <h2>Rhode Island showed up.</h2>
+        <div class="wrapped-big">$196,656.15</div>
+        <p><strong>$196,656.15</strong> raised by the full 2026 Rhode Island Optimism Walk for APDA Rhode Island.</p>
+        <p><strong>And counting, as of December 21</strong></p>
+        <p>Just $3,343.85 from $200,000. Every team, every walker, every donor got us here.</p>
+      </article>
+
+      <article class="wrapped-card" data-card="4" aria-label="Card 4 of 10">
+        <figure class="wrapped-photo"><img src="assets/rock-resort-crowd.jpg" alt="Concert crowd with hands raised toward the stage at Rock the Resort 2026" /></figure>
+        <p class="wrapped-kicker">New release</p>
+        <h2>We launched Rock the Resort.</h2>
+        <p>Over <strong>$6,500</strong> raised at our first Rock the Resort on April 26, 2026. Live music, a packed room, and a brand new tradition for the team.</p>
+        <p><strong>First edition · April 26, 2026</strong></p>
+      </article>
+
+      <article class="wrapped-card" data-card="5" aria-label="Card 5 of 10">
+        <div class="wrapped-photo-pair">
+          <figure class="wrapped-photo"><img src="assets/mawalk-letters.jpg" alt="At the Massachusetts Optimism Walk in Framingham" /></figure>
+          <figure class="wrapped-photo"><img src="assets/christmas-city-hall.jpg" alt="Warwick City Hall in Apponaug, with snow in the air" /></figure>
+        </div>
+        <p class="wrapped-kicker">On tour</p>
+        <h2>We took the show on the road.</h2>
+        <p><strong>Framingham, MA:</strong> Joseph volunteered at the Massachusetts Optimism Walk on May 17 in Framingham.</p>
+        <p><strong>Apponaug Winterfest:</strong> Over $200 raised at our Apponaug Winterfest table on December 5.</p>
+      </article>
+
+      <article class="wrapped-card" data-card="6" aria-label="Card 6 of 10">
+        <figure class="wrapped-photo"><img src="assets/sale-cherryhill.jpg" alt="The Cherry Hill Manor remote walk" /></figure>
+        <p class="wrapped-kicker">Press play</p>
+        <h2>You may have seen us.</h2>
+        <p><strong>NBC 10 Health Check 10:</strong> September 16, 2026: the Cherry Hill Manor remote walk put our community on TV.</p>
+        <p><strong>TogetherForSharon, Episode 369:</strong> A Q&amp;A with Joseph, recorded in July 2023 and published this December.</p>
+      </article>
+
+      <article class="wrapped-card" data-card="7" aria-label="Card 7 of 10">
+        <p class="wrapped-kicker">Streaming everywhere</p>
+        <h2>Our website, by the numbers.</h2>
+        <div class="wrapped-stats">
+          <div class="wrapped-stat"><div class="wrapped-num">4</div><p>4 languages: English, Spanish, Polish, Portuguese</p></div>
+          <div class="wrapped-stat"><div class="wrapped-num">620</div><p>620 photos across 29 albums</p></div>
+          <div class="wrapped-stat"><div class="wrapped-num">2</div><p>2 games to play: trivia and Fact or Myth</p></div>
+          <div class="wrapped-stat"><div class="wrapped-num">10</div><p>10 Famous Faces profiles</p></div>
+        </div>
+        <p class="wrapped-langs">EN · ES · PL · PT</p>
+        <p>One team story, told four ways, so more families can find us.</p>
+        <p class="wrapped-site">www.teamgolomboski.com</p>
+      </article>
+
+      <article class="wrapped-card" data-card="8" aria-label="Card 8 of 10">
+        <figure class="wrapped-photo"><img src="assets/hero-standstrong-team.jpg" alt="Team Golomboski in light-blue Optimism Walk shirts at Warwick City Park, with Joseph holding the team's #STANDSTRONG sign" /></figure>
+        <p class="wrapped-kicker">The back catalog</p>
+        <h2>12 years strong.</h2>
+        <p><strong>$40,000+</strong> raised by Team Golomboski since 2014, founded in honor of Joseph Golomboski Sr. and walking in his memory since 2019.</p>
+        <p>Our mission stays the same: helping people who are newly diagnosed or have early onset Parkinson's, and their families, so they don't feel alone.</p>
+      </article>
+
+      <article class="wrapped-card" data-card="9" aria-label="Card 9 of 10">
+        <figure class="wrapped-logo"><img src="assets/rock-the-resort-2-logo.png" alt="Rock the Resort 2 logo" /></figure>
+        <p class="wrapped-kicker">Coming in 2027</p>
+        <h2>The encore is already booked.</h2>
+        <p><strong>Magic of Hope Gala:</strong> March 12, 2027 at the Omni Providence.</p>
+        <p><strong>Rock the Resort 2:</strong> April 11, 2027 at noon. Six bands, a $10,000 goal, and one mission: sell out The Last Resort.</p>
+      </article>
+
+      <article class="wrapped-card" data-card="10" aria-label="Card 10 of 10">
+        <p class="wrapped-kicker">That's a wrap</p>
+        <h2>Thank you for an unforgettable 2026. 💚💙</h2>
+        <div class="wrapped-summary">
+          <dl>
+            <div class="wrapped-row"><dt>Team Walk total</dt><dd>$7,273.75</dd></div>
+            <div class="wrapped-row"><dt>Of our $7,000 goal</dt><dd>104%</dd></div>
+            <div class="wrapped-row"><dt>RI Optimism Walk</dt><dd>$196,656.15*</dd></div>
+            <div class="wrapped-row"><dt>First Rock the Resort</dt><dd>Over $6,500</dd></div>
+            <div class="wrapped-row"><dt>Years standing strong</dt><dd>12</dd></div>
+            <div class="wrapped-row"><dt>Raised since 2014</dt><dd>$40,000+</dd></div>
+          </dl>
+        </div>
+        <p class="wrapped-footnote">*APDA Rhode Island event total, as of December 21, 2026, and counting.</p>
+        <div class="wrapped-actions">
+          <a class="btn btn-orange" href="https://www.apdaparkinson.org/community/rhode-island/ways-donate/donate/" target="_blank" rel="noopener">Donate to APDA RI</a>
+          <button type="button" class="btn btn-outline" id="wrappedCopy">Copy the recap</button>
+          <button type="button" class="btn btn-outline" id="wrappedAgain">Watch again</button>
+          <a class="btn btn-outline" id="wrappedFb" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fteamgolomboski.com%2F%23%2F2026-wrapped" target="_blank" rel="noopener">Share on Facebook</a>
+        </div>
+        <p class="wrapped-site">www.teamgolomboski.com</p>
+      </article>
+
+      <div class="wrapped-nav">
+        <button type="button" id="wrappedPrev" aria-label="Previous card" disabled>← Back</button>
+        <span class="wrapped-count" id="wrappedCount" aria-live="polite">1 / 10</span>
+        <button type="button" id="wrappedNext" aria-label="Next card">Next →</button>
+      </div>
+      <audio id="wrappedMusic" src="assets/wrapped-2026-music.mp3" loop preload="none"></audio>
+    </div>
+  </section>
+</div><!-- /page 2026-wrapped -->
+
 </main>
 
 <!-- Photo viewer (Galleries page + the Our Story inline First Walk grid): tapping any gallery photo opens
@@ -24172,7 +24489,8 @@
     "trivia": { path: "trivia", title: "Test Your Parkinson's Knowledge | Team Golomboski", description: "Test your Parkinson's knowledge: an 8-question quiz from Team Golomboski, built from APDA facts — how many people live with Parkinson's, the main motor signs, young onset, and more.", image: "trivia-hero.jpg" },
     "fact-or-myth": { path: "fact-or-myth", title: "Fact or Myth? | Team Golomboski", description: "Fact or Myth? A Team Golomboski game: eight Parkinson's statements — some are real facts from APDA information, some are common myths. Can you tell them apart?", image: "fact-or-myth-hero.jpg" },
     "games": { path: "games", title: "Games | Team Golomboski", description: "Play Team Golomboski's two Parkinson's games: the Test Your Parkinson's Knowledge trivia quiz and Fact or Myth — two quick games that teach while you play.", image: "trivia-hero.jpg" },
-    "famous-faces": { path: "famous-faces", title: "Famous Faces of Parkinson's | Team Golomboski", description: "Meet ten well-known people who shared their Parkinson's diagnosis openly — Michael J. Fox, Muhammad Ali, Alan Alda, Billy Connolly, Neil Diamond, Ozzy Osbourne, Janet Reno, Kirk Gibson, Davis Phinney, and Tom Dumont.", image: "famous-fox.jpg" }
+    "famous-faces": { path: "famous-faces", title: "Famous Faces of Parkinson's | Team Golomboski", description: "Meet ten well-known people who shared their Parkinson's diagnosis openly — Michael J. Fox, Muhammad Ali, Alan Alda, Billy Connolly, Neil Diamond, Ozzy Osbourne, Janet Reno, Kirk Gibson, Davis Phinney, and Tom Dumont.", image: "famous-fox.jpg" },
+    "2026-wrapped": { path: "2026-wrapped", title: "2026 Wrapped | Team Golomboski", description: "Team Golomboski 2026 Wrapped: $7,273.75 raised at the Rhode Island Optimism Walk, a $196,656.15 walk total and counting, the first Rock the Resort, and 12 years standing strong.", image: "hero-walk-2026.jpg" }
   };
   (function () {
     var TITLES = {
@@ -24204,7 +24522,8 @@
       "trivia": "Test Your Parkinson's Knowledge | Team Golomboski",
       "fact-or-myth": "Fact or Myth? | Team Golomboski",
       "games": "Games | Team Golomboski",
-      "famous-faces": "Famous Faces of Parkinson's | Team Golomboski"
+      "famous-faces": "Famous Faces of Parkinson's | Team Golomboski",
+      "2026-wrapped": "2026 Wrapped | Team Golomboski"
     };
     function parseHash() {
       var parts = window.location.hash.split("#");
@@ -28044,6 +28363,204 @@
       }
     });
     schedule();
+  })();
+</script>
+
+<script>
+  // ============================================================
+  // HEADER OPTION B panel: the globe and accessibility buttons
+  // in each language header open that header's one dropdown
+  // panel. The panel buttons themselves are wired by the
+  // existing language and accessibility scripts (same classes
+  // and data attributes as the footer bar), so this script
+  // only opens/closes panels and keeps the globe code in step
+  // with the current language.
+  // ============================================================
+  (function () {
+    var wraps = document.querySelectorAll(".hdr-controls");
+    function closeAll(except) {
+      for (var i = 0; i < wraps.length; i++) {
+        if (wraps[i] === except) { continue; }
+        var panel = wraps[i].querySelector(".hdr-panel");
+        if (panel) { panel.hidden = true; }
+        var btns = wraps[i].querySelectorAll(".hdr-btn");
+        for (var j = 0; j < btns.length; j++) { btns[j].setAttribute("aria-expanded", "false"); }
+      }
+    }
+    for (var i = 0; i < wraps.length; i++) {
+      (function (wrap) {
+        var panel = wrap.querySelector(".hdr-panel");
+        var btns = wrap.querySelectorAll(".hdr-btn");
+        for (var j = 0; j < btns.length; j++) {
+          btns[j].addEventListener("click", function (event) {
+            event.stopPropagation();
+            var open = panel.hidden;
+            closeAll(wrap);
+            panel.hidden = !open;
+            for (var k = 0; k < btns.length; k++) { btns[k].setAttribute("aria-expanded", open ? "true" : "false"); }
+          });
+        }
+        panel.addEventListener("click", function (event) { event.stopPropagation(); });
+      })(wraps[i]);
+    }
+    document.addEventListener("click", function () { closeAll(null); });
+    document.addEventListener("keydown", function (event) {
+      if (event.key !== "Escape" && event.key !== "Esc") { return; }
+      for (var i = 0; i < wraps.length; i++) {
+        var panel = wraps[i].querySelector(".hdr-panel");
+        if (panel && !panel.hidden) {
+          closeAll(null);
+          var first = wraps[i].querySelector(".hdr-btn");
+          if (first) { first.focus(); }
+          return;
+        }
+      }
+    });
+    function syncGlobe() {
+      var code = document.body.classList.contains("lang-es") ? "ES"
+        : document.body.classList.contains("lang-pl") ? "PL"
+        : document.body.classList.contains("lang-pt") ? "PT" : "EN";
+      var codes = document.querySelectorAll(".hdr-lang-code");
+      for (var i = 0; i < codes.length; i++) { codes[i].textContent = code; }
+    }
+    syncGlobe();
+    if (window.MutationObserver) {
+      new MutationObserver(syncGlobe).observe(document.body, { attributes: true, attributeFilter: ["class"] });
+    }
+  })();
+
+  // ============================================================
+  // 2026 WRAPPED (#/2026-wrapped): ten tap/swipe cards.
+  // Music starts only on the tap that leaves card 1, loops,
+  // and pauses when the visitor leaves the route. Confetti
+  // fires once, when card 3 first becomes active, and never
+  // under calm motion or prefers-reduced-motion. Numbers are
+  // real in the static HTML; nothing counts up.
+  // ============================================================
+  (function () {
+    var stage = document.getElementById("wrappedStage");
+    if (!stage) { return; }
+    var cards = stage.querySelectorAll(".wrapped-card");
+    var bars = document.querySelectorAll("#wrappedProgress span");
+    var prevBtn = document.getElementById("wrappedPrev");
+    var nextBtn = document.getElementById("wrappedNext");
+    var count = document.getElementById("wrappedCount");
+    var music = document.getElementById("wrappedMusic");
+    var muteBtn = document.getElementById("wrappedMute");
+    var muteLabel = document.getElementById("wrappedMuteLabel");
+    var confettiBox = document.getElementById("wrappedConfetti");
+    var index = 0;
+    var started = false;
+    var confettiDone = false;
+
+    function calm() {
+      return document.documentElement.classList.contains("tg-motion") ||
+        !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    }
+    function onWrappedRoute() {
+      var parts = window.location.hash.split("#");
+      return (parts[1] || "").replace(/^\//, "").replace(/\/$/, "") === "2026-wrapped";
+    }
+    function confetti() {
+      if (confettiDone || calm() || !confettiBox) { return; }
+      confettiDone = true;
+      var colors = ["#3ecf7a", "#1f7a4d", "#2470b8", "#8ec5ff", "#ffffff"];
+      for (var i = 0; i < 90; i++) {
+        var piece = document.createElement("i");
+        piece.style.left = (Math.random() * 100) + "%";
+        piece.style.background = colors[i % colors.length];
+        piece.style.animationDelay = (Math.random() * 0.7) + "s";
+        piece.style.transform = "rotate(" + (Math.random() * 360) + "deg)";
+        confettiBox.appendChild(piece);
+      }
+      window.setTimeout(function () { confettiBox.innerHTML = ""; }, 3800);
+    }
+    function show(next) {
+      index = Math.max(0, Math.min(cards.length - 1, next));
+      for (var i = 0; i < cards.length; i++) {
+        cards[i].classList.toggle("is-active", i === index);
+        cards[i].setAttribute("aria-hidden", i === index ? "false" : "true");
+      }
+      for (var b = 0; b < bars.length; b++) { bars[b].classList.toggle("is-done", b <= index); }
+      count.textContent = (index + 1) + " / " + cards.length;
+      prevBtn.disabled = index === 0;
+      nextBtn.disabled = index === cards.length - 1;
+      if (index === 2) { confetti(); }
+    }
+    function advance() {
+      if (index === 0 && !started) {
+        started = true;
+        if (music) { var p = music.play(); if (p && p.catch) { p.catch(function () {}); } }
+      } else if (started && music && music.paused && onWrappedRoute()) {
+        var p2 = music.play(); if (p2 && p2.catch) { p2.catch(function () {}); }
+      }
+      show(index + 1);
+    }
+    function back() { show(index - 1); }
+
+    nextBtn.addEventListener("click", advance);
+    prevBtn.addEventListener("click", back);
+    stage.addEventListener("click", function (event) {
+      if (event.target.closest("a, button")) { return; }
+      var rect = stage.getBoundingClientRect();
+      if (event.clientX - rect.left < rect.width * 0.32) { back(); } else { advance(); }
+    });
+    var touchX = null;
+    stage.addEventListener("touchstart", function (event) {
+      touchX = event.changedTouches[0].clientX;
+    }, { passive: true });
+    stage.addEventListener("touchend", function (event) {
+      if (touchX === null) { return; }
+      var dx = event.changedTouches[0].clientX - touchX;
+      touchX = null;
+      if (Math.abs(dx) < 42) { return; }
+      if (dx < 0) { advance(); } else { back(); }
+    }, { passive: true });
+    document.addEventListener("keydown", function (event) {
+      if (!onWrappedRoute()) { return; }
+      var tag = document.activeElement && document.activeElement.tagName;
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") { return; }
+      if (event.key === "ArrowRight" || event.key === "PageDown") { advance(); }
+      else if (event.key === "ArrowLeft" || event.key === "PageUp") { back(); }
+    });
+    muteBtn.addEventListener("click", function () {
+      if (!music) { return; }
+      music.muted = !music.muted;
+      muteBtn.setAttribute("aria-pressed", music.muted ? "true" : "false");
+      muteBtn.setAttribute("aria-label", music.muted ? "Unmute music" : "Mute music");
+      muteLabel.textContent = music.muted ? "Unmute" : "Mute";
+    });
+    var againBtn = document.getElementById("wrappedAgain");
+    if (againBtn) { againBtn.addEventListener("click", function () { show(0); }); }
+    var copyBtn = document.getElementById("wrappedCopy");
+    if (copyBtn) {
+      copyBtn.addEventListener("click", function () {
+        var recap = "Team Golomboski 2026 Wrapped 💚💙\n" +
+          "Team Walk total: $7,273.75 (104% of our $7,000 goal)\n" +
+          "RI Optimism Walk: $196,656.15 and counting\n" +
+          "First Rock the Resort: Over $6,500\n" +
+          "12 years strong, $40,000+ raised since 2014\n" +
+          "www.teamgolomboski.com/#/2026-wrapped";
+        function done() {
+          copyBtn.textContent = "Copied!";
+          window.setTimeout(function () { copyBtn.textContent = "Copy the recap"; }, 2200);
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(recap).then(done, function () {});
+        } else {
+          var ta = document.createElement("textarea");
+          ta.value = recap;
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand("copy"); done(); } catch (e) {}
+          document.body.removeChild(ta);
+        }
+      });
+    }
+    window.addEventListener("hashchange", function () {
+      if (!onWrappedRoute() && music && !music.paused) { music.pause(); }
+    });
+    show(0);
   })();
 </script>
 </body>
