@@ -258,17 +258,31 @@
   .menu-btn[aria-expanded="true"]{background:#16406f;border-color:#fff}
   /* Mobile dropdown panel: in normal page flow directly under the header
      (the header is sticky, so it rides with it — never a fixed overlay). */
-  .mobile-menu{display:none}
-  .mobile-menu nav{display:flex;flex-direction:column;padding:6px 0 12px}
-  .mobile-menu a{display:flex;align-items:center;min-height:48px;padding:12px 10px;color:#dbe7f3;text-decoration:none;font-weight:600;font-size:1rem;border-radius:8px}
-  .mobile-menu a:hover{background:rgba(255,255,255,.10);color:#fff}
-  .mobile-menu a.active{background:rgba(255,255,255,.16);color:#fff;font-weight:700}
+  /* Lighter mobile menu (Dec 24, 2026, Joseph-approved mockup):
+     white panel, navy text, more breathing room; Events and
+     Media are tap-to-open accordions so the panel reads as
+     eight rows. Header bar and the green Resources & Support /
+     orange Donate buttons above it are unchanged. */
+  .mobile-menu{display:none;background:#fff;box-shadow:0 18px 36px rgba(10,35,64,.18);border-bottom:1px solid #d7e3ef}
+  .mobile-menu nav{display:flex;flex-direction:column;padding:10px 0 16px}
+  .mobile-menu a{display:flex;align-items:center;min-height:52px;padding:14px 12px;color:var(--navy);text-decoration:none;font-weight:600;font-size:1.02rem;border-radius:10px}
+  .mobile-menu a:hover{background:#eef4fa;color:var(--navy)}
+  .mobile-menu a.active{background:#e3edf7;color:var(--navy);font-weight:700}
+  .mobile-menu a.mobile-sub.active{color:var(--navy)}
+  .mobile-parent{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:52px;padding:14px 12px;background:none;border:0;border-radius:10px;color:var(--navy);font:inherit;font-weight:600;font-size:1.02rem;text-align:left;cursor:pointer}
+  .mobile-parent:hover{background:#eef4fa}
+  .mobile-group:has(a.active)>.mobile-parent{background:#e3edf7;font-weight:700}
+  .mobile-caret{font-size:1.25rem;line-height:1;color:#486581;transition:transform .15s ease}
+  .mobile-parent[aria-expanded="true"] .mobile-caret{transform:rotate(90deg)}
+  .mobile-subs{margin:2px 0 8px 14px;border-left:2px solid #d7e3ef;padding-left:8px}
+  .mobile-subs[hidden]{display:none}
+  .mobile-menu a:focus-visible,.mobile-parent:focus-visible{outline:3px solid #005eb8;outline-offset:-3px}
   .mobile-menu a.nav-resources{background:#15803d;color:#fff;font-weight:700;border-radius:8px;padding:12px 18px;margin:6px 2px}
   .mobile-menu a.nav-resources:hover{background:#126e34;color:#fff}
   .mobile-menu a.nav-resources.active{background:#0e6330;color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.55)}
   @keyframes menu-in{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
   .mobile-menu.open{display:block;animation:menu-in .18s ease}
-  @media (prefers-reduced-motion: reduce){ .mobile-menu.open{animation:none} }
+  @media (prefers-reduced-motion: reduce){ .mobile-menu.open{animation:none} .mobile-caret{transition:none} }
   /* Header-fit fallback (nine-link nav): the desktop row — wordmark,
      nine links, Donate — is tightened to fit the 1120px header column
      at viewports ≥1151px (the column is capped, so 1280/1440/1920 all
@@ -332,7 +346,7 @@
   .nav-drop:hover .nav-drop-menu,.nav-drop:focus-within .nav-drop-menu{display:flex}
   .nav-links .nav-drop.closed .nav-drop-menu{display:none}
   .nav-drop-menu a{display:block;padding:11px 12px;text-align:left}
-  .mobile-menu a.mobile-sub{padding-left:38px;font-size:.95rem;color:#b9cbdf}
+  .mobile-menu a.mobile-sub{min-height:48px;padding:11px 12px;font-size:.95rem;color:#486581}
 
   /* ---------- Pages (hash-routed views; each .page block is one
      self-contained page, exportable on its own for GitHub Pages) ---------- */
@@ -4028,12 +4042,22 @@
         <a href="#/our-story" data-route="our-story">Our Story</a>
         <a href="#/joseph-and-alicia" data-route="joseph-and-alicia">Joseph &amp; Alicia</a>
         <a href="#/impact" data-route="impact">Impact</a>
-        <a href="#/events" data-route="events">Events</a>
-        <a class="mobile-sub" href="#/rock-the-resort" data-route="rock-the-resort">Rock the Resort</a>
-        <a href="#/media" data-route="media">Media</a>
-        <a class="mobile-sub" href="#/in-the-news" data-route="in-the-news">In the News</a>
-        <a class="mobile-sub" href="#/galleries" data-route="galleries">Photo Galleries</a>
-        <a class="mobile-sub" href="#/videos">Videos</a>
+        <div class="mobile-group">
+          <button class="mobile-parent" type="button" aria-expanded="false" aria-controls="mobileEventsSub">Events <span class="mobile-caret" aria-hidden="true">›</span></button>
+          <div class="mobile-subs" id="mobileEventsSub" hidden>
+            <a class="mobile-sub" href="#/events" data-route="events">Events</a>
+            <a class="mobile-sub" href="#/rock-the-resort" data-route="rock-the-resort">Rock the Resort</a>
+          </div>
+        </div>
+        <div class="mobile-group">
+          <button class="mobile-parent" type="button" aria-expanded="false" aria-controls="mobileMediaSub">Media <span class="mobile-caret" aria-hidden="true">›</span></button>
+          <div class="mobile-subs" id="mobileMediaSub" hidden>
+            <a class="mobile-sub" href="#/media" data-route="media">Media</a>
+            <a class="mobile-sub" href="#/in-the-news" data-route="in-the-news">In the News</a>
+            <a class="mobile-sub" href="#/galleries" data-route="galleries">Photo Galleries</a>
+            <a class="mobile-sub" href="#/videos">Videos</a>
+          </div>
+        </div>
         <a href="#/pd-resources/reading" data-route="pd-resources/reading">Books</a>
         <a href="#/introduction-to-parkinsons" data-route="introduction-to-parkinsons">Introduction to Parkinson's</a>
       </nav>
@@ -4100,12 +4124,22 @@
         <a href="#/our-story" data-route="our-story">Nuestra historia</a>
         <a href="#/joseph-and-alicia" data-route="joseph-and-alicia">Joseph &amp; Alicia</a>
         <a href="#/impact" data-route="impact">Impacto</a>
-        <a href="#/events" data-route="events">Eventos</a>
-        <a class="mobile-sub" href="#/rock-the-resort" data-route="rock-the-resort">Rock the Resort</a>
-        <a href="#/media" data-route="media">Medios</a>
-        <a class="mobile-sub" href="#/in-the-news" data-route="in-the-news">En las noticias</a>
-        <a class="mobile-sub" href="#/galleries" data-route="galleries">Galerías de fotos</a>
-        <a class="mobile-sub" href="#/videos">Videos</a>
+        <div class="mobile-group">
+          <button class="mobile-parent" type="button" aria-expanded="false" aria-controls="mobileEventsSubEs">Eventos <span class="mobile-caret" aria-hidden="true">›</span></button>
+          <div class="mobile-subs" id="mobileEventsSubEs" hidden>
+            <a class="mobile-sub" href="#/events" data-route="events">Eventos</a>
+            <a class="mobile-sub" href="#/rock-the-resort" data-route="rock-the-resort">Rock the Resort</a>
+          </div>
+        </div>
+        <div class="mobile-group">
+          <button class="mobile-parent" type="button" aria-expanded="false" aria-controls="mobileMediaSubEs">Medios <span class="mobile-caret" aria-hidden="true">›</span></button>
+          <div class="mobile-subs" id="mobileMediaSubEs" hidden>
+            <a class="mobile-sub" href="#/media" data-route="media">Medios</a>
+            <a class="mobile-sub" href="#/in-the-news" data-route="in-the-news">En las noticias</a>
+            <a class="mobile-sub" href="#/galleries" data-route="galleries">Galerías de fotos</a>
+            <a class="mobile-sub" href="#/videos">Videos</a>
+          </div>
+        </div>
         <a href="#/pd-resources/reading" data-route="pd-resources/reading">Libros</a>
         <a href="#/introduction-to-parkinsons" data-route="introduction-to-parkinsons">Introducción al Parkinson</a>
       </nav>
@@ -4172,12 +4206,22 @@
         <a href="#/our-story" data-route="our-story">Nasza historia</a>
         <a href="#/joseph-and-alicia" data-route="joseph-and-alicia">Joseph &amp; Alicia</a>
         <a href="#/impact" data-route="impact">Wpływ</a>
-        <a href="#/events" data-route="events">Wydarzenia</a>
-        <a class="mobile-sub" href="#/rock-the-resort" data-route="rock-the-resort">Rock the Resort</a>
-        <a href="#/media" data-route="media">Media</a>
-        <a class="mobile-sub" href="#/in-the-news" data-route="in-the-news">W wiadomościach</a>
-        <a class="mobile-sub" href="#/galleries" data-route="galleries">Galerie zdjęć</a>
-        <a class="mobile-sub" href="#/videos">Wideo</a>
+        <div class="mobile-group">
+          <button class="mobile-parent" type="button" aria-expanded="false" aria-controls="mobileEventsSubPl">Wydarzenia <span class="mobile-caret" aria-hidden="true">›</span></button>
+          <div class="mobile-subs" id="mobileEventsSubPl" hidden>
+            <a class="mobile-sub" href="#/events" data-route="events">Wydarzenia</a>
+            <a class="mobile-sub" href="#/rock-the-resort" data-route="rock-the-resort">Rock the Resort</a>
+          </div>
+        </div>
+        <div class="mobile-group">
+          <button class="mobile-parent" type="button" aria-expanded="false" aria-controls="mobileMediaSubPl">Media <span class="mobile-caret" aria-hidden="true">›</span></button>
+          <div class="mobile-subs" id="mobileMediaSubPl" hidden>
+            <a class="mobile-sub" href="#/media" data-route="media">Media</a>
+            <a class="mobile-sub" href="#/in-the-news" data-route="in-the-news">W wiadomościach</a>
+            <a class="mobile-sub" href="#/galleries" data-route="galleries">Galerie zdjęć</a>
+            <a class="mobile-sub" href="#/videos">Wideo</a>
+          </div>
+        </div>
         <a href="#/pd-resources/reading" data-route="pd-resources/reading">Książki</a>
         <a href="#/introduction-to-parkinsons" data-route="introduction-to-parkinsons">Wprowadzenie do choroby Parkinsona</a>
       </nav>
@@ -4245,12 +4289,22 @@
         <a href="#/our-story" data-route="our-story">A Nossa História</a>
         <a href="#/joseph-and-alicia" data-route="joseph-and-alicia">Joseph &amp; Alicia</a>
         <a href="#/impact" data-route="impact">Impacto</a>
-        <a href="#/events" data-route="events">Eventos</a>
-        <a class="mobile-sub" href="#/rock-the-resort" data-route="rock-the-resort">Rock the Resort</a>
-        <a href="#/media" data-route="media">Media</a>
-        <a class="mobile-sub" href="#/in-the-news" data-route="in-the-news">Nas Notícias</a>
-        <a class="mobile-sub" href="#/galleries" data-route="galleries">Galerias de Fotos</a>
-        <a class="mobile-sub" href="#/videos">Vídeos</a>
+        <div class="mobile-group">
+          <button class="mobile-parent" type="button" aria-expanded="false" aria-controls="mobileEventsSubPt">Eventos <span class="mobile-caret" aria-hidden="true">›</span></button>
+          <div class="mobile-subs" id="mobileEventsSubPt" hidden>
+            <a class="mobile-sub" href="#/events" data-route="events">Eventos</a>
+            <a class="mobile-sub" href="#/rock-the-resort" data-route="rock-the-resort">Rock the Resort</a>
+          </div>
+        </div>
+        <div class="mobile-group">
+          <button class="mobile-parent" type="button" aria-expanded="false" aria-controls="mobileMediaSubPt">Media <span class="mobile-caret" aria-hidden="true">›</span></button>
+          <div class="mobile-subs" id="mobileMediaSubPt" hidden>
+            <a class="mobile-sub" href="#/media" data-route="media">Media</a>
+            <a class="mobile-sub" href="#/in-the-news" data-route="in-the-news">Nas Notícias</a>
+            <a class="mobile-sub" href="#/galleries" data-route="galleries">Galerias de Fotos</a>
+            <a class="mobile-sub" href="#/videos">Vídeos</a>
+          </div>
+        </div>
         <a href="#/pd-resources/reading" data-route="pd-resources/reading">Livros</a>
         <a href="#/introduction-to-parkinsons" data-route="introduction-to-parkinsons">Introdução ao Parkinson</a>
       </nav>
@@ -24806,6 +24860,51 @@
         panelLinks[k].addEventListener("click", closeMenu);
       }
     }
+    // Mobile menu accordions + Escape-to-close (Dec 24, 2026):
+    // Events/Media parent rows toggle their sub-items (one open
+    // at a time per panel, collapsed again after navigating);
+    // Escape closes an open mobile menu and returns focus to
+    // its Menu button. Generic over all four language chromes.
+    (function () {
+      function resetGroups(menu) {
+        var parents = menu.querySelectorAll(".mobile-parent");
+        for (var i = 0; i < parents.length; i++) {
+          parents[i].setAttribute("aria-expanded", "false");
+          var panel = document.getElementById(parents[i].getAttribute("aria-controls"));
+          if (panel) { panel.hidden = true; }
+        }
+      }
+      var menus = document.querySelectorAll(".mobile-menu");
+      for (var m = 0; m < menus.length; m++) {
+        (function (menu) {
+          var parents = menu.querySelectorAll(".mobile-parent");
+          for (var i = 0; i < parents.length; i++) {
+            parents[i].addEventListener("click", function () {
+              var panel = document.getElementById(this.getAttribute("aria-controls"));
+              var willOpen = panel && panel.hidden;
+              resetGroups(menu);
+              if (willOpen) {
+                panel.hidden = false;
+                this.setAttribute("aria-expanded", "true");
+              }
+            });
+          }
+          var links = menu.querySelectorAll("a");
+          for (var j = 0; j < links.length; j++) {
+            links[j].addEventListener("click", function () { resetGroups(menu); });
+          }
+        })(menus[m]);
+      }
+      document.addEventListener("keydown", function (event) {
+        if (event.key !== "Escape" && event.key !== "Esc") { return; }
+        var open = document.querySelector(".mobile-menu.open");
+        if (!open) { return; }
+        var header = open.closest("header");
+        var btn = header ? header.querySelector(".menu-btn") : null;
+        resetGroups(open);
+        if (btn) { btn.click(); btn.focus(); }
+      });
+    })();
     // Nav dropdowns (desktop nav): the "Events" and
     // "Media" parents stay plain links to their pages; their
     // panels open on hover
