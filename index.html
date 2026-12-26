@@ -29,6 +29,12 @@
 
   gtag('config', 'G-Q3MKGPSTKG');
 </script>
+<!-- Givebutter ticket widget (Rock the Resort page). The widgets
+     library is the one that defines the <givebutter-widget> element
+     used there; the legacy Elements library (js.givebutter.com)
+     does not render that tag, and Givebutter says the two cannot
+     be combined on one site. -->
+<script async src="https://widgets.givebutter.com/latest.umd.cjs?acct=A4B5BqB3XW2mXa5a"></script>
 <style>
   /* Base palette: the navy values below are the site's foundation
      (header, heroes, footer and the navy anchor panels). The
@@ -854,6 +860,7 @@
   .album-cover img.focal-gala-group{object-position:50% 27%}
   .uniform-gallery .tile-frame img.focal-f4f-check{object-position:50% 30%}
   .album-cover img.focal-f4f-check{object-position:50% 30%}
+  .album-cover img.focal-ma-leadership{object-position:50% 0%}
   .uniform-gallery .tile-frame img.focal-f4f-host{object-position:50% 15%}
   .uniform-gallery .tile-frame img.focal-f4f-comedian-portrait{object-position:50% 10%}
   .uniform-gallery .tile-frame img.focal-f4f-comedian-fist{object-position:50% 18%}
@@ -928,7 +935,6 @@
      sign's "Joseph Golomboski Sr." line. */
   .uniform-gallery .tile-frame img.focal-w20-joseph-dog{object-position:50% 30%}
   .album-cover img.focal-w20-joseph-dog{object-position:50% 30%}
-  .album-cover img.focal-ma-leadership{object-position:50% 0%}
   .uniform-gallery .tile-frame img.focal-w20-banner-wide{object-position:50% 30%}
   .uniform-gallery .tile-frame img.focal-w20-sign-family{object-position:50% 20%}
   .uniform-gallery .tile-frame img.focal-w20-signs-water{object-position:50% 25%}
@@ -1209,10 +1215,10 @@
   /* Team Golomboski goal bar (Events walk entry): final state is a full bar —
      JS stages it at 0 only when motion is allowed, then animates on view. */
   .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-  /* Skip link: the first tab stop on every page — visually hidden
-     until focused, then it drops in above the header. Its click is
-     handled by the skip-link script at the end of the body (a bare
-     #app hash would be read by the router as a route). */
+  /* Skip link: parked off-screen until focused, then slides into
+     view at the top of the page. Its click is handled by script
+     (bottom of the page) because a bare #app hash would be read
+     by the hash router as a route. */
   .skip-link{position:absolute;left:16px;top:-70px;z-index:200;background:#0a2340;color:#fff;padding:12px 22px;border-radius:0 0 10px 10px;font-weight:700;text-decoration:none;transition:top .15s ease}
   .skip-link:focus{top:0;color:#fff}
   .team-progress{margin:18px 0 6px}
@@ -1752,12 +1758,12 @@
   /* The "More Books to Explore" pop-up was retired with the
      bookshelf build (Nov 9, 2026): all nine books now stand on
      the shelf, so the modal, its button and its script are gone. */
-  /* Shelf placeholder covers were retired Nov 13, 2026: every Our
-     Bookshelf slot now carries its real cover, so the placeholder
-     plate style is gone. (The narrow right-side booklet cover
-     column that used to sit beside the text on the Reading, Just
-     Diagnosed and Caregivers pages was removed Nov 10, 2026;
-     those sections now run full width.) */
+  /* Shelf placeholder covers — RETIRED Nov 13, 2026: every Our
+     Bookshelf slot now carries its real cover, so the dormant
+     .shelf-cover-placeholder rule is gone. (The narrow right-side
+     booklet cover column that used to sit beside the text on the
+     Reading, Just Diagnosed and Caregivers pages was removed
+     Nov 10, 2026; those sections now run full width.) */
   /* "On this page" jump control (Our Story): directly under the
      page hero, one compact row — the small "On this page" label
      beside a single dropdown holding all eleven stops (the five
@@ -1917,13 +1923,6 @@
   .honor-photo{margin:18px 0 0;max-width:640px}
   .honor-photo img{width:100%;height:auto;border-radius:12px;border:1px solid var(--line);box-shadow:var(--shadow);display:block}
   .honor-photo figcaption{margin-top:12px;font-size:.92rem;color:var(--muted);line-height:1.5}
-  /* Side-by-side photo pairs on the Joseph profile: two photos
-     across, each keeping its own caption underneath, at every
-     width including phones (Joseph's request, Nov 10). */
-  .photo-pair{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start;margin-top:26px}
-  .honor .photo-pair{margin-top:18px}
-  .photo-pair .profile-photo,.photo-pair .honor-photo{margin:0;max-width:none;min-width:0}
-  @media (max-width:520px){ .photo-pair{gap:12px} .photo-pair figcaption{font-size:.82rem;margin-top:8px} }
   .decade-band{background:var(--navy);color:#fff;border-radius:20px;padding:40px;text-align:center}
   .decade-band h2{color:#fff}
   .decade-stats{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 28px;margin-top:20px}
@@ -2754,9 +2753,7 @@
     .beside-figure{order:-1;max-width:640px}
     .beside-figure-narrow{max-width:340px}
   }
-  /* Add-to-calendar button row (Rock the Resort page): side by side on
-     wide screens, stacked full-width on phones like the site's other
-     phone buttons. */
+  /* Add-to-calendar button row (Rock the Resort page): side by side on wide screens, stacked full-width on phones like the site's other phone buttons. */
   .cal-btns{display:flex;flex-wrap:wrap;gap:12px}
   @media (max-width:640px){
     .cal-btns{flex-direction:column}
@@ -2841,6 +2838,16 @@
   }
 
   /* ---------- Nov 10, 2026: photo pairs, living hero, year filmstrip ---------- */
+  /* Part A — side-by-side photo pairs (Joseph & Alicia): two photos
+     sit two-across on desktop with each caption kept under its own
+     photo; on narrow phones the pair stacks. Exactly five rules. */
+  .photo-pair{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start;margin:26px 0 0}
+  .honor .photo-pair{margin-top:18px}
+  .photo-pair .profile-photo,.photo-pair .honor-photo{margin:0;max-width:none;min-width:0}
+  @media (max-width:520px){
+    .photo-pair{grid-template-columns:1fr;gap:18px}
+    .photo-pair figcaption{margin-top:10px}
+  }
   /* Beyond Rhode Island ONLY: the three MA Walk grid photos share one
      4:3 frame so the row is level — uniform height, level captions.
      Scoped to #beyond-rhode-island .photo-pair so the other photo
@@ -2945,6 +2952,24 @@
     [data-page="rock-the-resort"] .rtr-lineup li{gap:14px;padding:14px 18px}
     [data-page="rock-the-resort"] .rtr-lineup .set-time{flex-basis:118px;font-size:.92rem}
     [data-page="rock-the-resort"] .rtr-lineup .set-act{font-size:1.02rem}
+  }
+  /* Rock the Resort page — Givebutter ticket block: sits in the logo
+     block between the event logo and the calendar buttons, styled
+     like the lineup card below it. The widget button itself is
+     rendered by Givebutter's elements library (loaded in <head>);
+     the alt link keeps tickets reachable if that script is blocked. */
+  [data-page="rock-the-resort"] .rtr-tickets{max-width:760px;margin:28px auto 4px;background:#fff;border:1px solid #d3dde7;border-radius:var(--radius);box-shadow:0 8px 24px rgba(19,36,51,.08);padding:28px 24px;text-align:center}
+  [data-page="rock-the-resort"] .rtr-tickets h3{font-size:1.6rem;font-weight:800;color:#0a2340;margin:0}
+  [data-page="rock-the-resort"] .rtr-ticket-facts{color:#33475c;font-size:1.05rem;line-height:1.6;margin:12px auto 0;max-width:620px}
+  [data-page="rock-the-resort"] .rtr-ticket-facts strong{color:#132433}
+  [data-page="rock-the-resort"] .rtr-ticket-widget{margin-top:20px;display:flex;justify-content:center;min-height:52px}
+  [data-page="rock-the-resort"] .rtr-ticket-alt{margin:16px 0 0;font-size:.92rem;color:#5b6f82}
+  [data-page="rock-the-resort"] .rtr-ticket-alt a{color:#005eb8;text-decoration:none}
+  [data-page="rock-the-resort"] .rtr-ticket-alt a:hover{text-decoration:underline;text-underline-offset:3px}
+  [data-page="rock-the-resort"] .rtr-ticket-alt a:focus-visible{outline:2px solid #005eb8;outline-offset:2px;border-radius:2px}
+  @media (max-width:560px){
+    [data-page="rock-the-resort"] .rtr-tickets{padding:22px 18px}
+    [data-page="rock-the-resort"] .rtr-tickets h3{font-size:1.4rem}
   }
   /* Awareness Month page — scoped additions. The hero photo is
      shown whole (no crop, so no heads are cut); the countdown is a
@@ -4419,7 +4444,7 @@
           <span class="event-badge event-badge-team">Team Golomboski Event</span>
           <h2>Rock the Resort</h2>
           <p style="margin-top:14px">Our annual <strong>Concert for a Cure</strong> — an afternoon of live music for APDA RI, with Joseph Sr.'s portrait watching over the show.</p>
-          <p>The first concert packed <strong>The Last Resort</strong> in Smithfield on <strong>April 26, 2026</strong>. <strong>Rock the Resort II</strong> returns <strong>Sunday, April 11, 2027 at 12:00 PM</strong>.</p>
+          <p>The first concert packed <strong>The Last Resort</strong> in Smithfield on <strong>April 26, 2026</strong>. Rock the Resort II returns <strong>Sunday, April 11, 2027 at 12:00 PM</strong>.</p>
           <p style="margin-top:18px;display:flex;gap:12px;flex-wrap:wrap"><a class="btn btn-outline btn-outline-surface" href="#/rock-the-resort">See the Concert</a> <a class="btn btn-spotify" href="https://open.spotify.com/playlist/3hizfTbhLeLEOgd8L1SuKl" target="_blank" rel="noopener">Listen on Spotify</a></p>
         </div>
         <figure class="recap-photo">
@@ -4457,7 +4482,7 @@
             <span class="event-badge event-badge-team">Team Golomboski Event</span>
             <h3>Rock the Resort II — Concert for a Cure</h3>
             <p>Our annual Concert for a Cure — <strong>Sunday, April 11, 2027 at 12:00 PM</strong> at The Last Resort, Smithfield.</p>
-            <p style="margin-top:10px">Add to calendar: <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Rock%20the%20Resort%20II%20%E2%80%94%20Concert%20for%20a%20Cure&dates=20270411T120000/20270411T180000&details=Team%20Golomboski%27s%20annual%20Concert%20for%20a%20Cure%20benefiting%20the%20APDA%20Rhode%20Island%20Chapter.%20Event%20page%3A%20https%3A//teamgolomboski.com/%23/rock-the-resort&location=The%20Last%20Resort%2C%20Smithfield%2C%20RI" target="_blank" rel="noopener">Google</a> &middot; <a href="assets/rock-the-resort-2.ics">Apple / Outlook</a></p>
+            <p style="margin-top:10px">Add to calendar: <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Rock%20the%20Resort%20II%20%E2%80%94%20Concert%20for%20a%20Cure&amp;dates=20270411T120000/20270411T180000&amp;ctz=America/New_York&amp;details=Team%20Golomboski%27s%20annual%20Concert%20for%20a%20Cure%20benefiting%20the%20APDA%20Rhode%20Island%20Chapter.%20Event%20page%3A%20https%3A//teamgolomboski.com/%23/rock-the-resort&amp;location=The%20Last%20Resort%2C%20Smithfield%2C%20RI" target="_blank" rel="noopener">Google</a> · <a href="assets/rock-the-resort-2.ics">Apple / Outlook</a></p>
           </div>
         </article>
         <article class="gift-card">
@@ -9475,7 +9500,7 @@
       <p class="impact-hero-note">Walk with us, sponsor an event, or give — <strong>every way in helps a Rhode Island family</strong> living with Parkinson&rsquo;s today.</p>
       </div>
       <figure class="page-hero-photo">
-        <img class="ph-faces" src="assets/impact-team-2025-blur.jpg" alt="Team Golomboski at the 2025 Rhode Island Optimism Walk, holding their 3rd Place Top Fundraising Team certificate" width="1548" height="1366" loading="lazy" decoding="async" />
+        <img class="ph-faces" src="assets/impact-team-2025-blur.jpg" alt="Team Golomboski at the 2025 Rhode Island Optimism Walk, holding their 2nd Place Top Fundraising Team certificate" width="1548" height="1366" loading="lazy" decoding="async" />
       </figure>
     </div>
   </section>
@@ -9681,7 +9706,7 @@
       </div>
       <div class="impact-gallery" style="margin-top:36px">
         <figure>
-          <img src="assets/impact-team-2025-blur.jpg" alt="Team Golomboski group at the 2025 Optimism Walk holding a framed Top Fundraising Team 3rd Place certificate." width="1548" height="1366" loading="lazy" decoding="async" />
+          <img src="assets/impact-2025-walk.jpg" alt="Team Golomboski group at the 2025 Optimism Walk holding a framed Top Fundraising Team 3rd Place certificate." width="774" height="683" loading="lazy" decoding="async" />
           <figcaption>Top Fundraising Team — 3rd Place at the 2025 Rhode Island Optimism Walk &amp; 5K.</figcaption>
         </figure>
         <figure>
@@ -9870,7 +9895,7 @@
       <p class="impact-hero-note">Camine con nosotros, patrocine un evento o done — <strong>cada forma de entrar ayuda a una familia de Rhode Island</strong> que vive hoy con Parkinson.</p>
       </div>
       <figure class="page-hero-photo">
-        <img class="ph-faces" src="assets/impact-team-2025-blur.jpg" alt="Team Golomboski en la Rhode Island Optimism Walk 2025, sosteniendo su certificado de 3.er lugar como Equipo de Mayor Recaudación" width="1548" height="1366" loading="lazy" decoding="async" />
+        <img class="ph-faces" src="assets/impact-team-2025-blur.jpg" alt="Team Golomboski en la Rhode Island Optimism Walk 2025, sosteniendo su certificado de 2.º lugar como Equipo de Mayor Recaudación" width="1548" height="1366" loading="lazy" decoding="async" />
       </figure>
     </div>
   </section>
@@ -10076,7 +10101,7 @@
       </div>
       <div class="impact-gallery" style="margin-top:36px">
         <figure>
-          <img src="assets/impact-team-2025-blur.jpg" alt="Grupo de Team Golomboski en la Optimism Walk 2025 sosteniendo un certificado enmarcado de 3.er lugar como Equipo de Mayor Recaudación." width="1548" height="1366" loading="lazy" decoding="async" />
+          <img src="assets/impact-2025-walk.jpg" alt="Grupo de Team Golomboski en la Optimism Walk 2025 sosteniendo un certificado enmarcado de 3.er lugar como Equipo de Mayor Recaudación." width="774" height="683" loading="lazy" decoding="async" />
           <figcaption>Equipo de Mayor Recaudación — 3.er lugar en la Rhode Island Optimism Walk &amp; 5K de 2025.</figcaption>
         </figure>
         <figure>
@@ -10263,7 +10288,7 @@
       <p class="impact-hero-note">Maszeruj z nami, sponsoruj wydarzenie lub przekaż darowiznę — <strong>każda droga pomaga rodzinie z Rhode Island</strong> żyjącej dziś z chorobą Parkinsona.</p>
       </div>
       <figure class="page-hero-photo">
-        <img class="ph-faces" src="assets/impact-team-2025-blur.jpg" alt="Team Golomboski na Rhode Island Optimism Walk 2025, trzymający certyfikat 3. miejsca dla najlepszego zespołu zbiórkowego" width="1548" height="1366" loading="lazy" decoding="async" />
+        <img class="ph-faces" src="assets/impact-team-2025-blur.jpg" alt="Team Golomboski na Rhode Island Optimism Walk 2025, trzymający certyfikat 2. miejsca dla najlepszego zespołu zbiórkowego" width="1548" height="1366" loading="lazy" decoding="async" />
       </figure>
     </div>
   </section>
@@ -10469,7 +10494,7 @@
       </div>
       <div class="impact-gallery" style="margin-top:36px">
         <figure>
-          <img src="assets/impact-team-2025-blur.jpg" alt="Grupa Team Golomboski na Optimism Walk 2025 trzymająca oprawiony certyfikat 3. miejsca dla najlepszego zespołu zbiórkowego." width="1548" height="1366" loading="lazy" decoding="async" />
+          <img src="assets/impact-2025-walk.jpg" alt="Grupa Team Golomboski na Optimism Walk 2025 trzymająca oprawiony certyfikat 3. miejsca dla najlepszego zespołu zbiórkowego." width="774" height="683" loading="lazy" decoding="async" />
           <figcaption>Najlepszy zespół zbiórkowy — 3. miejsce na Rhode Island Optimism Walk &amp; 5K 2025.</figcaption>
         </figure>
         <figure>
@@ -10657,7 +10682,7 @@
       <p class="impact-hero-note">Caminhe connosco, patrocine um evento ou contribua — <strong>todas as formas de entrar ajudam uma família de Rhode Island</strong> que hoje vive com Parkinson.</p>
       </div>
       <figure class="page-hero-photo">
-        <img class="ph-faces" src="assets/impact-team-2025-blur.jpg" alt="Team Golomboski na Rhode Island Optimism Walk 2025, a segurar o seu certificado de 3.º Lugar de Equipa com Maior Angariação" width="1548" height="1366" loading="lazy" decoding="async" />
+        <img class="ph-faces" src="assets/impact-team-2025-blur.jpg" alt="Team Golomboski na Rhode Island Optimism Walk 2025, a segurar o seu certificado de 2.º Lugar de Equipa com Maior Angariação" width="1548" height="1366" loading="lazy" decoding="async" />
       </figure>
     </div>
   </section>
@@ -10863,7 +10888,7 @@
       </div>
       <div class="impact-gallery" style="margin-top:36px">
         <figure>
-          <img src="assets/impact-team-2025-blur.jpg" alt="Grupo da Team Golomboski na Optimism Walk 2025, a segurar um certificado emoldurado de 3.º Lugar de Equipa com Maior Angariação." width="1548" height="1366" loading="lazy" decoding="async" />
+          <img src="assets/impact-2025-walk.jpg" alt="Grupo da Team Golomboski na Optimism Walk 2025, a segurar um certificado emoldurado de 3.º Lugar de Equipa com Maior Angariação." width="774" height="683" loading="lazy" decoding="async" />
           <figcaption>Equipa com Maior Angariação — 3.º Lugar na Rhode Island Optimism Walk &amp; 5K 2025.</figcaption>
         </figure>
         <figure>
@@ -11142,7 +11167,7 @@
             <span class="event-badge event-badge-team">Team Golomboski Event</span>
             <h3>Rock the Resort II — Concert for a Cure</h3>
             <p>Our annual Concert for a Cure returns to <strong>The Last Resort</strong> in Smithfield on <strong>Sunday, April 11, 2027 at 12:00 PM</strong>.</p>
-            <p style="margin-top:14px">Add to calendar: <a class="more-link" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Rock%20the%20Resort%20II%20%E2%80%94%20Concert%20for%20a%20Cure&dates=20270411T120000/20270411T180000&details=Team%20Golomboski%27s%20annual%20Concert%20for%20a%20Cure%20benefiting%20the%20APDA%20Rhode%20Island%20Chapter.%20Event%20page%3A%20https%3A//teamgolomboski.com/%23/rock-the-resort&location=The%20Last%20Resort%2C%20Smithfield%2C%20RI" target="_blank" rel="noopener">Google Calendar</a> &middot; <a class="more-link" href="assets/rock-the-resort-2.ics">Apple / Outlook (.ics)</a></p>
+            <p style="margin-top:14px">Add to calendar: <a class="more-link" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Rock%20the%20Resort%20II%20%E2%80%94%20Concert%20for%20a%20Cure&amp;dates=20270411T120000/20270411T180000&amp;ctz=America/New_York&amp;details=Team%20Golomboski%27s%20annual%20Concert%20for%20a%20Cure%20benefiting%20the%20APDA%20Rhode%20Island%20Chapter.%20Event%20page%3A%20https%3A//teamgolomboski.com/%23/rock-the-resort&amp;location=The%20Last%20Resort%2C%20Smithfield%2C%20RI" target="_blank" rel="noopener">Google Calendar</a> · <a class="more-link" href="assets/rock-the-resort-2.ics">Apple / Outlook (.ics)</a></p>
           </div>
         </article>
 
@@ -12380,7 +12405,13 @@
       </div>
       <div class="rtr-logo-block">
         <img src="assets/rock-the-resort-2-logo.png" alt="Rock the Resort 2 — A Concert for a Cure — Sunday, April 11, 2027, The Last Resort, Smithfield, RI" width="1600" height="1600" loading="lazy" style="display:block;width:100%;max-width:360px;height:auto;margin:24px auto 4px" decoding="async" />
-        <p class="cal-btns" style="margin-top:20px"><a class="btn btn-green btn-lg" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Rock%20the%20Resort%20II%20%E2%80%94%20Concert%20for%20a%20Cure&dates=20270411T120000/20270411T180000&details=Team%20Golomboski%27s%20annual%20Concert%20for%20a%20Cure%20benefiting%20the%20APDA%20Rhode%20Island%20Chapter.%20Event%20page%3A%20https%3A//teamgolomboski.com/%23/rock-the-resort&location=The%20Last%20Resort%2C%20Smithfield%2C%20RI" target="_blank" rel="noopener">Add to Calendar</a> <a class="btn btn-outline btn-lg" href="assets/rock-the-resort-2.ics">Apple / Outlook (.ics)</a></p>
+      <div class="rtr-tickets">
+        <h3>Get Your Tickets</h3>
+        <p class="rtr-ticket-facts"><strong>$25 in advance</strong> through April 10, 2027 at midnight &middot; <strong>$35 at the door</strong>. Advance buyers are entered in the door prize drawing.</p>
+        <div class="rtr-ticket-widget"><givebutter-widget id="jNK8DN"></givebutter-widget></div>
+        <p class="rtr-ticket-alt">Button not loading? <a href="https://givebutter.com/c/rock-the-resort-concert-for-a-cure-2" target="_blank" rel="noopener">Buy tickets on Givebutter</a></p>
+      </div>
+        <p class="cal-btns" style="margin-top:20px"><a class="btn btn-green btn-lg" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Rock%20the%20Resort%20II%20%E2%80%94%20Concert%20for%20a%20Cure&amp;dates=20270411T120000/20270411T180000&amp;ctz=America/New_York&amp;details=Team%20Golomboski%27s%20annual%20Concert%20for%20a%20Cure%20benefiting%20the%20APDA%20Rhode%20Island%20Chapter.%20Event%20page%3A%20https%3A//teamgolomboski.com/%23/rock-the-resort&amp;location=The%20Last%20Resort%2C%20Smithfield%2C%20RI" target="_blank" rel="noopener">Add to Calendar</a> <a class="btn btn-outline btn-lg" href="assets/rock-the-resort-2.ics">Apple / Outlook (.ics)</a></p>
         <p style="margin-top:20px"><a class="btn btn-outline btn-lg" href="https://www.apdaparkinson.org/community/rhode-island/" target="_blank" rel="noopener">Get APDA RI News</a></p>
       </div>
       <div class="rtr-lineup-block">
@@ -12504,7 +12535,7 @@
         <li>
           <button type="button" class="timeline-toggle" aria-expanded="false" aria-controls="rtr-faq-panel-3"><span class="when-closed">+ Is there an admission fee?</span><span class="when-open">− Is there an admission fee?</span></button>
           <div class="timeline-panel" id="rtr-faq-panel-3" hidden>
-            <p>A $20 suggested donation at the door; 100% of proceeds benefit APDA RI.</p>
+            <p>Tickets are $25 in advance through April 10, 2027 at midnight, or $35 at the door; 100% of proceeds benefit APDA RI. Advance buyers are entered in the door prize drawing.</p>
           </div>
         </li>
         <li>
@@ -12618,6 +12649,12 @@
       </div>
       <div class="rtr-logo-block">
         <img src="assets/rock-the-resort-2-logo.png" alt="Rock the Resort 2 — A Concert for a Cure — domingo 11 de abril de 2027, The Last Resort, Smithfield, RI" width="1600" height="1600" loading="lazy" style="display:block;width:100%;max-width:360px;height:auto;margin:24px auto 4px" decoding="async" />
+      <div class="rtr-tickets">
+        <h3>Consigue tus entradas</h3>
+        <p class="rtr-ticket-facts"><strong>$25 por adelantado</strong> hasta el 10 de abril de 2027 a medianoche &middot; <strong>$35 en la puerta</strong>. Quienes compren por adelantado participarán en el sorteo del premio de la puerta.</p>
+        <div class="rtr-ticket-widget"><givebutter-widget id="jNK8DN"></givebutter-widget></div>
+        <p class="rtr-ticket-alt">¿No carga el botón? <a href="https://givebutter.com/c/rock-the-resort-concert-for-a-cure-2" target="_blank" rel="noopener">Compra entradas en Givebutter</a></p>
+      </div>
         <p class="cal-btns" style="margin-top:20px"><a class="btn btn-green btn-lg" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Rock%20the%20Resort%20II%20%E2%80%94%20Concert%20for%20a%20Cure&amp;dates=20270411T120000/20270411T180000&amp;ctz=America/New_York&amp;details=Team%20Golomboski%27s%20annual%20Concert%20for%20a%20Cure%20benefiting%20the%20APDA%20Rhode%20Island%20Chapter.%20Event%20page%3A%20https%3A//teamgolomboski.com/%23/rock-the-resort&amp;location=The%20Last%20Resort%2C%20Smithfield%2C%20RI" target="_blank" rel="noopener">Agregar al calendario</a> <a class="btn btn-outline btn-lg" href="assets/rock-the-resort-2.ics">Apple / Outlook (.ics)</a></p>
         <p style="margin-top:20px"><a class="btn btn-outline btn-lg" href="https://www.apdaparkinson.org/community/rhode-island/" target="_blank" rel="noopener">Recibir noticias de APDA RI</a></p>
       </div>
@@ -12742,7 +12779,7 @@
         <li>
           <button type="button" class="timeline-toggle" aria-expanded="false" aria-controls="rtr-faq-panel-3"><span class="when-closed">+ ¿Hay que pagar entrada?</span><span class="when-open">− ¿Hay que pagar entrada?</span></button>
           <div class="timeline-panel" id="rtr-faq-panel-3" hidden>
-            <p>Una donación sugerida de $20 en la puerta; el 100% de los ingresos beneficia a APDA RI.</p>
+            <p>Las entradas cuestan $25 por adelantado hasta el 10 de abril de 2027 a medianoche, o $35 en la puerta; el 100% de los ingresos beneficia a APDA RI. Quienes compren por adelantado participarán en el sorteo del premio de la puerta.</p>
           </div>
         </li>
         <li>
@@ -12856,6 +12893,12 @@
       </div>
       <div class="rtr-logo-block">
         <img src="assets/rock-the-resort-2-logo.png" alt="Rock the Resort 2 — A Concert for a Cure — Sunday, April 11, 2027, The Last Resort, Smithfield, RI" width="1600" height="1600" loading="lazy" style="display:block;width:100%;max-width:360px;height:auto;margin:24px auto 4px" decoding="async" />
+      <div class="rtr-tickets">
+        <h3>Kup bilety</h3>
+        <p class="rtr-ticket-facts"><strong>$25 w przedsprzedaży</strong> do 10 kwietnia 2027 do północy &middot; <strong>$35 przy wejściu</strong>. Osoby kupujące w przedsprzedaży biorą udział w losowaniu nagrody przy wejściu.</p>
+        <div class="rtr-ticket-widget"><givebutter-widget id="jNK8DN"></givebutter-widget></div>
+        <p class="rtr-ticket-alt">Przycisk się nie ładuje? <a href="https://givebutter.com/c/rock-the-resort-concert-for-a-cure-2" target="_blank" rel="noopener">Kup bilety na Givebutter</a></p>
+      </div>
         <p class="cal-btns" style="margin-top:20px"><a class="btn btn-green btn-lg" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Rock%20the%20Resort%20II%20%E2%80%94%20Concert%20for%20a%20Cure&amp;dates=20270411T120000/20270411T180000&amp;ctz=America/New_York&amp;details=Team%20Golomboski%27s%20annual%20Concert%20for%20a%20Cure%20benefiting%20the%20APDA%20Rhode%20Island%20Chapter.%20Event%20page%3A%20https%3A//teamgolomboski.com/%23/rock-the-resort&amp;location=The%20Last%20Resort%2C%20Smithfield%2C%20RI" target="_blank" rel="noopener">Dodaj do kalendarza</a> <a class="btn btn-outline btn-lg" href="assets/rock-the-resort-2.ics">Apple / Outlook (.ics)</a></p>
         <p style="margin-top:20px"><a class="btn btn-outline btn-lg" href="https://www.apdaparkinson.org/community/rhode-island/" target="_blank" rel="noopener">Otrzymuj wiadomości APDA RI</a></p>
       </div>
@@ -12980,7 +13023,7 @@
         <li>
           <button type="button" class="timeline-toggle" aria-expanded="false" aria-controls="rtr-faq-panel-3"><span class="when-closed">+ Czy jest opłata za wstęp?</span><span class="when-open">− Czy jest opłata za wstęp?</span></button>
           <div class="timeline-panel" id="rtr-faq-panel-3" hidden>
-            <p>Sugerowana darowizna $20 przy wejściu; 100% dochodu zasila APDA RI.</p>
+            <p>Bilety kosztują $25 w przedsprzedaży do 10 kwietnia 2027 do północy lub $35 przy wejściu; 100% dochodu zasila APDA RI. Osoby kupujące w przedsprzedaży biorą udział w losowaniu nagrody przy wejściu.</p>
           </div>
         </li>
         <li>
@@ -13094,6 +13137,12 @@
       </div>
       <div class="rtr-logo-block">
         <img src="assets/rock-the-resort-2-logo.png" alt="Rock the Resort 2 — A Concert for a Cure — Domingo, 11 de abril de 2027, The Last Resort, Smithfield, RI" width="1600" height="1600" loading="lazy" style="display:block;width:100%;max-width:360px;height:auto;margin:24px auto 4px" decoding="async" />
+      <div class="rtr-tickets">
+        <h3>Compre os Seus Bilhetes</h3>
+        <p class="rtr-ticket-facts"><strong>$25 antecipado</strong> até 10 de abril de 2027 à meia-noite &middot; <strong>$35 à porta</strong>. Quem comprar antecipadamente entra no sorteio do prémio de porta.</p>
+        <div class="rtr-ticket-widget"><givebutter-widget id="jNK8DN"></givebutter-widget></div>
+        <p class="rtr-ticket-alt">O botão não carrega? <a href="https://givebutter.com/c/rock-the-resort-concert-for-a-cure-2" target="_blank" rel="noopener">Compre bilhetes no Givebutter</a></p>
+      </div>
         <p class="cal-btns" style="margin-top:20px"><a class="btn btn-green btn-lg" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Rock%20the%20Resort%20II%20%E2%80%94%20Concert%20for%20a%20Cure&amp;dates=20270411T120000/20270411T180000&amp;ctz=America/New_York&amp;details=Team%20Golomboski%27s%20annual%20Concert%20for%20a%20Cure%20benefiting%20the%20APDA%20Rhode%20Island%20Chapter.%20Event%20page%3A%20https%3A//teamgolomboski.com/%23/rock-the-resort&amp;location=The%20Last%20Resort%2C%20Smithfield%2C%20RI" target="_blank" rel="noopener">Adicionar ao Calendário</a> <a class="btn btn-outline btn-lg" href="assets/rock-the-resort-2.ics">Apple / Outlook (.ics)</a></p>
         <p style="margin-top:20px"><a class="btn btn-outline btn-lg" href="https://www.apdaparkinson.org/community/rhode-island/" target="_blank" rel="noopener">Receber Notícias da APDA RI</a></p>
       </div>
@@ -13218,7 +13267,7 @@
         <li>
           <button type="button" class="timeline-toggle" aria-expanded="false" aria-controls="rtr-faq-panel-3"><span class="when-closed">+ Há taxa de entrada?</span><span class="when-open">− Há taxa de entrada?</span></button>
           <div class="timeline-panel" id="rtr-faq-panel-3" hidden>
-            <p>Um donativo sugerido de $20 à porta; 100% das receitas revertem para a APDA RI.</p>
+            <p>Os bilhetes custam $25 antecipado até 10 de abril de 2027 à meia-noite, ou $35 à porta; 100% das receitas revertem para a APDA RI. Quem comprar antecipadamente entra no sorteio do prémio de porta.</p>
           </div>
         </li>
         <li>
@@ -15929,7 +15978,7 @@
             </figure>
             <figure class="gallery-tile">
               <button type="button" class="photo-open" aria-haspopup="dialog" aria-label="Enlarge photo: Team Golomboski with its Top Fundraising Team — 3rd Place certificate.">
-                <span class="tile-frame"><img src="assets/walk2025-third-place-blur-thumb.jpg" data-full="assets/walk2025-third-place-blur.jpg" loading="lazy" decoding="async" alt="Team Golomboski members under the pavilion holding the framed Top Fundraising Team — 3rd Place certificate, with two crowned pageant titleholders at the edges" width="2048" height="1366" /></span>
+                <span class="tile-frame"><img src="assets/walk2025-third-place-thumb.jpg" data-full="assets/walk2025-third-place.jpg" loading="lazy" decoding="async" alt="Team Golomboski members under the pavilion holding the framed Top Fundraising Team — 3rd Place certificate, with two crowned pageant titleholders at the edges" width="2048" height="1366" /></span>
               </button>
               <figcaption>Team Golomboski with its Top Fundraising Team — 3rd Place certificate.</figcaption>
             </figure>
@@ -19518,7 +19567,7 @@
             <article class="shelf-book">
               <a class="shelf-book-link" href="https://www.apdaparkinson.org/resources-support/download-publications/" target="_blank" rel="noopener">
                 <span class="shelf-stage">
-                  <span class="shelf-cover-wrap"><img class="shelf-cover shelf-cover-contain" src="assets/booklet-shelf-overview.jpg" alt="Parkinson's Disease: An Overview cover (APDA)" width="460" height="595" loading="lazy" decoding="async" /></span>
+                  <span class="shelf-cover-wrap"><img class="shelf-cover shelf-cover-contain" src="assets/booklet-pd-overview.jpg" alt="Parkinson's Disease: An Overview cover (APDA)" width="460" height="595" loading="lazy" decoding="async" /></span>
                 </span>
                 <span class="shelf-board" aria-hidden="true"></span>
                 <span class="shelf-info">
@@ -19530,7 +19579,7 @@
             <article class="shelf-book">
               <a class="shelf-book-link" href="https://www.apdaparkinson.org/resources-support/download-publications/" target="_blank" rel="noopener">
                 <span class="shelf-stage">
-                  <span class="shelf-cover-wrap"><img class="shelf-cover shelf-cover-contain" src="assets/booklet-shelf-living-well.jpg" alt="Living Well with Parkinson's Disease cover (APDA)" width="460" height="595" loading="lazy" decoding="async" /></span>
+                  <span class="shelf-cover-wrap"><img class="shelf-cover shelf-cover-contain" src="assets/booklet-living-well.jpg" alt="Living Well with Parkinson's Disease cover (APDA)" width="460" height="595" loading="lazy" decoding="async" /></span>
                 </span>
                 <span class="shelf-board" aria-hidden="true"></span>
                 <span class="shelf-info">
@@ -19542,7 +19591,7 @@
             <article class="shelf-book">
               <a class="shelf-book-link" href="https://www.apdaparkinson.org/resources-support/download-publications/" target="_blank" rel="noopener">
                 <span class="shelf-stage">
-                  <span class="shelf-cover-wrap"><img class="shelf-cover shelf-cover-contain" src="assets/booklet-shelf-caring.jpg" alt="Caring for a Person With Parkinson's Disease and Yourself cover (APDA)" width="460" height="595" loading="lazy" decoding="async" /></span>
+                  <span class="shelf-cover-wrap"><img class="shelf-cover shelf-cover-contain" src="assets/booklet-caring.jpg" alt="Caring for a Person With Parkinson's Disease and Yourself cover (APDA)" width="460" height="595" loading="lazy" decoding="async" /></span>
                 </span>
                 <span class="shelf-board" aria-hidden="true"></span>
                 <span class="shelf-info">
@@ -19554,7 +19603,7 @@
             <article class="shelf-book">
               <a class="shelf-book-link" href="https://d2icp22po6iej.cloudfront.net/wp-content/uploads/2020/01/PADRECC-WEB-Booklet-Final.pdf" target="_blank" rel="noopener">
                 <span class="shelf-stage">
-                  <span class="shelf-cover-wrap"><img class="shelf-cover shelf-cover-contain" src="assets/booklet-shelf-veterans.jpg" alt="Helping Those Who Serve: Parkinson's Disease Information for the Veterans Community cover (APDA)" width="460" height="711" loading="lazy" decoding="async" /></span>
+                  <span class="shelf-cover-wrap"><img class="shelf-cover shelf-cover-contain" src="assets/booklet-veterans.jpg" alt="Helping Those Who Serve: Parkinson's Disease Information for the Veterans Community cover (APDA)" width="460" height="711" loading="lazy" decoding="async" /></span>
                 </span>
                 <span class="shelf-board" aria-hidden="true"></span>
                 <span class="shelf-info">
@@ -19566,7 +19615,7 @@
             <article class="shelf-book">
               <a class="shelf-book-link" href="https://www.apdaparkinson.org/resources-support/download-publications/" target="_blank" rel="noopener">
                 <span class="shelf-stage">
-                  <span class="shelf-cover-wrap"><img class="shelf-cover shelf-cover-contain" src="assets/booklet-shelf-teen.jpg" alt="Talking to Your Teen About Parkinson's Disease cover (APDA)" width="460" height="595" loading="lazy" decoding="async" /></span>
+                  <span class="shelf-cover-wrap"><img class="shelf-cover shelf-cover-contain" src="assets/booklet-teen.jpg" alt="Talking to Your Teen About Parkinson's Disease cover (APDA)" width="460" height="595" loading="lazy" decoding="async" /></span>
                 </span>
                 <span class="shelf-board" aria-hidden="true"></span>
                 <span class="shelf-info">
@@ -19578,7 +19627,7 @@
             <article class="shelf-book">
               <a class="shelf-book-link" href="https://www.apdaparkinson.org/resources-support/download-publications/" target="_blank" rel="noopener">
                 <span class="shelf-stage">
-                  <span class="shelf-cover-wrap"><img class="shelf-cover shelf-cover-contain" src="assets/booklet-shelf-mommy.jpg" alt="My Mommy Has Parkinson's Disease cover (APDA)" width="460" height="298" loading="lazy" decoding="async" /></span>
+                  <span class="shelf-cover-wrap"><img class="shelf-cover shelf-cover-contain" src="assets/booklet-mommy.jpg" alt="My Mommy Has Parkinson's Disease cover (APDA)" width="460" height="298" loading="lazy" decoding="async" /></span>
                 </span>
                 <span class="shelf-board" aria-hidden="true"></span>
                 <span class="shelf-info">
@@ -19590,7 +19639,7 @@
             <article class="shelf-book">
               <a class="shelf-book-link" href="https://www.apdaparkinson.org/resources-support/download-publications/" target="_blank" rel="noopener">
                 <span class="shelf-stage">
-                  <span class="shelf-cover-wrap"><img class="shelf-cover shelf-cover-contain" src="assets/booklet-shelf-cognitive.jpg" alt="Cognitive Changes cover (APDA)" width="460" height="595" loading="lazy" decoding="async" /></span>
+                  <span class="shelf-cover-wrap"><img class="shelf-cover shelf-cover-contain" src="assets/booklet-cognitive.jpg" alt="Cognitive Changes cover (APDA)" width="460" height="595" loading="lazy" decoding="async" /></span>
                 </span>
                 <span class="shelf-board" aria-hidden="true"></span>
                 <span class="shelf-info">
@@ -19602,7 +19651,7 @@
             <article class="shelf-book">
               <a class="shelf-book-link" href="https://www.apdaparkinson.org/resources-support/download-publications/" target="_blank" rel="noopener">
                 <span class="shelf-stage">
-                  <span class="shelf-cover-wrap"><img class="shelf-cover shelf-cover-contain" src="assets/booklet-shelf-medications.jpg" alt="Medications to Avoid cover (APDA)" width="460" height="595" loading="lazy" decoding="async" /></span>
+                  <span class="shelf-cover-wrap"><img class="shelf-cover shelf-cover-contain" src="assets/booklet-medications-avoid.jpg" alt="Medications to Avoid cover (APDA)" width="460" height="595" loading="lazy" decoding="async" /></span>
                 </span>
                 <span class="shelf-board" aria-hidden="true"></span>
                 <span class="shelf-info">
@@ -19624,7 +19673,7 @@
           <div class="bookshelf">
             <article class="shelf-book">
               <div class="shelf-stage">
-                <div class="shelf-cover-wrap"><img class="shelf-cover" src="assets/book-ending-pd.jpg" alt="Ending Parkinson's Disease book cover" width="323" height="500" loading="lazy" decoding="async" /></div>
+                <div class="shelf-cover-wrap"><img class="shelf-cover" src="assets/book-ending-parkinsons.jpg" alt="Ending Parkinson's Disease book cover" width="323" height="500" loading="lazy" decoding="async" /></div>
               </div>
               <div class="shelf-board" aria-hidden="true"></div>
               <div class="shelf-info">
@@ -19636,7 +19685,7 @@
             </article>
             <article class="shelf-book">
               <div class="shelf-stage">
-                <div class="shelf-cover-wrap"><img class="shelf-cover shelf-cover-contain" src="assets/book-cover-every-victory-counts.jpg" alt="Every Victory Counts book cover" width="308" height="400" loading="lazy" decoding="async" /></div>
+                <div class="shelf-cover-wrap"><img class="shelf-cover shelf-cover-contain" src="assets/book-every-victory-counts.jpg" alt="Every Victory Counts book cover" width="308" height="400" loading="lazy" decoding="async" /></div>
               </div>
               <div class="shelf-board" aria-hidden="true"></div>
               <div class="shelf-info">
@@ -19648,7 +19697,7 @@
             </article>
             <article class="shelf-book">
               <div class="shelf-stage">
-                <div class="shelf-cover-wrap"><img class="shelf-cover shelf-cover-contain" src="assets/book-cover-parkinsons-for-dummies.jpg" alt="Parkinson's Disease For Dummies book cover" width="500" height="628" loading="lazy" decoding="async" /></div>
+                <div class="shelf-cover-wrap"><img class="shelf-cover shelf-cover-contain" src="assets/book-parkinsons-for-dummies.jpg" alt="Parkinson's Disease For Dummies book cover" width="500" height="628" loading="lazy" decoding="async" /></div>
               </div>
               <div class="shelf-board" aria-hidden="true"></div>
               <div class="shelf-info">
@@ -19660,7 +19709,7 @@
             </article>
             <article class="shelf-book">
               <div class="shelf-stage">
-                <div class="shelf-cover-wrap"><img class="shelf-cover" src="assets/book-10-secrets.jpg" alt="Parkinson's Treatment: 10 Secrets to a Happier Life book cover" width="333" height="500" loading="lazy" decoding="async" /></div>
+                <div class="shelf-cover-wrap"><img class="shelf-cover" src="assets/book-parkinsons-treatment.jpg" alt="Parkinson's Treatment: 10 Secrets to a Happier Life book cover" width="333" height="500" loading="lazy" decoding="async" /></div>
               </div>
               <div class="shelf-board" aria-hidden="true"></div>
               <div class="shelf-info">
@@ -19697,7 +19746,7 @@
             </article>
             <article class="shelf-book">
               <div class="shelf-stage">
-                <div class="shelf-cover-wrap"><img class="shelf-cover" src="assets/book-cover-parkinsons-plan.jpg" alt="The Parkinson's Plan book cover" width="258" height="400" loading="lazy" decoding="async" /></div>
+                <div class="shelf-cover-wrap"><img class="shelf-cover" src="assets/book-parkinsons-plan.jpg" alt="The Parkinson's Plan book cover" width="258" height="400" loading="lazy" decoding="async" /></div>
               </div>
               <div class="shelf-board" aria-hidden="true"></div>
               <div class="shelf-info">
@@ -19709,7 +19758,7 @@
             </article>
             <article class="shelf-book">
               <div class="shelf-stage">
-                <div class="shelf-cover-wrap"><img class="shelf-cover" src="assets/book-cover-young-onset.jpg" alt="You Have Young Onset Parkinson's book cover" width="333" height="500" loading="lazy" decoding="async" /></div>
+                <div class="shelf-cover-wrap"><img class="shelf-cover" src="assets/book-young-onset-parkinsons.jpg" alt="You Have Young Onset Parkinson's book cover" width="333" height="500" loading="lazy" decoding="async" /></div>
               </div>
               <div class="shelf-board" aria-hidden="true"></div>
               <div class="shelf-info">
@@ -19721,7 +19770,7 @@
             </article>
             <article class="shelf-book">
               <div class="shelf-stage">
-                <div class="shelf-cover-wrap"><img class="shelf-cover" src="assets/book-fox.jpg" alt="No Time Like the Future book cover" width="329" height="500" loading="lazy" decoding="async" /></div>
+                <div class="shelf-cover-wrap"><img class="shelf-cover" src="assets/book-no-time-like-future.jpg" alt="No Time Like the Future book cover" width="329" height="500" loading="lazy" decoding="async" /></div>
               </div>
               <div class="shelf-board" aria-hidden="true"></div>
               <div class="shelf-info">
@@ -19836,7 +19885,7 @@
             <article class="shelf-book">
               <a class="shelf-book-link" href="https://www.apdaparkinson.org/resources-support/download-publications/" target="_blank" rel="noopener">
                 <span class="shelf-stage">
-                  <span class="shelf-cover-wrap"><img class="shelf-cover shelf-cover-contain" src="assets/booklet-shelf-overview.jpg" alt="Portada de Parkinson's Disease: An Overview (APDA)" width="460" height="595" loading="lazy" decoding="async" /></span>
+                  <span class="shelf-cover-wrap"><img class="shelf-cover shelf-cover-contain" src="assets/booklet-pd-overview.jpg" alt="Portada de Parkinson's Disease: An Overview (APDA)" width="460" height="595" loading="lazy" decoding="async" /></span>
                 </span>
                 <span class="shelf-board" aria-hidden="true"></span>
                 <span class="shelf-info">
@@ -19848,7 +19897,7 @@
             <article class="shelf-book">
               <a class="shelf-book-link" href="https://www.apdaparkinson.org/resources-support/download-publications/" target="_blank" rel="noopener">
                 <span class="shelf-stage">
-                  <span class="shelf-cover-wrap"><img class="shelf-cover shelf-cover-contain" src="assets/booklet-shelf-living-well.jpg" alt="Portada de Living Well with Parkinson's Disease (APDA)" width="460" height="595" loading="lazy" decoding="async" /></span>
+                  <span class="shelf-cover-wrap"><img class="shelf-cover shelf-cover-contain" src="assets/booklet-living-well.jpg" alt="Portada de Living Well with Parkinson's Disease (APDA)" width="460" height="595" loading="lazy" decoding="async" /></span>
                 </span>
                 <span class="shelf-board" aria-hidden="true"></span>
                 <span class="shelf-info">
@@ -19860,7 +19909,7 @@
             <article class="shelf-book">
               <a class="shelf-book-link" href="https://www.apdaparkinson.org/resources-support/download-publications/" target="_blank" rel="noopener">
                 <span class="shelf-stage">
-                  <span class="shelf-cover-wrap"><img class="shelf-cover shelf-cover-contain" src="assets/booklet-shelf-caring.jpg" alt="Portada de Caring for a Person With Parkinson's Disease and Yourself (APDA)" width="460" height="595" loading="lazy" decoding="async" /></span>
+                  <span class="shelf-cover-wrap"><img class="shelf-cover shelf-cover-contain" src="assets/booklet-caring.jpg" alt="Portada de Caring for a Person With Parkinson's Disease and Yourself (APDA)" width="460" height="595" loading="lazy" decoding="async" /></span>
                 </span>
                 <span class="shelf-board" aria-hidden="true"></span>
                 <span class="shelf-info">
@@ -19872,7 +19921,7 @@
             <article class="shelf-book">
               <a class="shelf-book-link" href="https://d2icp22po6iej.cloudfront.net/wp-content/uploads/2020/01/PADRECC-WEB-Booklet-Final.pdf" target="_blank" rel="noopener">
                 <span class="shelf-stage">
-                  <span class="shelf-cover-wrap"><img class="shelf-cover shelf-cover-contain" src="assets/booklet-shelf-veterans.jpg" alt="Portada de Helping Those Who Serve: Parkinson's Disease Information for the Veterans Community (APDA)" width="460" height="711" loading="lazy" decoding="async" /></span>
+                  <span class="shelf-cover-wrap"><img class="shelf-cover shelf-cover-contain" src="assets/booklet-veterans.jpg" alt="Portada de Helping Those Who Serve: Parkinson's Disease Information for the Veterans Community (APDA)" width="460" height="711" loading="lazy" decoding="async" /></span>
                 </span>
                 <span class="shelf-board" aria-hidden="true"></span>
                 <span class="shelf-info">
@@ -19884,7 +19933,7 @@
             <article class="shelf-book">
               <a class="shelf-book-link" href="https://www.apdaparkinson.org/resources-support/download-publications/" target="_blank" rel="noopener">
                 <span class="shelf-stage">
-                  <span class="shelf-cover-wrap"><img class="shelf-cover shelf-cover-contain" src="assets/booklet-shelf-teen.jpg" alt="Portada de Talking to Your Teen About Parkinson's Disease (APDA)" width="460" height="595" loading="lazy" decoding="async" /></span>
+                  <span class="shelf-cover-wrap"><img class="shelf-cover shelf-cover-contain" src="assets/booklet-teen.jpg" alt="Portada de Talking to Your Teen About Parkinson's Disease (APDA)" width="460" height="595" loading="lazy" decoding="async" /></span>
                 </span>
                 <span class="shelf-board" aria-hidden="true"></span>
                 <span class="shelf-info">
@@ -19896,7 +19945,7 @@
             <article class="shelf-book">
               <a class="shelf-book-link" href="https://www.apdaparkinson.org/resources-support/download-publications/" target="_blank" rel="noopener">
                 <span class="shelf-stage">
-                  <span class="shelf-cover-wrap"><img class="shelf-cover shelf-cover-contain" src="assets/booklet-shelf-mommy.jpg" alt="Portada de My Mommy Has Parkinson's Disease (APDA)" width="460" height="298" loading="lazy" decoding="async" /></span>
+                  <span class="shelf-cover-wrap"><img class="shelf-cover shelf-cover-contain" src="assets/booklet-mommy.jpg" alt="Portada de My Mommy Has Parkinson's Disease (APDA)" width="460" height="298" loading="lazy" decoding="async" /></span>
                 </span>
                 <span class="shelf-board" aria-hidden="true"></span>
                 <span class="shelf-info">
@@ -19908,7 +19957,7 @@
             <article class="shelf-book">
               <a class="shelf-book-link" href="https://www.apdaparkinson.org/resources-support/download-publications/" target="_blank" rel="noopener">
                 <span class="shelf-stage">
-                  <span class="shelf-cover-wrap"><img class="shelf-cover shelf-cover-contain" src="assets/booklet-shelf-cognitive.jpg" alt="Portada de Cognitive Changes (APDA)" width="460" height="595" loading="lazy" decoding="async" /></span>
+                  <span class="shelf-cover-wrap"><img class="shelf-cover shelf-cover-contain" src="assets/booklet-cognitive.jpg" alt="Portada de Cognitive Changes (APDA)" width="460" height="595" loading="lazy" decoding="async" /></span>
                 </span>
                 <span class="shelf-board" aria-hidden="true"></span>
                 <span class="shelf-info">
@@ -19920,7 +19969,7 @@
             <article class="shelf-book">
               <a class="shelf-book-link" href="https://www.apdaparkinson.org/resources-support/download-publications/" target="_blank" rel="noopener">
                 <span class="shelf-stage">
-                  <span class="shelf-cover-wrap"><img class="shelf-cover shelf-cover-contain" src="assets/booklet-shelf-medications.jpg" alt="Portada de Medications to Avoid (APDA)" width="460" height="595" loading="lazy" decoding="async" /></span>
+                  <span class="shelf-cover-wrap"><img class="shelf-cover shelf-cover-contain" src="assets/booklet-medications-avoid.jpg" alt="Portada de Medications to Avoid (APDA)" width="460" height="595" loading="lazy" decoding="async" /></span>
                 </span>
                 <span class="shelf-board" aria-hidden="true"></span>
                 <span class="shelf-info">
@@ -19942,7 +19991,7 @@
           <div class="bookshelf">
             <article class="shelf-book">
               <div class="shelf-stage">
-                <div class="shelf-cover-wrap"><img class="shelf-cover" src="assets/book-ending-pd.jpg" alt="Portada del libro Ending Parkinson's Disease" width="323" height="500" loading="lazy" decoding="async" /></div>
+                <div class="shelf-cover-wrap"><img class="shelf-cover" src="assets/book-ending-parkinsons.jpg" alt="Portada del libro Ending Parkinson's Disease" width="323" height="500" loading="lazy" decoding="async" /></div>
               </div>
               <div class="shelf-board" aria-hidden="true"></div>
               <div class="shelf-info">
@@ -19954,7 +20003,7 @@
             </article>
             <article class="shelf-book">
               <div class="shelf-stage">
-                <div class="shelf-cover-wrap"><img class="shelf-cover shelf-cover-contain" src="assets/book-cover-every-victory-counts.jpg" alt="Portada del libro Every Victory Counts" width="308" height="400" loading="lazy" decoding="async" /></div>
+                <div class="shelf-cover-wrap"><img class="shelf-cover shelf-cover-contain" src="assets/book-every-victory-counts.jpg" alt="Portada del libro Every Victory Counts" width="308" height="400" loading="lazy" decoding="async" /></div>
               </div>
               <div class="shelf-board" aria-hidden="true"></div>
               <div class="shelf-info">
@@ -19966,7 +20015,7 @@
             </article>
             <article class="shelf-book">
               <div class="shelf-stage">
-                <div class="shelf-cover-wrap"><img class="shelf-cover shelf-cover-contain" src="assets/book-cover-parkinsons-for-dummies.jpg" alt="Portada del libro Parkinson's Disease For Dummies" width="500" height="628" loading="lazy" decoding="async" /></div>
+                <div class="shelf-cover-wrap"><img class="shelf-cover shelf-cover-contain" src="assets/book-parkinsons-for-dummies.jpg" alt="Portada del libro Parkinson's Disease For Dummies" width="500" height="628" loading="lazy" decoding="async" /></div>
               </div>
               <div class="shelf-board" aria-hidden="true"></div>
               <div class="shelf-info">
@@ -19978,7 +20027,7 @@
             </article>
             <article class="shelf-book">
               <div class="shelf-stage">
-                <div class="shelf-cover-wrap"><img class="shelf-cover" src="assets/book-10-secrets.jpg" alt="Portada del libro Parkinson's Treatment: 10 Secrets to a Happier Life" width="333" height="500" loading="lazy" decoding="async" /></div>
+                <div class="shelf-cover-wrap"><img class="shelf-cover" src="assets/book-parkinsons-treatment.jpg" alt="Portada del libro Parkinson's Treatment: 10 Secrets to a Happier Life" width="333" height="500" loading="lazy" decoding="async" /></div>
               </div>
               <div class="shelf-board" aria-hidden="true"></div>
               <div class="shelf-info">
@@ -20015,7 +20064,7 @@
             </article>
             <article class="shelf-book">
               <div class="shelf-stage">
-                <div class="shelf-cover-wrap"><img class="shelf-cover" src="assets/book-cover-parkinsons-plan.jpg" alt="Portada del libro The Parkinson's Plan" width="258" height="400" loading="lazy" decoding="async" /></div>
+                <div class="shelf-cover-wrap"><img class="shelf-cover" src="assets/book-parkinsons-plan.jpg" alt="Portada del libro The Parkinson's Plan" width="258" height="400" loading="lazy" decoding="async" /></div>
               </div>
               <div class="shelf-board" aria-hidden="true"></div>
               <div class="shelf-info">
@@ -20027,7 +20076,7 @@
             </article>
             <article class="shelf-book">
               <div class="shelf-stage">
-                <div class="shelf-cover-wrap"><img class="shelf-cover" src="assets/book-cover-young-onset.jpg" alt="Portada del libro You Have Young Onset Parkinson's" width="333" height="500" loading="lazy" decoding="async" /></div>
+                <div class="shelf-cover-wrap"><img class="shelf-cover" src="assets/book-young-onset-parkinsons.jpg" alt="Portada del libro You Have Young Onset Parkinson's" width="333" height="500" loading="lazy" decoding="async" /></div>
               </div>
               <div class="shelf-board" aria-hidden="true"></div>
               <div class="shelf-info">
@@ -20039,7 +20088,7 @@
             </article>
             <article class="shelf-book">
               <div class="shelf-stage">
-                <div class="shelf-cover-wrap"><img class="shelf-cover" src="assets/book-fox.jpg" alt="Portada del libro No Time Like the Future" width="329" height="500" loading="lazy" decoding="async" /></div>
+                <div class="shelf-cover-wrap"><img class="shelf-cover" src="assets/book-no-time-like-future.jpg" alt="Portada del libro No Time Like the Future" width="329" height="500" loading="lazy" decoding="async" /></div>
               </div>
               <div class="shelf-board" aria-hidden="true"></div>
               <div class="shelf-info">
@@ -20154,7 +20203,7 @@
             <article class="shelf-book">
               <a class="shelf-book-link" href="https://www.apdaparkinson.org/resources-support/download-publications/" target="_blank" rel="noopener">
                 <span class="shelf-stage">
-                  <span class="shelf-cover-wrap"><img class="shelf-cover shelf-cover-contain" src="assets/booklet-shelf-overview.jpg" alt="Okładka Parkinson's Disease: An Overview (APDA)" width="460" height="595" loading="lazy" decoding="async" /></span>
+                  <span class="shelf-cover-wrap"><img class="shelf-cover shelf-cover-contain" src="assets/booklet-pd-overview.jpg" alt="Okładka Parkinson's Disease: An Overview (APDA)" width="460" height="595" loading="lazy" decoding="async" /></span>
                 </span>
                 <span class="shelf-board" aria-hidden="true"></span>
                 <span class="shelf-info">
@@ -20166,7 +20215,7 @@
             <article class="shelf-book">
               <a class="shelf-book-link" href="https://www.apdaparkinson.org/resources-support/download-publications/" target="_blank" rel="noopener">
                 <span class="shelf-stage">
-                  <span class="shelf-cover-wrap"><img class="shelf-cover shelf-cover-contain" src="assets/booklet-shelf-living-well.jpg" alt="Okładka Living Well with Parkinson's Disease (APDA)" width="460" height="595" loading="lazy" decoding="async" /></span>
+                  <span class="shelf-cover-wrap"><img class="shelf-cover shelf-cover-contain" src="assets/booklet-living-well.jpg" alt="Okładka Living Well with Parkinson's Disease (APDA)" width="460" height="595" loading="lazy" decoding="async" /></span>
                 </span>
                 <span class="shelf-board" aria-hidden="true"></span>
                 <span class="shelf-info">
@@ -20178,7 +20227,7 @@
             <article class="shelf-book">
               <a class="shelf-book-link" href="https://www.apdaparkinson.org/resources-support/download-publications/" target="_blank" rel="noopener">
                 <span class="shelf-stage">
-                  <span class="shelf-cover-wrap"><img class="shelf-cover shelf-cover-contain" src="assets/booklet-shelf-caring.jpg" alt="Okładka Caring for a Person With Parkinson's Disease and Yourself (APDA)" width="460" height="595" loading="lazy" decoding="async" /></span>
+                  <span class="shelf-cover-wrap"><img class="shelf-cover shelf-cover-contain" src="assets/booklet-caring.jpg" alt="Okładka Caring for a Person With Parkinson's Disease and Yourself (APDA)" width="460" height="595" loading="lazy" decoding="async" /></span>
                 </span>
                 <span class="shelf-board" aria-hidden="true"></span>
                 <span class="shelf-info">
@@ -20190,7 +20239,7 @@
             <article class="shelf-book">
               <a class="shelf-book-link" href="https://d2icp22po6iej.cloudfront.net/wp-content/uploads/2020/01/PADRECC-WEB-Booklet-Final.pdf" target="_blank" rel="noopener">
                 <span class="shelf-stage">
-                  <span class="shelf-cover-wrap"><img class="shelf-cover shelf-cover-contain" src="assets/booklet-shelf-veterans.jpg" alt="Okładka Helping Those Who Serve: Parkinson's Disease Information for the Veterans Community (APDA)" width="460" height="711" loading="lazy" decoding="async" /></span>
+                  <span class="shelf-cover-wrap"><img class="shelf-cover shelf-cover-contain" src="assets/booklet-veterans.jpg" alt="Okładka Helping Those Who Serve: Parkinson's Disease Information for the Veterans Community (APDA)" width="460" height="711" loading="lazy" decoding="async" /></span>
                 </span>
                 <span class="shelf-board" aria-hidden="true"></span>
                 <span class="shelf-info">
@@ -20202,7 +20251,7 @@
             <article class="shelf-book">
               <a class="shelf-book-link" href="https://www.apdaparkinson.org/resources-support/download-publications/" target="_blank" rel="noopener">
                 <span class="shelf-stage">
-                  <span class="shelf-cover-wrap"><img class="shelf-cover shelf-cover-contain" src="assets/booklet-shelf-teen.jpg" alt="Okładka Talking to Your Teen About Parkinson's Disease (APDA)" width="460" height="595" loading="lazy" decoding="async" /></span>
+                  <span class="shelf-cover-wrap"><img class="shelf-cover shelf-cover-contain" src="assets/booklet-teen.jpg" alt="Okładka Talking to Your Teen About Parkinson's Disease (APDA)" width="460" height="595" loading="lazy" decoding="async" /></span>
                 </span>
                 <span class="shelf-board" aria-hidden="true"></span>
                 <span class="shelf-info">
@@ -20214,7 +20263,7 @@
             <article class="shelf-book">
               <a class="shelf-book-link" href="https://www.apdaparkinson.org/resources-support/download-publications/" target="_blank" rel="noopener">
                 <span class="shelf-stage">
-                  <span class="shelf-cover-wrap"><img class="shelf-cover shelf-cover-contain" src="assets/booklet-shelf-mommy.jpg" alt="Okładka My Mommy Has Parkinson's Disease (APDA)" width="460" height="298" loading="lazy" decoding="async" /></span>
+                  <span class="shelf-cover-wrap"><img class="shelf-cover shelf-cover-contain" src="assets/booklet-mommy.jpg" alt="Okładka My Mommy Has Parkinson's Disease (APDA)" width="460" height="298" loading="lazy" decoding="async" /></span>
                 </span>
                 <span class="shelf-board" aria-hidden="true"></span>
                 <span class="shelf-info">
@@ -20226,7 +20275,7 @@
             <article class="shelf-book">
               <a class="shelf-book-link" href="https://www.apdaparkinson.org/resources-support/download-publications/" target="_blank" rel="noopener">
                 <span class="shelf-stage">
-                  <span class="shelf-cover-wrap"><img class="shelf-cover shelf-cover-contain" src="assets/booklet-shelf-cognitive.jpg" alt="Okładka Cognitive Changes (APDA)" width="460" height="595" loading="lazy" decoding="async" /></span>
+                  <span class="shelf-cover-wrap"><img class="shelf-cover shelf-cover-contain" src="assets/booklet-cognitive.jpg" alt="Okładka Cognitive Changes (APDA)" width="460" height="595" loading="lazy" decoding="async" /></span>
                 </span>
                 <span class="shelf-board" aria-hidden="true"></span>
                 <span class="shelf-info">
@@ -20238,7 +20287,7 @@
             <article class="shelf-book">
               <a class="shelf-book-link" href="https://www.apdaparkinson.org/resources-support/download-publications/" target="_blank" rel="noopener">
                 <span class="shelf-stage">
-                  <span class="shelf-cover-wrap"><img class="shelf-cover shelf-cover-contain" src="assets/booklet-shelf-medications.jpg" alt="Okładka Medications to Avoid (APDA)" width="460" height="595" loading="lazy" decoding="async" /></span>
+                  <span class="shelf-cover-wrap"><img class="shelf-cover shelf-cover-contain" src="assets/booklet-medications-avoid.jpg" alt="Okładka Medications to Avoid (APDA)" width="460" height="595" loading="lazy" decoding="async" /></span>
                 </span>
                 <span class="shelf-board" aria-hidden="true"></span>
                 <span class="shelf-info">
@@ -20260,7 +20309,7 @@
           <div class="bookshelf">
             <article class="shelf-book">
               <div class="shelf-stage">
-                <div class="shelf-cover-wrap"><img class="shelf-cover" src="assets/book-ending-pd.jpg" alt="Okładka książki Ending Parkinson's Disease" width="323" height="500" loading="lazy" decoding="async" /></div>
+                <div class="shelf-cover-wrap"><img class="shelf-cover" src="assets/book-ending-parkinsons.jpg" alt="Okładka książki Ending Parkinson's Disease" width="323" height="500" loading="lazy" decoding="async" /></div>
               </div>
               <div class="shelf-board" aria-hidden="true"></div>
               <div class="shelf-info">
@@ -20272,7 +20321,7 @@
             </article>
             <article class="shelf-book">
               <div class="shelf-stage">
-                <div class="shelf-cover-wrap"><img class="shelf-cover shelf-cover-contain" src="assets/book-cover-every-victory-counts.jpg" alt="Okładka książki Every Victory Counts" width="308" height="400" loading="lazy" decoding="async" /></div>
+                <div class="shelf-cover-wrap"><img class="shelf-cover shelf-cover-contain" src="assets/book-every-victory-counts.jpg" alt="Okładka książki Every Victory Counts" width="308" height="400" loading="lazy" decoding="async" /></div>
               </div>
               <div class="shelf-board" aria-hidden="true"></div>
               <div class="shelf-info">
@@ -20284,7 +20333,7 @@
             </article>
             <article class="shelf-book">
               <div class="shelf-stage">
-                <div class="shelf-cover-wrap"><img class="shelf-cover shelf-cover-contain" src="assets/book-cover-parkinsons-for-dummies.jpg" alt="Okładka książki Parkinson's Disease For Dummies" width="500" height="628" loading="lazy" decoding="async" /></div>
+                <div class="shelf-cover-wrap"><img class="shelf-cover shelf-cover-contain" src="assets/book-parkinsons-for-dummies.jpg" alt="Okładka książki Parkinson's Disease For Dummies" width="500" height="628" loading="lazy" decoding="async" /></div>
               </div>
               <div class="shelf-board" aria-hidden="true"></div>
               <div class="shelf-info">
@@ -20296,7 +20345,7 @@
             </article>
             <article class="shelf-book">
               <div class="shelf-stage">
-                <div class="shelf-cover-wrap"><img class="shelf-cover" src="assets/book-10-secrets.jpg" alt="Okładka książki Parkinson's Treatment: 10 Secrets to a Happier Life" width="333" height="500" loading="lazy" decoding="async" /></div>
+                <div class="shelf-cover-wrap"><img class="shelf-cover" src="assets/book-parkinsons-treatment.jpg" alt="Okładka książki Parkinson's Treatment: 10 Secrets to a Happier Life" width="333" height="500" loading="lazy" decoding="async" /></div>
               </div>
               <div class="shelf-board" aria-hidden="true"></div>
               <div class="shelf-info">
@@ -20333,7 +20382,7 @@
             </article>
             <article class="shelf-book">
               <div class="shelf-stage">
-                <div class="shelf-cover-wrap"><img class="shelf-cover" src="assets/book-cover-parkinsons-plan.jpg" alt="Okładka książki The Parkinson's Plan" width="258" height="400" loading="lazy" decoding="async" /></div>
+                <div class="shelf-cover-wrap"><img class="shelf-cover" src="assets/book-parkinsons-plan.jpg" alt="Okładka książki The Parkinson's Plan" width="258" height="400" loading="lazy" decoding="async" /></div>
               </div>
               <div class="shelf-board" aria-hidden="true"></div>
               <div class="shelf-info">
@@ -20345,7 +20394,7 @@
             </article>
             <article class="shelf-book">
               <div class="shelf-stage">
-                <div class="shelf-cover-wrap"><img class="shelf-cover" src="assets/book-cover-young-onset.jpg" alt="Okładka książki You Have Young Onset Parkinson's" width="333" height="500" loading="lazy" decoding="async" /></div>
+                <div class="shelf-cover-wrap"><img class="shelf-cover" src="assets/book-young-onset-parkinsons.jpg" alt="Okładka książki You Have Young Onset Parkinson's" width="333" height="500" loading="lazy" decoding="async" /></div>
               </div>
               <div class="shelf-board" aria-hidden="true"></div>
               <div class="shelf-info">
@@ -20357,7 +20406,7 @@
             </article>
             <article class="shelf-book">
               <div class="shelf-stage">
-                <div class="shelf-cover-wrap"><img class="shelf-cover" src="assets/book-fox.jpg" alt="Okładka książki No Time Like the Future" width="329" height="500" loading="lazy" decoding="async" /></div>
+                <div class="shelf-cover-wrap"><img class="shelf-cover" src="assets/book-no-time-like-future.jpg" alt="Okładka książki No Time Like the Future" width="329" height="500" loading="lazy" decoding="async" /></div>
               </div>
               <div class="shelf-board" aria-hidden="true"></div>
               <div class="shelf-info">
@@ -20472,7 +20521,7 @@
             <article class="shelf-book">
               <a class="shelf-book-link" href="https://www.apdaparkinson.org/resources-support/download-publications/" target="_blank" rel="noopener">
                 <span class="shelf-stage">
-                  <span class="shelf-cover-wrap"><img class="shelf-cover shelf-cover-contain" src="assets/booklet-shelf-overview.jpg" alt="Capa do Parkinson's Disease: An Overview (APDA)" width="460" height="595" loading="lazy" decoding="async" /></span>
+                  <span class="shelf-cover-wrap"><img class="shelf-cover shelf-cover-contain" src="assets/booklet-pd-overview.jpg" alt="Capa do Parkinson's Disease: An Overview (APDA)" width="460" height="595" loading="lazy" decoding="async" /></span>
                 </span>
                 <span class="shelf-board" aria-hidden="true"></span>
                 <span class="shelf-info">
@@ -20484,7 +20533,7 @@
             <article class="shelf-book">
               <a class="shelf-book-link" href="https://www.apdaparkinson.org/resources-support/download-publications/" target="_blank" rel="noopener">
                 <span class="shelf-stage">
-                  <span class="shelf-cover-wrap"><img class="shelf-cover shelf-cover-contain" src="assets/booklet-shelf-living-well.jpg" alt="Capa do Living Well with Parkinson's Disease (APDA)" width="460" height="595" loading="lazy" decoding="async" /></span>
+                  <span class="shelf-cover-wrap"><img class="shelf-cover shelf-cover-contain" src="assets/booklet-living-well.jpg" alt="Capa do Living Well with Parkinson's Disease (APDA)" width="460" height="595" loading="lazy" decoding="async" /></span>
                 </span>
                 <span class="shelf-board" aria-hidden="true"></span>
                 <span class="shelf-info">
@@ -20496,7 +20545,7 @@
             <article class="shelf-book">
               <a class="shelf-book-link" href="https://www.apdaparkinson.org/resources-support/download-publications/" target="_blank" rel="noopener">
                 <span class="shelf-stage">
-                  <span class="shelf-cover-wrap"><img class="shelf-cover shelf-cover-contain" src="assets/booklet-shelf-caring.jpg" alt="Capa do Caring for a Person With Parkinson's Disease and Yourself (APDA)" width="460" height="595" loading="lazy" decoding="async" /></span>
+                  <span class="shelf-cover-wrap"><img class="shelf-cover shelf-cover-contain" src="assets/booklet-caring.jpg" alt="Capa do Caring for a Person With Parkinson's Disease and Yourself (APDA)" width="460" height="595" loading="lazy" decoding="async" /></span>
                 </span>
                 <span class="shelf-board" aria-hidden="true"></span>
                 <span class="shelf-info">
@@ -20508,7 +20557,7 @@
             <article class="shelf-book">
               <a class="shelf-book-link" href="https://d2icp22po6iej.cloudfront.net/wp-content/uploads/2020/01/PADRECC-WEB-Booklet-Final.pdf" target="_blank" rel="noopener">
                 <span class="shelf-stage">
-                  <span class="shelf-cover-wrap"><img class="shelf-cover shelf-cover-contain" src="assets/booklet-shelf-veterans.jpg" alt="Capa do Helping Those Who Serve: Parkinson's Disease Information for the Veterans Community (APDA)" width="460" height="711" loading="lazy" decoding="async" /></span>
+                  <span class="shelf-cover-wrap"><img class="shelf-cover shelf-cover-contain" src="assets/booklet-veterans.jpg" alt="Capa do Helping Those Who Serve: Parkinson's Disease Information for the Veterans Community (APDA)" width="460" height="711" loading="lazy" decoding="async" /></span>
                 </span>
                 <span class="shelf-board" aria-hidden="true"></span>
                 <span class="shelf-info">
@@ -20520,7 +20569,7 @@
             <article class="shelf-book">
               <a class="shelf-book-link" href="https://www.apdaparkinson.org/resources-support/download-publications/" target="_blank" rel="noopener">
                 <span class="shelf-stage">
-                  <span class="shelf-cover-wrap"><img class="shelf-cover shelf-cover-contain" src="assets/booklet-shelf-teen.jpg" alt="Capa do Talking to Your Teen About Parkinson's Disease (APDA)" width="460" height="595" loading="lazy" decoding="async" /></span>
+                  <span class="shelf-cover-wrap"><img class="shelf-cover shelf-cover-contain" src="assets/booklet-teen.jpg" alt="Capa do Talking to Your Teen About Parkinson's Disease (APDA)" width="460" height="595" loading="lazy" decoding="async" /></span>
                 </span>
                 <span class="shelf-board" aria-hidden="true"></span>
                 <span class="shelf-info">
@@ -20532,7 +20581,7 @@
             <article class="shelf-book">
               <a class="shelf-book-link" href="https://www.apdaparkinson.org/resources-support/download-publications/" target="_blank" rel="noopener">
                 <span class="shelf-stage">
-                  <span class="shelf-cover-wrap"><img class="shelf-cover shelf-cover-contain" src="assets/booklet-shelf-mommy.jpg" alt="Capa do My Mommy Has Parkinson's Disease (APDA)" width="460" height="298" loading="lazy" decoding="async" /></span>
+                  <span class="shelf-cover-wrap"><img class="shelf-cover shelf-cover-contain" src="assets/booklet-mommy.jpg" alt="Capa do My Mommy Has Parkinson's Disease (APDA)" width="460" height="298" loading="lazy" decoding="async" /></span>
                 </span>
                 <span class="shelf-board" aria-hidden="true"></span>
                 <span class="shelf-info">
@@ -20544,7 +20593,7 @@
             <article class="shelf-book">
               <a class="shelf-book-link" href="https://www.apdaparkinson.org/resources-support/download-publications/" target="_blank" rel="noopener">
                 <span class="shelf-stage">
-                  <span class="shelf-cover-wrap"><img class="shelf-cover shelf-cover-contain" src="assets/booklet-shelf-cognitive.jpg" alt="Capa do Cognitive Changes (APDA)" width="460" height="595" loading="lazy" decoding="async" /></span>
+                  <span class="shelf-cover-wrap"><img class="shelf-cover shelf-cover-contain" src="assets/booklet-cognitive.jpg" alt="Capa do Cognitive Changes (APDA)" width="460" height="595" loading="lazy" decoding="async" /></span>
                 </span>
                 <span class="shelf-board" aria-hidden="true"></span>
                 <span class="shelf-info">
@@ -20556,7 +20605,7 @@
             <article class="shelf-book">
               <a class="shelf-book-link" href="https://www.apdaparkinson.org/resources-support/download-publications/" target="_blank" rel="noopener">
                 <span class="shelf-stage">
-                  <span class="shelf-cover-wrap"><img class="shelf-cover shelf-cover-contain" src="assets/booklet-shelf-medications.jpg" alt="Capa do Medications to Avoid (APDA)" width="460" height="595" loading="lazy" decoding="async" /></span>
+                  <span class="shelf-cover-wrap"><img class="shelf-cover shelf-cover-contain" src="assets/booklet-medications-avoid.jpg" alt="Capa do Medications to Avoid (APDA)" width="460" height="595" loading="lazy" decoding="async" /></span>
                 </span>
                 <span class="shelf-board" aria-hidden="true"></span>
                 <span class="shelf-info">
@@ -20578,7 +20627,7 @@
           <div class="bookshelf">
             <article class="shelf-book">
               <div class="shelf-stage">
-                <div class="shelf-cover-wrap"><img class="shelf-cover" src="assets/book-ending-pd.jpg" alt="Capa do livro Ending Parkinson's Disease" width="323" height="500" loading="lazy" decoding="async" /></div>
+                <div class="shelf-cover-wrap"><img class="shelf-cover" src="assets/book-ending-parkinsons.jpg" alt="Capa do livro Ending Parkinson's Disease" width="323" height="500" loading="lazy" decoding="async" /></div>
               </div>
               <div class="shelf-board" aria-hidden="true"></div>
               <div class="shelf-info">
@@ -20590,7 +20639,7 @@
             </article>
             <article class="shelf-book">
               <div class="shelf-stage">
-                <div class="shelf-cover-wrap"><img class="shelf-cover shelf-cover-contain" src="assets/book-cover-every-victory-counts.jpg" alt="Capa do livro Every Victory Counts" width="308" height="400" loading="lazy" decoding="async" /></div>
+                <div class="shelf-cover-wrap"><img class="shelf-cover shelf-cover-contain" src="assets/book-every-victory-counts.jpg" alt="Capa do livro Every Victory Counts" width="308" height="400" loading="lazy" decoding="async" /></div>
               </div>
               <div class="shelf-board" aria-hidden="true"></div>
               <div class="shelf-info">
@@ -20602,7 +20651,7 @@
             </article>
             <article class="shelf-book">
               <div class="shelf-stage">
-                <div class="shelf-cover-wrap"><img class="shelf-cover shelf-cover-contain" src="assets/book-cover-parkinsons-for-dummies.jpg" alt="Capa do livro Parkinson's Disease For Dummies" width="500" height="628" loading="lazy" decoding="async" /></div>
+                <div class="shelf-cover-wrap"><img class="shelf-cover shelf-cover-contain" src="assets/book-parkinsons-for-dummies.jpg" alt="Capa do livro Parkinson's Disease For Dummies" width="500" height="628" loading="lazy" decoding="async" /></div>
               </div>
               <div class="shelf-board" aria-hidden="true"></div>
               <div class="shelf-info">
@@ -20614,7 +20663,7 @@
             </article>
             <article class="shelf-book">
               <div class="shelf-stage">
-                <div class="shelf-cover-wrap"><img class="shelf-cover" src="assets/book-10-secrets.jpg" alt="Capa do livro Parkinson's Treatment: 10 Secrets to a Happier Life" width="333" height="500" loading="lazy" decoding="async" /></div>
+                <div class="shelf-cover-wrap"><img class="shelf-cover" src="assets/book-parkinsons-treatment.jpg" alt="Capa do livro Parkinson's Treatment: 10 Secrets to a Happier Life" width="333" height="500" loading="lazy" decoding="async" /></div>
               </div>
               <div class="shelf-board" aria-hidden="true"></div>
               <div class="shelf-info">
@@ -20651,7 +20700,7 @@
             </article>
             <article class="shelf-book">
               <div class="shelf-stage">
-                <div class="shelf-cover-wrap"><img class="shelf-cover" src="assets/book-cover-parkinsons-plan.jpg" alt="Capa do livro The Parkinson's Plan" width="258" height="400" loading="lazy" decoding="async" /></div>
+                <div class="shelf-cover-wrap"><img class="shelf-cover" src="assets/book-parkinsons-plan.jpg" alt="Capa do livro The Parkinson's Plan" width="258" height="400" loading="lazy" decoding="async" /></div>
               </div>
               <div class="shelf-board" aria-hidden="true"></div>
               <div class="shelf-info">
@@ -20663,7 +20712,7 @@
             </article>
             <article class="shelf-book">
               <div class="shelf-stage">
-                <div class="shelf-cover-wrap"><img class="shelf-cover" src="assets/book-cover-young-onset.jpg" alt="Capa do livro You Have Young Onset Parkinson's" width="333" height="500" loading="lazy" decoding="async" /></div>
+                <div class="shelf-cover-wrap"><img class="shelf-cover" src="assets/book-young-onset-parkinsons.jpg" alt="Capa do livro You Have Young Onset Parkinson's" width="333" height="500" loading="lazy" decoding="async" /></div>
               </div>
               <div class="shelf-board" aria-hidden="true"></div>
               <div class="shelf-info">
@@ -20675,7 +20724,7 @@
             </article>
             <article class="shelf-book">
               <div class="shelf-stage">
-                <div class="shelf-cover-wrap"><img class="shelf-cover" src="assets/book-fox.jpg" alt="Capa do livro No Time Like the Future" width="329" height="500" loading="lazy" decoding="async" /></div>
+                <div class="shelf-cover-wrap"><img class="shelf-cover" src="assets/book-no-time-like-future.jpg" alt="Capa do livro No Time Like the Future" width="329" height="500" loading="lazy" decoding="async" /></div>
               </div>
               <div class="shelf-board" aria-hidden="true"></div>
               <div class="shelf-info">
@@ -20909,7 +20958,7 @@
       <p>When someone you love has Parkinson's, you live with it too. Here is APDA's guidance for care partners — and Rhode Island support that starts with a group led by our own chapter.</p>
       </div>
       <figure class="page-hero-photo">
-        <img src="assets/walk2021-frame-trio.jpg" alt="Joseph Golomboski (right) with friends behind the APDA photo frame at the 2021 Rhode Island Optimism Walk" width="2690" height="4034" loading="lazy" decoding="async" />
+        <img src="assets/walk2021-frame-trio.jpg" alt="Joseph Golomboski (right) with friends behind the APDA photo frame at the 2021 Rhode Island Optimism Walk" width="1345" height="2017" loading="lazy" decoding="async" />
       </figure>
     </div>
   </section>
@@ -25926,15 +25975,15 @@
 </script>
 
 <script>
-  // Skip link: move keyboard focus to the main content without
-  // changing the URL — the hash router would read a bare #app
-  // hash as a route and send the reader home.
+  // Skip link: a bare "#app" href would be read by the hash
+  // router as a route change, so intercept the click and move
+  // focus to <main> directly instead.
   (function () {
     var link = document.querySelector(".skip-link");
     var main = document.getElementById("app");
     if (!link || !main) { return; }
-    link.addEventListener("click", function (e) {
-      e.preventDefault();
+    link.addEventListener("click", function (event) {
+      event.preventDefault();
       main.focus({ preventScroll: true });
       main.scrollIntoView();
     });
@@ -28440,9 +28489,9 @@
     };
     var MONTHS = { january: 1, february: 2, march: 3, april: 4, may: 5, june: 6, july: 7, august: 8, september: 9, october: 10, november: 11, december: 12 };
     var ICS_FILES = {
-      "20261201": "assets/giving-tuesday.ics",
-      "20261205": "assets/apponaug-winterfest.ics",
-      "20270312": "assets/magic-of-hope-gala.ics"
+      "20261201": "assets/giving-tuesday-2026.ics",
+      "20261205": "assets/apponaug-winterfest-2026.ics",
+      "20270312": "assets/magic-of-hope-gala-2027.ics"
     };
     var PLACES = {
       "The Last Resort": "The Last Resort, Smithfield, RI",
