@@ -33,8 +33,11 @@
      library is the one that defines the <givebutter-widget> element
      used there; the legacy Elements library (js.givebutter.com)
      does not render that tag, and Givebutter says the two cannot
-     be combined on one site. -->
-<script async src="https://widgets.givebutter.com/latest.umd.cjs?acct=A4B5BqB3XW2mXa5a"></script>
+     be combined on one site. acct must be the Widgets account ID
+     (ozyAHK2rFXeHzroH, from the campaign page); the legacy
+     Elements accountId from the dashboard snippet 404s the
+     widget config fetch and the button never renders. -->
+<script async src="https://widgets.givebutter.com/latest.umd.cjs?acct=ozyAHK2rFXeHzroH"></script>
 <style>
   /* Base palette: the navy values below are the site's foundation
      (header, heroes, footer and the navy anchor panels). The
