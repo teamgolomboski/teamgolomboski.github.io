@@ -863,7 +863,6 @@
   .album-cover img.focal-gala-group{object-position:50% 27%}
   .uniform-gallery .tile-frame img.focal-f4f-check{object-position:50% 30%}
   .album-cover img.focal-f4f-check{object-position:50% 30%}
-  .album-cover img.focal-ma-leadership{object-position:50% 0%}
   .uniform-gallery .tile-frame img.focal-f4f-host{object-position:50% 15%}
   .uniform-gallery .tile-frame img.focal-f4f-comedian-portrait{object-position:50% 10%}
   .uniform-gallery .tile-frame img.focal-f4f-comedian-fist{object-position:50% 18%}
@@ -938,6 +937,7 @@
      sign's "Joseph Golomboski Sr." line. */
   .uniform-gallery .tile-frame img.focal-w20-joseph-dog{object-position:50% 30%}
   .album-cover img.focal-w20-joseph-dog{object-position:50% 30%}
+  .album-cover img.focal-ma-leadership{object-position:50% 0%}
   .uniform-gallery .tile-frame img.focal-w20-banner-wide{object-position:50% 30%}
   .uniform-gallery .tile-frame img.focal-w20-sign-family{object-position:50% 20%}
   .uniform-gallery .tile-frame img.focal-w20-signs-water{object-position:50% 25%}
@@ -1218,10 +1218,10 @@
   /* Team Golomboski goal bar (Events walk entry): final state is a full bar —
      JS stages it at 0 only when motion is allowed, then animates on view. */
   .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-  /* Skip link: parked off-screen until focused, then slides into
-     view at the top of the page. Its click is handled by script
-     (bottom of the page) because a bare #app hash would be read
-     by the hash router as a route. */
+  /* Skip link: the first tab stop on every page — visually hidden
+     until focused, then it drops in above the header. Its click is
+     handled by the skip-link script at the end of the body (a bare
+     #app hash would be read by the router as a route). */
   .skip-link{position:absolute;left:16px;top:-70px;z-index:200;background:#0a2340;color:#fff;padding:12px 22px;border-radius:0 0 10px 10px;font-weight:700;text-decoration:none;transition:top .15s ease}
   .skip-link:focus{top:0;color:#fff}
   .team-progress{margin:18px 0 6px}
@@ -1761,12 +1761,12 @@
   /* The "More Books to Explore" pop-up was retired with the
      bookshelf build (Nov 9, 2026): all nine books now stand on
      the shelf, so the modal, its button and its script are gone. */
-  /* Shelf placeholder covers — RETIRED Nov 13, 2026: every Our
-     Bookshelf slot now carries its real cover, so the dormant
-     .shelf-cover-placeholder rule is gone. (The narrow right-side
-     booklet cover column that used to sit beside the text on the
-     Reading, Just Diagnosed and Caregivers pages was removed
-     Nov 10, 2026; those sections now run full width.) */
+  /* Shelf placeholder covers were retired Nov 13, 2026: every Our
+     Bookshelf slot now carries its real cover, so the placeholder
+     plate style is gone. (The narrow right-side booklet cover
+     column that used to sit beside the text on the Reading, Just
+     Diagnosed and Caregivers pages was removed Nov 10, 2026;
+     those sections now run full width.) */
   /* "On this page" jump control (Our Story): directly under the
      page hero, one compact row — the small "On this page" label
      beside a single dropdown holding all eleven stops (the five
@@ -1926,6 +1926,13 @@
   .honor-photo{margin:18px 0 0;max-width:640px}
   .honor-photo img{width:100%;height:auto;border-radius:12px;border:1px solid var(--line);box-shadow:var(--shadow);display:block}
   .honor-photo figcaption{margin-top:12px;font-size:.92rem;color:var(--muted);line-height:1.5}
+  /* Side-by-side photo pairs on the Joseph profile: two photos
+     across, each keeping its own caption underneath, at every
+     width including phones (Joseph's request, Nov 10). */
+  .photo-pair{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start;margin-top:26px}
+  .honor .photo-pair{margin-top:18px}
+  .photo-pair .profile-photo,.photo-pair .honor-photo{margin:0;max-width:none;min-width:0}
+  @media (max-width:520px){ .photo-pair{gap:12px} .photo-pair figcaption{font-size:.82rem;margin-top:8px} }
   .decade-band{background:var(--navy);color:#fff;border-radius:20px;padding:40px;text-align:center}
   .decade-band h2{color:#fff}
   .decade-stats{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 28px;margin-top:20px}
@@ -2756,7 +2763,9 @@
     .beside-figure{order:-1;max-width:640px}
     .beside-figure-narrow{max-width:340px}
   }
-  /* Add-to-calendar button row (Rock the Resort page): side by side on wide screens, stacked full-width on phones like the site's other phone buttons. */
+  /* Add-to-calendar button row (Rock the Resort page): side by side on
+     wide screens, stacked full-width on phones like the site's other
+     phone buttons. */
   .cal-btns{display:flex;flex-wrap:wrap;gap:12px}
   @media (max-width:640px){
     .cal-btns{flex-direction:column}
@@ -2841,16 +2850,6 @@
   }
 
   /* ---------- Nov 10, 2026: photo pairs, living hero, year filmstrip ---------- */
-  /* Part A — side-by-side photo pairs (Joseph & Alicia): two photos
-     sit two-across on desktop with each caption kept under its own
-     photo; on narrow phones the pair stacks. Exactly five rules. */
-  .photo-pair{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start;margin:26px 0 0}
-  .honor .photo-pair{margin-top:18px}
-  .photo-pair .profile-photo,.photo-pair .honor-photo{margin:0;max-width:none;min-width:0}
-  @media (max-width:520px){
-    .photo-pair{grid-template-columns:1fr;gap:18px}
-    .photo-pair figcaption{margin-top:10px}
-  }
   /* Beyond Rhode Island ONLY: the three MA Walk grid photos share one
      4:3 frame so the row is level — uniform height, level captions.
      Scoped to #beyond-rhode-island .photo-pair so the other photo
@@ -4456,7 +4455,7 @@
           <span class="event-badge event-badge-team">Team Golomboski Event</span>
           <h2>Rock the Resort</h2>
           <p style="margin-top:14px">Our annual <strong>Concert for a Cure</strong> — an afternoon of live music for APDA RI, with Joseph Sr.'s portrait watching over the show.</p>
-          <p>The first concert packed <strong>The Last Resort</strong> in Smithfield on <strong>April 26, 2026</strong>. Rock the Resort II returns <strong>Sunday, April 11, 2027 at 12:00 PM</strong>.</p>
+          <p>The first concert packed <strong>The Last Resort</strong> in Smithfield on <strong>April 26, 2026</strong>. <strong>Rock the Resort II</strong> returns <strong>Sunday, April 11, 2027 at 12:00 PM</strong>.</p>
           <p style="margin-top:18px;display:flex;gap:12px;flex-wrap:wrap"><a class="btn btn-outline btn-outline-surface" href="#/rock-the-resort">See the Concert</a> <a class="btn btn-spotify" href="https://open.spotify.com/playlist/3hizfTbhLeLEOgd8L1SuKl" target="_blank" rel="noopener">Listen on Spotify</a></p>
         </div>
         <figure class="recap-photo">
@@ -4494,7 +4493,7 @@
             <span class="event-badge event-badge-team">Team Golomboski Event</span>
             <h3>Rock the Resort II — Concert for a Cure</h3>
             <p>Our annual Concert for a Cure — <strong>Sunday, April 11, 2027 at 12:00 PM</strong> at The Last Resort, Smithfield.</p>
-            <p style="margin-top:10px">Add to calendar: <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Rock%20the%20Resort%20II%20%E2%80%94%20Concert%20for%20a%20Cure&amp;dates=20270411T120000/20270411T180000&amp;ctz=America/New_York&amp;details=Team%20Golomboski%27s%20annual%20Concert%20for%20a%20Cure%20benefiting%20the%20APDA%20Rhode%20Island%20Chapter.%20Event%20page%3A%20https%3A//teamgolomboski.com/%23/rock-the-resort&amp;location=The%20Last%20Resort%2C%20Smithfield%2C%20RI" target="_blank" rel="noopener">Google</a> · <a href="assets/rock-the-resort-2.ics">Apple / Outlook</a></p>
+            <p style="margin-top:10px">Add to calendar: <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Rock%20the%20Resort%20II%20%E2%80%94%20Concert%20for%20a%20Cure&dates=20270411T120000/20270411T180000&details=Team%20Golomboski%27s%20annual%20Concert%20for%20a%20Cure%20benefiting%20the%20APDA%20Rhode%20Island%20Chapter.%20Event%20page%3A%20https%3A//teamgolomboski.com/%23/rock-the-resort&location=The%20Last%20Resort%2C%20Smithfield%2C%20RI" target="_blank" rel="noopener">Google</a> &middot; <a href="assets/rock-the-resort-2.ics">Apple / Outlook</a></p>
           </div>
         </article>
         <article class="gift-card">
@@ -9512,7 +9511,7 @@
       <p class="impact-hero-note">Walk with us, sponsor an event, or give — <strong>every way in helps a Rhode Island family</strong> living with Parkinson&rsquo;s today.</p>
       </div>
       <figure class="page-hero-photo">
-        <img class="ph-faces" src="assets/impact-team-2025-blur.jpg" alt="Team Golomboski at the 2025 Rhode Island Optimism Walk, holding their 2nd Place Top Fundraising Team certificate" width="1548" height="1366" loading="lazy" decoding="async" />
+        <img class="ph-faces" src="assets/impact-team-2025-blur.jpg" alt="Team Golomboski at the 2025 Rhode Island Optimism Walk, holding their 3rd Place Top Fundraising Team certificate" width="1548" height="1366" loading="lazy" decoding="async" />
       </figure>
     </div>
   </section>
@@ -9718,7 +9717,7 @@
       </div>
       <div class="impact-gallery" style="margin-top:36px">
         <figure>
-          <img src="assets/impact-2025-walk.jpg" alt="Team Golomboski group at the 2025 Optimism Walk holding a framed Top Fundraising Team 3rd Place certificate." width="774" height="683" loading="lazy" decoding="async" />
+          <img src="assets/impact-team-2025-blur.jpg" alt="Team Golomboski group at the 2025 Optimism Walk holding a framed Top Fundraising Team 3rd Place certificate." width="1548" height="1366" loading="lazy" decoding="async" />
           <figcaption>Top Fundraising Team — 3rd Place at the 2025 Rhode Island Optimism Walk &amp; 5K.</figcaption>
         </figure>
         <figure>
@@ -9907,7 +9906,7 @@
       <p class="impact-hero-note">Camine con nosotros, patrocine un evento o done — <strong>cada forma de entrar ayuda a una familia de Rhode Island</strong> que vive hoy con Parkinson.</p>
       </div>
       <figure class="page-hero-photo">
-        <img class="ph-faces" src="assets/impact-team-2025-blur.jpg" alt="Team Golomboski en la Rhode Island Optimism Walk 2025, sosteniendo su certificado de 2.º lugar como Equipo de Mayor Recaudación" width="1548" height="1366" loading="lazy" decoding="async" />
+        <img class="ph-faces" src="assets/impact-team-2025-blur.jpg" alt="Team Golomboski en la Rhode Island Optimism Walk 2025, sosteniendo su certificado de 3.er lugar como Equipo de Mayor Recaudación" width="1548" height="1366" loading="lazy" decoding="async" />
       </figure>
     </div>
   </section>
@@ -10113,7 +10112,7 @@
       </div>
       <div class="impact-gallery" style="margin-top:36px">
         <figure>
-          <img src="assets/impact-2025-walk.jpg" alt="Grupo de Team Golomboski en la Optimism Walk 2025 sosteniendo un certificado enmarcado de 3.er lugar como Equipo de Mayor Recaudación." width="774" height="683" loading="lazy" decoding="async" />
+          <img src="assets/impact-team-2025-blur.jpg" alt="Grupo de Team Golomboski en la Optimism Walk 2025 sosteniendo un certificado enmarcado de 3.er lugar como Equipo de Mayor Recaudación." width="1548" height="1366" loading="lazy" decoding="async" />
           <figcaption>Equipo de Mayor Recaudación — 3.er lugar en la Rhode Island Optimism Walk &amp; 5K de 2025.</figcaption>
         </figure>
         <figure>
@@ -10300,7 +10299,7 @@
       <p class="impact-hero-note">Maszeruj z nami, sponsoruj wydarzenie lub przekaż darowiznę — <strong>każda droga pomaga rodzinie z Rhode Island</strong> żyjącej dziś z chorobą Parkinsona.</p>
       </div>
       <figure class="page-hero-photo">
-        <img class="ph-faces" src="assets/impact-team-2025-blur.jpg" alt="Team Golomboski na Rhode Island Optimism Walk 2025, trzymający certyfikat 2. miejsca dla najlepszego zespołu zbiórkowego" width="1548" height="1366" loading="lazy" decoding="async" />
+        <img class="ph-faces" src="assets/impact-team-2025-blur.jpg" alt="Team Golomboski na Rhode Island Optimism Walk 2025, trzymający certyfikat 3. miejsca dla najlepszego zespołu zbiórkowego" width="1548" height="1366" loading="lazy" decoding="async" />
       </figure>
     </div>
   </section>
@@ -10506,7 +10505,7 @@
       </div>
       <div class="impact-gallery" style="margin-top:36px">
         <figure>
-          <img src="assets/impact-2025-walk.jpg" alt="Grupa Team Golomboski na Optimism Walk 2025 trzymająca oprawiony certyfikat 3. miejsca dla najlepszego zespołu zbiórkowego." width="774" height="683" loading="lazy" decoding="async" />
+          <img src="assets/impact-team-2025-blur.jpg" alt="Grupa Team Golomboski na Optimism Walk 2025 trzymająca oprawiony certyfikat 3. miejsca dla najlepszego zespołu zbiórkowego." width="1548" height="1366" loading="lazy" decoding="async" />
           <figcaption>Najlepszy zespół zbiórkowy — 3. miejsce na Rhode Island Optimism Walk &amp; 5K 2025.</figcaption>
         </figure>
         <figure>
@@ -10694,7 +10693,7 @@
       <p class="impact-hero-note">Caminhe connosco, patrocine um evento ou contribua — <strong>todas as formas de entrar ajudam uma família de Rhode Island</strong> que hoje vive com Parkinson.</p>
       </div>
       <figure class="page-hero-photo">
-        <img class="ph-faces" src="assets/impact-team-2025-blur.jpg" alt="Team Golomboski na Rhode Island Optimism Walk 2025, a segurar o seu certificado de 2.º Lugar de Equipa com Maior Angariação" width="1548" height="1366" loading="lazy" decoding="async" />
+        <img class="ph-faces" src="assets/impact-team-2025-blur.jpg" alt="Team Golomboski na Rhode Island Optimism Walk 2025, a segurar o seu certificado de 3.º Lugar de Equipa com Maior Angariação" width="1548" height="1366" loading="lazy" decoding="async" />
       </figure>
     </div>
   </section>
@@ -10900,7 +10899,7 @@
       </div>
       <div class="impact-gallery" style="margin-top:36px">
         <figure>
-          <img src="assets/impact-2025-walk.jpg" alt="Grupo da Team Golomboski na Optimism Walk 2025, a segurar um certificado emoldurado de 3.º Lugar de Equipa com Maior Angariação." width="774" height="683" loading="lazy" decoding="async" />
+          <img src="assets/impact-team-2025-blur.jpg" alt="Grupo da Team Golomboski na Optimism Walk 2025, a segurar um certificado emoldurado de 3.º Lugar de Equipa com Maior Angariação." width="1548" height="1366" loading="lazy" decoding="async" />
           <figcaption>Equipa com Maior Angariação — 3.º Lugar na Rhode Island Optimism Walk &amp; 5K 2025.</figcaption>
         </figure>
         <figure>
@@ -11179,7 +11178,7 @@
             <span class="event-badge event-badge-team">Team Golomboski Event</span>
             <h3>Rock the Resort II — Concert for a Cure</h3>
             <p>Our annual Concert for a Cure returns to <strong>The Last Resort</strong> in Smithfield on <strong>Sunday, April 11, 2027 at 12:00 PM</strong>.</p>
-            <p style="margin-top:14px">Add to calendar: <a class="more-link" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Rock%20the%20Resort%20II%20%E2%80%94%20Concert%20for%20a%20Cure&amp;dates=20270411T120000/20270411T180000&amp;ctz=America/New_York&amp;details=Team%20Golomboski%27s%20annual%20Concert%20for%20a%20Cure%20benefiting%20the%20APDA%20Rhode%20Island%20Chapter.%20Event%20page%3A%20https%3A//teamgolomboski.com/%23/rock-the-resort&amp;location=The%20Last%20Resort%2C%20Smithfield%2C%20RI" target="_blank" rel="noopener">Google Calendar</a> · <a class="more-link" href="assets/rock-the-resort-2.ics">Apple / Outlook (.ics)</a></p>
+            <p style="margin-top:14px">Add to calendar: <a class="more-link" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Rock%20the%20Resort%20II%20%E2%80%94%20Concert%20for%20a%20Cure&dates=20270411T120000/20270411T180000&details=Team%20Golomboski%27s%20annual%20Concert%20for%20a%20Cure%20benefiting%20the%20APDA%20Rhode%20Island%20Chapter.%20Event%20page%3A%20https%3A//teamgolomboski.com/%23/rock-the-resort&location=The%20Last%20Resort%2C%20Smithfield%2C%20RI" target="_blank" rel="noopener">Google Calendar</a> &middot; <a class="more-link" href="assets/rock-the-resort-2.ics">Apple / Outlook (.ics)</a></p>
           </div>
         </article>
 
@@ -12374,7 +12373,7 @@
       <div class="page-hero-text">
       <div class="crumb"><a href="#/">Home</a> · Rock the Resort</div>
       <h1>Rock the Resort</h1>
-      <p>Concert for a Cure — an afternoon of live music at The Last Resort, and now an annual Team Golomboski tradition.</p>
+      <p>Rock the Resort II — <strong>Sunday, April 11, 2027 at 12:00 PM</strong> at The Last Resort, Smithfield, RI. Concert for a Cure, on World Parkinson's Day.</p>
       <span class="event-badge event-badge-team" style="margin:18px 0 0">Team Golomboski Event</span>
       </div>
       <figure class="page-hero-photo">
@@ -12385,35 +12384,12 @@
 
   <section class="section">
     <div class="wrap">
-      <div class="beside">
-        <div class="prose beside-text">
+      <!-- rockflow -->
+      <div class="section-head">
         <div class="rule" aria-hidden="true"></div>
-        <h2>A Concert for a Cure</h2>
-        <p style="margin-top:14px"><strong>Rock the Resort: Concert for a Cure</strong> is Team Golomboski's benefit concert at <strong>The Last Resort</strong> — live music, good company, and a community coming together for Rhode Island families living with Parkinson's disease.</p>
-        <p>The first concert went so well that it's now an <strong>annual event</strong> — one afternoon every year when this community trades walk shoes for dancing shoes, all in support of the APDA Rhode Island Chapter.</p>
-        </div>
-        <figure class="recap-photo beside-figure">
-          <img src="assets/21guns-rock-the-resort.jpg" alt="Five-piece band 21 Guns Band RI performing on stage with electric guitars, bass, drums and vocals in front of the Rock the Resort 'Concert for a Cure' banner" width="2048" height="1366" loading="lazy" decoding="async" />
-          <figcaption>21 Guns Band RI performing at Rock the Resort 2026 — The Last Resort, Smithfield, April 26, 2026.</figcaption>
-        </figure>
-      </div>
-    </div>
-  </section>
-
-  <section class="section section-alt">
-    <div class="wrap">
-      <div class="beside beside-flip">
-        <div class="prose beside-text">
-        <div class="rule" aria-hidden="true"></div>
-        <h2>The Tradition Continues</h2>
-        <p style="margin-top:14px">Rock the Resort is now a yearly tradition — an afternoon this community can look forward to every year. It carries the same spirit as walk day: neighbors, music, and showing up for Rhode Island families living with Parkinson's.</p>
-        <p>Each year's concert supports the same mission as everything Team Golomboski does — funding the APDA RI Chapter's local programs, support services, and research toward a cure.</p>
-        <p><strong>Rock the Resort II is set for Sunday, April 11, 2027 at 12:00 PM — back at The Last Resort in Smithfield.</strong> The lineup is set &mdash; see below.</p>
-        </div>
-        <figure class="recap-photo beside-figure">
-          <img src="assets/rock-resort-crowd.jpg" alt="Concert crowd with hands raised toward the stage at Rock the Resort 2026." width="1079" height="723" loading="lazy" decoding="async" />
-          <figcaption>Hands up — the crowd at Rock the Resort 2026.</figcaption>
-        </figure>
+        <h2>Rock the Resort II</h2>
+        <p><strong>Sunday, April 11, 2027 at 12:00 PM</strong> at <strong>The Last Resort</strong> in Smithfield, RI — World Parkinson's Day. Six bands, one afternoon, benefiting APDA Rhode Island.</p>
+        <p>Our goal is <strong>$10,000</strong> — and a sold-out room. Help us fill The Last Resort for Rhode Island families who live with Parkinson's.</p>
       </div>
       <div class="rtr-logo-block">
         <img src="assets/rock-the-resort-2-logo.png" alt="Rock the Resort 2 — A Concert for a Cure — Sunday, April 11, 2027, The Last Resort, Smithfield, RI" width="1600" height="1600" loading="lazy" style="display:block;width:100%;max-width:360px;height:auto;margin:24px auto 4px" decoding="async" />
@@ -12423,7 +12399,7 @@
         <div class="rtr-ticket-widget"><givebutter-widget id="gOKZVD"></givebutter-widget></div>
         <p class="rtr-ticket-alt">Button not loading? <a href="https://givebutter.com/c/rock-the-resort-concert-for-a-cure-2" target="_blank" rel="noopener">Buy tickets on Givebutter</a></p>
       </div>
-        <p class="cal-btns" style="margin-top:20px"><a class="btn btn-green btn-lg" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Rock%20the%20Resort%20II%20%E2%80%94%20Concert%20for%20a%20Cure&amp;dates=20270411T120000/20270411T180000&amp;ctz=America/New_York&amp;details=Team%20Golomboski%27s%20annual%20Concert%20for%20a%20Cure%20benefiting%20the%20APDA%20Rhode%20Island%20Chapter.%20Event%20page%3A%20https%3A//teamgolomboski.com/%23/rock-the-resort&amp;location=The%20Last%20Resort%2C%20Smithfield%2C%20RI" target="_blank" rel="noopener">Add to Calendar</a> <a class="btn btn-outline btn-lg" href="assets/rock-the-resort-2.ics">Apple / Outlook (.ics)</a></p>
+        <p class="cal-btns" style="margin-top:20px"><a class="btn btn-green btn-lg" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Rock%20the%20Resort%20II%20%E2%80%94%20Concert%20for%20a%20Cure&dates=20270411T120000/20270411T180000&details=Team%20Golomboski%27s%20annual%20Concert%20for%20a%20Cure%20benefiting%20the%20APDA%20Rhode%20Island%20Chapter.%20Event%20page%3A%20https%3A//teamgolomboski.com/%23/rock-the-resort&location=The%20Last%20Resort%2C%20Smithfield%2C%20RI" target="_blank" rel="noopener">Add to Calendar</a> <a class="btn btn-outline btn-lg" href="assets/rock-the-resort-2.ics">Apple / Outlook (.ics)</a> <a class="btn btn-outline btn-lg" href="https://www.google.com/maps/dir/?api=1&amp;destination=The%20Last%20Resort%2C%20Smithfield%2C%20RI" target="_blank" rel="noopener">Get Directions</a></p>
         <p style="margin-top:20px"><a class="btn btn-outline btn-lg" href="https://www.apdaparkinson.org/community/rhode-island/" target="_blank" rel="noopener">Get APDA RI News</a></p>
       </div>
       <div class="rtr-lineup-block">
@@ -12447,7 +12423,39 @@
     </div>
   </section>
 
-  <section class="section" aria-label="Sponsor the next concert">
+  <section class="section section-alt">
+    <div class="wrap">
+      <div class="prose">
+        <div class="rule" aria-hidden="true"></div>
+        <h2>Why It Matters</h2>
+        <p style="margin-top:14px"><strong>Rock the Resort: Concert for a Cure</strong> is Team Golomboski's benefit concert at <strong>The Last Resort</strong> — live music, good company, and a community coming together for Rhode Island families living with Parkinson's disease.</p>
+        <p>The first concert went so well that it's now an <strong>annual event</strong> — one afternoon every year when this community trades walk shoes for dancing shoes, all in support of the APDA Rhode Island Chapter.</p>
+        <p>Each year's concert supports the same mission as everything Team Golomboski does — funding the APDA RI Chapter's local programs, support services, and research toward a cure.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="rule" aria-hidden="true"></div>
+        <h2>The Inaugural Concert — April 26, 2026</h2>
+        <p>The first Rock the Resort packed The Last Resort on <strong>April 26, 2026</strong> and raised <strong>over $6,500</strong> for APDA Rhode Island. Here is the proof — 21 Guns on stage and a crowd on its feet.</p>
+      </div>
+      <div class="beside">
+        <figure class="recap-photo beside-figure">
+          <img src="assets/21guns-rock-the-resort.jpg" alt="Five-piece band 21 Guns Band RI performing on stage with electric guitars, bass, drums and vocals in front of the Rock the Resort 'Concert for a Cure' banner" width="2048" height="1366" loading="lazy" decoding="async" />
+          <figcaption>21 Guns Band RI performing at Rock the Resort 2026 — The Last Resort, Smithfield, April 26, 2026.</figcaption>
+        </figure>
+        <figure class="recap-photo beside-figure">
+          <img src="assets/rock-resort-crowd.jpg" alt="Concert crowd with hands raised toward the stage at Rock the Resort 2026." width="1079" height="723" loading="lazy" decoding="async" />
+          <figcaption>Hands up — the crowd at Rock the Resort 2026.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
     <div class="wrap">
       <div class="section-head">
         <div class="rule" aria-hidden="true"></div>
@@ -12473,15 +12481,33 @@
           <p class="sponsor-card-note">Next concert: Sunday, April 11, 2027 at 12:00 PM.</p>
         </aside>
       </div>
+      <div style="margin-top:48px">
+      <div class="section-head">
+        <div class="rule" aria-hidden="true"></div>
+        <h2>Thank You to Our 2026 Sponsors</h2>
+        <p>The first Rock the Resort — Concert for a Cure was made possible by these local businesses and supporters. Thank you for standing with Rhode Island families living with Parkinson's.</p>
+      </div>
+      <div class="sponsor-grid">
+        <div class="sponsor-tile sponsor-tile-tiered"><span class="sponsor-tier">Venue Sponsor</span><a class="sponsor-link" href="https://www.thelastresortri.com/" target="_blank" rel="noopener">The Last Resort</a></div>
+        <div class="sponsor-tile sponsor-tile-tiered"><span class="sponsor-tier">Backstage VIP</span><a class="sponsor-link" href="https://oakleyhomeaccess.com" target="_blank" rel="noopener">Oakley Home Access</a></div>
+        <div class="sponsor-tile sponsor-tile-tiered"><span class="sponsor-tier">Backstage VIP</span><a class="sponsor-link" href="https://heavymetalmuscleco.com" target="_blank" rel="noopener">The Heavy Metal Muscle Co.</a></div>
+        <div class="sponsor-tile sponsor-tile-tiered"><span class="sponsor-tier">The Opening Act</span>Anthony Golomboski of RE/MAX 1st Choice</div>
+        <div class="sponsor-tile sponsor-tile-tiered"><span class="sponsor-tier">The Opening Act</span><a class="sponsor-link" href="https://www.themusiccomplexri.com/" target="_blank" rel="noopener">The Music Complex RI</a></div>
+        <div class="sponsor-tile sponsor-tile-tiered"><span class="sponsor-tier">Superfan</span><a class="sponsor-link" href="https://hurdermillwork.com/" target="_blank" rel="noopener">Hurder Millwork Corporation</a></div>
+        <div class="sponsor-tile sponsor-tile-tiered"><span class="sponsor-tier">Superfan</span><a class="sponsor-link" href="https://joesnsonsservice.com/" target="_blank" rel="noopener">Joe &amp; Son&rsquo;s Auto Service</a></div>
+        <div class="sponsor-tile sponsor-tile-tiered"><span class="sponsor-tier">Superfan</span><a class="sponsor-link" href="https://www.stacysmithstudios.com/" target="_blank" rel="noopener">Stacy Smith Studios Photography</a></div>
+        <div class="sponsor-tile sponsor-tile-tiered"><span class="sponsor-tier">Superfan</span><a class="sponsor-link" href="https://www.martonegroup.com/agents/338535-Paul-Harrison/" target="_blank" rel="noopener">Paul Harrison Realtor</a> (In Memory of George Young)</div>
+      </div>
+      </div>
     </div>
   </section>
 
-  <section class="section section-alt">
+  <section class="section">
     <div class="wrap">
-      <div class="section-head">
+      <div class="prose">
         <div class="rule" aria-hidden="true"></div>
-        <h2>The Inaugural Concert — April 26, 2026</h2>
-        <p>The first-ever Rock the Resort took place on <strong>April 26, 2026</strong> at The Last Resort — a night of live music in support of the Parkinson's community.</p>
+        <h2>The Tradition Continues</h2>
+        <p style="margin-top:14px">Rock the Resort is now a yearly tradition — an afternoon this community can look forward to every year. It carries the same spirit as walk day: neighbors, music, and showing up for Rhode Island families living with Parkinson's.</p>
       </div>
       <div class="event-list">
         <article class="event-card">
@@ -12576,11 +12602,7 @@
           <li><a href="#/galleries#gallery-rock-the-resort-2026">Photo Galleries</a><span class="learn-more-why">See the night in pictures — the full Rock the Resort 2026 album.</span></li>
         </ul>
       </aside>
-    </div>
-  </section>
-
-  <section class="section" aria-label="Official Spotify Playlist">
-    <div class="wrap">
+      <div style="margin-top:48px">
       <article class="spotify-card">
         <div class="spotify-icon" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12s5.37 12 12 12 12-5.37 12-12S18.63 0 12 0zm5.52 17.34a.75.75 0 0 1-1.03.25c-2.82-1.72-6.37-2.11-10.55-1.16a.75.75 0 1 1-.33-1.46c4.57-1.04 8.48-.6 11.66 1.34.35.21.46.68.25 1.03zm1.47-3.27a.94.94 0 0 1-1.29.31c-3.23-1.98-8.15-2.56-11.97-1.41a.94.94 0 0 1-.54-1.8c4.37-1.32 9.8-.67 13.49 1.61.43.27.57.86.31 1.29zm.13-3.41C15.28 8.36 8.8 8.26 5.16 9.35a1.13 1.13 0 1 1-.65-2.16c4.18-1.26 11.24-1.13 15.94 1.67a1.13 1.13 0 0 1-1.16 1.94z"/></svg>
@@ -12592,26 +12614,6 @@
           <a class="btn btn-spotify" href="https://open.spotify.com/playlist/3hizfTbhLeLEOgd8L1SuKl" target="_blank" rel="noopener">Listen on Spotify</a>
         </div>
       </article>
-    </div>
-  </section>
-
-  <section class="section section-alt" aria-label="Thank you to our 2026 sponsors">
-    <div class="wrap">
-      <div class="section-head">
-        <div class="rule" aria-hidden="true"></div>
-        <h2>Thank You to Our 2026 Sponsors</h2>
-        <p>The first Rock the Resort — Concert for a Cure was made possible by these local businesses and supporters. Thank you for standing with Rhode Island families living with Parkinson's.</p>
-      </div>
-      <div class="sponsor-grid">
-        <div class="sponsor-tile sponsor-tile-tiered"><span class="sponsor-tier">Venue Sponsor</span><a class="sponsor-link" href="https://www.thelastresortri.com/" target="_blank" rel="noopener">The Last Resort</a></div>
-        <div class="sponsor-tile sponsor-tile-tiered"><span class="sponsor-tier">Backstage VIP</span><a class="sponsor-link" href="https://oakleyhomeaccess.com" target="_blank" rel="noopener">Oakley Home Access</a></div>
-        <div class="sponsor-tile sponsor-tile-tiered"><span class="sponsor-tier">Backstage VIP</span><a class="sponsor-link" href="https://heavymetalmuscleco.com" target="_blank" rel="noopener">The Heavy Metal Muscle Co.</a></div>
-        <div class="sponsor-tile sponsor-tile-tiered"><span class="sponsor-tier">The Opening Act</span>Anthony Golomboski of RE/MAX 1st Choice</div>
-        <div class="sponsor-tile sponsor-tile-tiered"><span class="sponsor-tier">The Opening Act</span><a class="sponsor-link" href="https://www.themusiccomplexri.com/" target="_blank" rel="noopener">The Music Complex RI</a></div>
-        <div class="sponsor-tile sponsor-tile-tiered"><span class="sponsor-tier">Superfan</span><a class="sponsor-link" href="https://hurdermillwork.com/" target="_blank" rel="noopener">Hurder Millwork Corporation</a></div>
-        <div class="sponsor-tile sponsor-tile-tiered"><span class="sponsor-tier">Superfan</span><a class="sponsor-link" href="https://joesnsonsservice.com/" target="_blank" rel="noopener">Joe &amp; Son&rsquo;s Auto Service</a></div>
-        <div class="sponsor-tile sponsor-tile-tiered"><span class="sponsor-tier">Superfan</span><a class="sponsor-link" href="https://www.stacysmithstudios.com/" target="_blank" rel="noopener">Stacy Smith Studios Photography</a></div>
-        <div class="sponsor-tile sponsor-tile-tiered"><span class="sponsor-tier">Superfan</span><a class="sponsor-link" href="https://www.martonegroup.com/agents/338535-Paul-Harrison/" target="_blank" rel="noopener">Paul Harrison Realtor</a> (In Memory of George Young)</div>
       </div>
     </div>
   </section>
@@ -12625,7 +12627,7 @@
       <div class="page-hero-text">
       <div class="crumb"><a href="#/">Inicio</a> · Rock the Resort</div>
       <h1>Rock the Resort</h1>
-      <p>Concert for a Cure — una tarde de música en vivo en The Last Resort, y ahora una tradición anual de Team Golomboski.</p>
+      <p>Rock the Resort II — <strong>domingo 11 de abril de 2027 a las 12:00 PM</strong> en The Last Resort, Smithfield, RI. Concert for a Cure, en el Día Mundial del Parkinson.</p>
       <span class="event-badge event-badge-team" style="margin:18px 0 0">Evento de Team Golomboski</span>
       </div>
       <figure class="page-hero-photo">
@@ -12636,35 +12638,12 @@
 
   <section class="section">
     <div class="wrap">
-      <div class="beside">
-        <div class="prose beside-text">
+      <!-- rockflow -->
+      <div class="section-head">
         <div class="rule" aria-hidden="true"></div>
-        <h2>Un Concert for a Cure</h2>
-        <p style="margin-top:14px"><strong>Rock the Resort: Concert for a Cure</strong> es el concierto benéfico de Team Golomboski en <strong>The Last Resort</strong> — música en vivo, buena compañía y una comunidad que se une por las familias de Rhode Island que viven con la enfermedad de Parkinson.</p>
-        <p>El primer concierto salió tan bien que ahora es un <strong>evento anual</strong> — una tarde cada año en la que esta comunidad cambia los zapatos de caminar por los de bailar, todo en apoyo al capítulo APDA Rhode Island.</p>
-        </div>
-        <figure class="recap-photo beside-figure">
-          <img src="assets/21guns-rock-the-resort.jpg" alt="La banda de cinco integrantes 21 Guns Band RI actuando en el escenario con guitarras eléctricas, bajo, batería y voz frente al cartel de Rock the Resort «Concert for a Cure»" width="2048" height="1366" loading="lazy" decoding="async" />
-          <figcaption>21 Guns Band RI actuando en Rock the Resort 2026 — The Last Resort, Smithfield, 26 de abril de 2026.</figcaption>
-        </figure>
-      </div>
-    </div>
-  </section>
-
-  <section class="section section-alt">
-    <div class="wrap">
-      <div class="beside beside-flip">
-        <div class="prose beside-text">
-        <div class="rule" aria-hidden="true"></div>
-        <h2>La tradición continúa</h2>
-        <p style="margin-top:14px">Rock the Resort es ahora una tradición anual — una tarde que esta comunidad puede esperar cada año. Lleva el mismo espíritu del día de la caminata: vecinos, música y estar presente para las familias de Rhode Island que viven con Parkinson.</p>
-        <p>El concierto de cada año apoya la misma misión que todo lo que hace Team Golomboski — financiar los programas locales, los servicios de apoyo y la investigación hacia una cura del capítulo APDA RI.</p>
-        <p><strong>Rock the Resort II está fijado para el domingo 11 de abril de 2027 a las 12:00 PM — de vuelta en The Last Resort en Smithfield.</strong> El cartel ya está confirmado &mdash; véalo abajo.</p>
-        </div>
-        <figure class="recap-photo beside-figure">
-          <img src="assets/rock-resort-crowd.jpg" alt="Multitud del concierto con las manos en alto hacia el escenario en Rock the Resort 2026." width="1079" height="723" loading="lazy" decoding="async" />
-          <figcaption>Manos arriba — el público en Rock the Resort 2026.</figcaption>
-        </figure>
+        <h2>Rock the Resort II</h2>
+        <p><strong>Domingo 11 de abril de 2027 a las 12:00 PM</strong> en <strong>The Last Resort</strong>, Smithfield, RI — el Día Mundial del Parkinson. Seis bandas, una tarde, a beneficio de APDA Rhode Island.</p>
+        <p>Nuestra meta es <strong>$10,000</strong> — y llenar la sala. Ayúdenos a llenar The Last Resort por las familias de Rhode Island que viven con Parkinson.</p>
       </div>
       <div class="rtr-logo-block">
         <img src="assets/rock-the-resort-2-logo.png" alt="Rock the Resort 2 — A Concert for a Cure — domingo 11 de abril de 2027, The Last Resort, Smithfield, RI" width="1600" height="1600" loading="lazy" style="display:block;width:100%;max-width:360px;height:auto;margin:24px auto 4px" decoding="async" />
@@ -12674,7 +12653,7 @@
         <div class="rtr-ticket-widget"><givebutter-widget id="gOKZVD"></givebutter-widget></div>
         <p class="rtr-ticket-alt">¿No carga el botón? <a href="https://givebutter.com/c/rock-the-resort-concert-for-a-cure-2" target="_blank" rel="noopener">Compra entradas en Givebutter</a></p>
       </div>
-        <p class="cal-btns" style="margin-top:20px"><a class="btn btn-green btn-lg" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Rock%20the%20Resort%20II%20%E2%80%94%20Concert%20for%20a%20Cure&amp;dates=20270411T120000/20270411T180000&amp;ctz=America/New_York&amp;details=Team%20Golomboski%27s%20annual%20Concert%20for%20a%20Cure%20benefiting%20the%20APDA%20Rhode%20Island%20Chapter.%20Event%20page%3A%20https%3A//teamgolomboski.com/%23/rock-the-resort&amp;location=The%20Last%20Resort%2C%20Smithfield%2C%20RI" target="_blank" rel="noopener">Agregar al calendario</a> <a class="btn btn-outline btn-lg" href="assets/rock-the-resort-2.ics">Apple / Outlook (.ics)</a></p>
+        <p class="cal-btns" style="margin-top:20px"><a class="btn btn-green btn-lg" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Rock%20the%20Resort%20II%20%E2%80%94%20Concert%20for%20a%20Cure&amp;dates=20270411T120000/20270411T180000&amp;ctz=America/New_York&amp;details=Team%20Golomboski%27s%20annual%20Concert%20for%20a%20Cure%20benefiting%20the%20APDA%20Rhode%20Island%20Chapter.%20Event%20page%3A%20https%3A//teamgolomboski.com/%23/rock-the-resort&amp;location=The%20Last%20Resort%2C%20Smithfield%2C%20RI" target="_blank" rel="noopener">Agregar al calendario</a> <a class="btn btn-outline btn-lg" href="assets/rock-the-resort-2.ics">Apple / Outlook (.ics)</a> <a class="btn btn-outline btn-lg" href="https://www.google.com/maps/dir/?api=1&amp;destination=The%20Last%20Resort%2C%20Smithfield%2C%20RI" target="_blank" rel="noopener">Cómo llegar</a></p>
         <p style="margin-top:20px"><a class="btn btn-outline btn-lg" href="https://www.apdaparkinson.org/community/rhode-island/" target="_blank" rel="noopener">Recibir noticias de APDA RI</a></p>
       </div>
       <div class="rtr-lineup-block">
@@ -12698,7 +12677,39 @@
     </div>
   </section>
 
-  <section class="section" aria-label="Patrocine el próximo concierto">
+  <section class="section section-alt">
+    <div class="wrap">
+      <div class="prose">
+        <div class="rule" aria-hidden="true"></div>
+        <h2>Por qué importa</h2>
+        <p style="margin-top:14px"><strong>Rock the Resort: Concert for a Cure</strong> es el concierto benéfico de Team Golomboski en <strong>The Last Resort</strong> — música en vivo, buena compañía y una comunidad que se une por las familias de Rhode Island que viven con la enfermedad de Parkinson.</p>
+        <p>El primer concierto salió tan bien que ahora es un <strong>evento anual</strong> — una tarde cada año en la que esta comunidad cambia los zapatos de caminar por los de bailar, todo en apoyo al capítulo APDA Rhode Island.</p>
+        <p>El concierto de cada año apoya la misma misión que todo lo que hace Team Golomboski — financiar los programas locales, los servicios de apoyo y la investigación hacia una cura del capítulo APDA RI.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="rule" aria-hidden="true"></div>
+        <h2>El concierto inaugural — 26 de abril de 2026</h2>
+        <p>El primer Rock the Resort llenó The Last Resort el <strong>26 de abril de 2026</strong> y recaudó <strong>más de $6,500</strong> para APDA Rhode Island. Aquí está la prueba: 21 Guns en el escenario y un público de pie.</p>
+      </div>
+      <div class="beside">
+        <figure class="recap-photo beside-figure">
+          <img src="assets/21guns-rock-the-resort.jpg" alt="La banda de cinco integrantes 21 Guns Band RI actuando en el escenario con guitarras eléctricas, bajo, batería y voz frente al cartel de Rock the Resort «Concert for a Cure»" width="2048" height="1366" loading="lazy" decoding="async" />
+          <figcaption>21 Guns Band RI actuando en Rock the Resort 2026 — The Last Resort, Smithfield, 26 de abril de 2026.</figcaption>
+        </figure>
+        <figure class="recap-photo beside-figure">
+          <img src="assets/rock-resort-crowd.jpg" alt="Multitud del concierto con las manos en alto hacia el escenario en Rock the Resort 2026." width="1079" height="723" loading="lazy" decoding="async" />
+          <figcaption>Manos arriba — el público en Rock the Resort 2026.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
     <div class="wrap">
       <div class="section-head">
         <div class="rule" aria-hidden="true"></div>
@@ -12724,15 +12735,33 @@
           <p class="sponsor-card-note">Próximo concierto: domingo 11 de abril de 2027 a las 12:00 PM.</p>
         </aside>
       </div>
+      <div style="margin-top:48px">
+      <div class="section-head">
+        <div class="rule" aria-hidden="true"></div>
+        <h2>Gracias a nuestros patrocinadores de 2026</h2>
+        <p>El primer Rock the Resort — Concert for a Cure fue posible gracias a estos negocios locales y seguidores. Gracias por apoyar a las familias de Rhode Island que viven con Parkinson.</p>
+      </div>
+      <div class="sponsor-grid">
+        <div class="sponsor-tile sponsor-tile-tiered"><span class="sponsor-tier">Patrocinador del lugar</span><a class="sponsor-link" href="https://www.thelastresortri.com/" target="_blank" rel="noopener">The Last Resort</a></div>
+        <div class="sponsor-tile sponsor-tile-tiered"><span class="sponsor-tier">VIP tras bastidores</span><a class="sponsor-link" href="https://oakleyhomeaccess.com" target="_blank" rel="noopener">Oakley Home Access</a></div>
+        <div class="sponsor-tile sponsor-tile-tiered"><span class="sponsor-tier">VIP tras bastidores</span><a class="sponsor-link" href="https://heavymetalmuscleco.com" target="_blank" rel="noopener">The Heavy Metal Muscle Co.</a></div>
+        <div class="sponsor-tile sponsor-tile-tiered"><span class="sponsor-tier">Acto de apertura</span>Anthony Golomboski of RE/MAX 1st Choice</div>
+        <div class="sponsor-tile sponsor-tile-tiered"><span class="sponsor-tier">Acto de apertura</span><a class="sponsor-link" href="https://www.themusiccomplexri.com/" target="_blank" rel="noopener">The Music Complex RI</a></div>
+        <div class="sponsor-tile sponsor-tile-tiered"><span class="sponsor-tier">Superfan</span><a class="sponsor-link" href="https://hurdermillwork.com/" target="_blank" rel="noopener">Hurder Millwork Corporation</a></div>
+        <div class="sponsor-tile sponsor-tile-tiered"><span class="sponsor-tier">Superfan</span><a class="sponsor-link" href="https://joesnsonsservice.com/" target="_blank" rel="noopener">Joe &amp; Son&rsquo;s Auto Service</a></div>
+        <div class="sponsor-tile sponsor-tile-tiered"><span class="sponsor-tier">Superfan</span><a class="sponsor-link" href="https://www.stacysmithstudios.com/" target="_blank" rel="noopener">Stacy Smith Studios Photography</a></div>
+        <div class="sponsor-tile sponsor-tile-tiered"><span class="sponsor-tier">Superfan</span><a class="sponsor-link" href="https://www.martonegroup.com/agents/338535-Paul-Harrison/" target="_blank" rel="noopener">Paul Harrison Realtor</a> (En memoria de George Young)</div>
+      </div>
+      </div>
     </div>
   </section>
 
-  <section class="section section-alt">
+  <section class="section">
     <div class="wrap">
-      <div class="section-head">
+      <div class="prose">
         <div class="rule" aria-hidden="true"></div>
-        <h2>El concierto inaugural — 26 de abril de 2026</h2>
-        <p>El primer Rock the Resort tuvo lugar el <strong>26 de abril de 2026</strong> en The Last Resort — una noche de música en vivo en apoyo a la comunidad del Parkinson.</p>
+        <h2>La tradición continúa</h2>
+        <p style="margin-top:14px">Rock the Resort es ahora una tradición anual — una tarde que esta comunidad puede esperar cada año. Lleva el mismo espíritu del día de la caminata: vecinos, música y estar presente para las familias de Rhode Island que viven con Parkinson.</p>
       </div>
       <div class="event-list">
         <article class="event-card">
@@ -12827,11 +12856,7 @@
           <li><a href="#/galleries#gallery-rock-the-resort-2026">Galerías de fotos</a><span class="learn-more-why">Vea la noche en imágenes — el álbum completo de Rock the Resort 2026.</span></li>
         </ul>
       </aside>
-    </div>
-  </section>
-
-  <section class="section" aria-label="Lista oficial de Spotify">
-    <div class="wrap">
+      <div style="margin-top:48px">
       <article class="spotify-card">
         <div class="spotify-icon" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12s5.37 12 12 12 12-5.37 12-12S18.63 0 12 0zm5.52 17.34a.75.75 0 0 1-1.03.25c-2.82-1.72-6.37-2.11-10.55-1.16a.75.75 0 1 1-.33-1.46c4.57-1.04 8.48-.6 11.66 1.34.35.21.46.68.25 1.03zm1.47-3.27a.94.94 0 0 1-1.29.31c-3.23-1.98-8.15-2.56-11.97-1.41a.94.94 0 0 1-.54-1.8c4.37-1.32 9.8-.67 13.49 1.61.43.27.57.86.31 1.29zm.13-3.41C15.28 8.36 8.8 8.26 5.16 9.35a1.13 1.13 0 1 1-.65-2.16c4.18-1.26 11.24-1.13 15.94 1.67a1.13 1.13 0 0 1-1.16 1.94z"/></svg>
@@ -12843,26 +12868,6 @@
           <a class="btn btn-spotify" href="https://open.spotify.com/playlist/3hizfTbhLeLEOgd8L1SuKl" target="_blank" rel="noopener">Escuchar en Spotify</a>
         </div>
       </article>
-    </div>
-  </section>
-
-  <section class="section section-alt" aria-label="Gracias a nuestros patrocinadores de 2026">
-    <div class="wrap">
-      <div class="section-head">
-        <div class="rule" aria-hidden="true"></div>
-        <h2>Gracias a nuestros patrocinadores de 2026</h2>
-        <p>El primer Rock the Resort — Concert for a Cure fue posible gracias a estos negocios locales y seguidores. Gracias por apoyar a las familias de Rhode Island que viven con Parkinson.</p>
-      </div>
-      <div class="sponsor-grid">
-        <div class="sponsor-tile sponsor-tile-tiered"><span class="sponsor-tier">Patrocinador del lugar</span><a class="sponsor-link" href="https://www.thelastresortri.com/" target="_blank" rel="noopener">The Last Resort</a></div>
-        <div class="sponsor-tile sponsor-tile-tiered"><span class="sponsor-tier">VIP tras bastidores</span><a class="sponsor-link" href="https://oakleyhomeaccess.com" target="_blank" rel="noopener">Oakley Home Access</a></div>
-        <div class="sponsor-tile sponsor-tile-tiered"><span class="sponsor-tier">VIP tras bastidores</span><a class="sponsor-link" href="https://heavymetalmuscleco.com" target="_blank" rel="noopener">The Heavy Metal Muscle Co.</a></div>
-        <div class="sponsor-tile sponsor-tile-tiered"><span class="sponsor-tier">Acto de apertura</span>Anthony Golomboski of RE/MAX 1st Choice</div>
-        <div class="sponsor-tile sponsor-tile-tiered"><span class="sponsor-tier">Acto de apertura</span><a class="sponsor-link" href="https://www.themusiccomplexri.com/" target="_blank" rel="noopener">The Music Complex RI</a></div>
-        <div class="sponsor-tile sponsor-tile-tiered"><span class="sponsor-tier">Superfan</span><a class="sponsor-link" href="https://hurdermillwork.com/" target="_blank" rel="noopener">Hurder Millwork Corporation</a></div>
-        <div class="sponsor-tile sponsor-tile-tiered"><span class="sponsor-tier">Superfan</span><a class="sponsor-link" href="https://joesnsonsservice.com/" target="_blank" rel="noopener">Joe &amp; Son&rsquo;s Auto Service</a></div>
-        <div class="sponsor-tile sponsor-tile-tiered"><span class="sponsor-tier">Superfan</span><a class="sponsor-link" href="https://www.stacysmithstudios.com/" target="_blank" rel="noopener">Stacy Smith Studios Photography</a></div>
-        <div class="sponsor-tile sponsor-tile-tiered"><span class="sponsor-tier">Superfan</span><a class="sponsor-link" href="https://www.martonegroup.com/agents/338535-Paul-Harrison/" target="_blank" rel="noopener">Paul Harrison Realtor</a> (En memoria de George Young)</div>
       </div>
     </div>
   </section>
@@ -12876,7 +12881,7 @@
       <div class="page-hero-text">
       <div class="crumb"><a href="#/">Strona główna</a> · Rock the Resort</div>
       <h1>Rock the Resort</h1>
-      <p>Concert for a Cure — popołudnie z muzyką na żywo w The Last Resort, a teraz coroczna tradycja Team Golomboski.</p>
+      <p>Rock the Resort II — <strong>niedziela, 11 kwietnia 2027 o 12:00</strong> w The Last Resort, Smithfield, RI. Concert for a Cure, w Światowy Dzień Choroby Parkinsona.</p>
       <span class="event-badge event-badge-team" style="margin:18px 0 0">Wydarzenie Team Golomboski</span>
       </div>
       <figure class="page-hero-photo">
@@ -12887,35 +12892,12 @@
 
   <section class="section">
     <div class="wrap">
-      <div class="beside">
-        <div class="prose beside-text">
+      <!-- rockflow -->
+      <div class="section-head">
         <div class="rule" aria-hidden="true"></div>
-        <h2>Concert for a Cure</h2>
-        <p style="margin-top:14px"><strong>Rock the Resort: Concert for a Cure</strong> to koncert charytatywny Team Golomboski w <strong>The Last Resort</strong> — muzyka na żywo, dobre towarzystwo i społeczność jednocząca się dla rodzin z Rhode Island żyjących z chorobą Parkinsona.</p>
-        <p>Pierwszy koncert poszedł tak dobrze, że jest teraz <strong>corocznym wydarzeniem</strong> — jedno popołudnie w roku, gdy ta społeczność zamienia buty marszowe na buty do tańca, wszystko na rzecz oddziału APDA Rhode Island.</p>
-        </div>
-        <figure class="recap-photo beside-figure">
-          <img src="assets/21guns-rock-the-resort.jpg" alt="Pięcioosobowy zespół 21 Guns Band RI występujący na scenie z gitarami elektrycznymi, basem, perkusją i wokalem przed banerem Rock the Resort „Concert for a Cure”" width="2048" height="1366" loading="lazy" decoding="async" />
-          <figcaption>21 Guns Band RI występuje na Rock the Resort 2026 — The Last Resort, Smithfield, 26 kwietnia 2026.</figcaption>
-        </figure>
-      </div>
-    </div>
-  </section>
-
-  <section class="section section-alt">
-    <div class="wrap">
-      <div class="beside beside-flip">
-        <div class="prose beside-text">
-        <div class="rule" aria-hidden="true"></div>
-        <h2>Tradycja trwa</h2>
-        <p style="margin-top:14px">Rock the Resort jest teraz coroczną tradycją — popołudniem, na które ta społeczność może czekać każdego roku. Niesie tego samego ducha co dzień marszu: sąsiedzi, muzyka i obecność dla rodzin z Rhode Island żyjących z chorobą Parkinsona.</p>
-        <p>Każdy doroczny koncert wspiera tę samą misję co wszystko, co robi Team Golomboski — finansowanie lokalnych programów oddziału APDA RI, usług wsparcia i badań na rzecz leku.</p>
-        <p><strong>Rock the Resort II odbędzie się w niedzielę, 11 kwietnia 2027 o 12:00 — ponownie w The Last Resort w Smithfield.</strong> Skład jest już potwierdzony &mdash; zobacz poniżej.</p>
-        </div>
-        <figure class="recap-photo beside-figure">
-          <img src="assets/rock-resort-crowd.jpg" alt="Tłum koncertowy z rękami uniesionymi w stronę sceny na Rock the Resort 2026." width="1079" height="723" loading="lazy" decoding="async" />
-          <figcaption>Ręce w górze — tłum na Rock the Resort 2026.</figcaption>
-        </figure>
+        <h2>Rock the Resort II</h2>
+        <p><strong>Niedziela, 11 kwietnia 2027 o 12:00</strong> w <strong>The Last Resort</strong> w Smithfield, RI — Światowy Dzień Choroby Parkinsona. Sześć zespołów, jedno popołudnie, na rzecz APDA Rhode Island.</p>
+        <p>Nasz cel to <strong>$10,000</strong> — i pełna sala. Pomóż nam wypełnić The Last Resort dla rodzin z Rhode Island, które żyją z chorobą Parkinsona.</p>
       </div>
       <div class="rtr-logo-block">
         <img src="assets/rock-the-resort-2-logo.png" alt="Rock the Resort 2 — A Concert for a Cure — Sunday, April 11, 2027, The Last Resort, Smithfield, RI" width="1600" height="1600" loading="lazy" style="display:block;width:100%;max-width:360px;height:auto;margin:24px auto 4px" decoding="async" />
@@ -12925,7 +12907,7 @@
         <div class="rtr-ticket-widget"><givebutter-widget id="gOKZVD"></givebutter-widget></div>
         <p class="rtr-ticket-alt">Przycisk się nie ładuje? <a href="https://givebutter.com/c/rock-the-resort-concert-for-a-cure-2" target="_blank" rel="noopener">Kup bilety na Givebutter</a></p>
       </div>
-        <p class="cal-btns" style="margin-top:20px"><a class="btn btn-green btn-lg" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Rock%20the%20Resort%20II%20%E2%80%94%20Concert%20for%20a%20Cure&amp;dates=20270411T120000/20270411T180000&amp;ctz=America/New_York&amp;details=Team%20Golomboski%27s%20annual%20Concert%20for%20a%20Cure%20benefiting%20the%20APDA%20Rhode%20Island%20Chapter.%20Event%20page%3A%20https%3A//teamgolomboski.com/%23/rock-the-resort&amp;location=The%20Last%20Resort%2C%20Smithfield%2C%20RI" target="_blank" rel="noopener">Dodaj do kalendarza</a> <a class="btn btn-outline btn-lg" href="assets/rock-the-resort-2.ics">Apple / Outlook (.ics)</a></p>
+        <p class="cal-btns" style="margin-top:20px"><a class="btn btn-green btn-lg" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Rock%20the%20Resort%20II%20%E2%80%94%20Concert%20for%20a%20Cure&amp;dates=20270411T120000/20270411T180000&amp;ctz=America/New_York&amp;details=Team%20Golomboski%27s%20annual%20Concert%20for%20a%20Cure%20benefiting%20the%20APDA%20Rhode%20Island%20Chapter.%20Event%20page%3A%20https%3A//teamgolomboski.com/%23/rock-the-resort&amp;location=The%20Last%20Resort%2C%20Smithfield%2C%20RI" target="_blank" rel="noopener">Dodaj do kalendarza</a> <a class="btn btn-outline btn-lg" href="assets/rock-the-resort-2.ics">Apple / Outlook (.ics)</a> <a class="btn btn-outline btn-lg" href="https://www.google.com/maps/dir/?api=1&amp;destination=The%20Last%20Resort%2C%20Smithfield%2C%20RI" target="_blank" rel="noopener">Wskazówki dojazdu</a></p>
         <p style="margin-top:20px"><a class="btn btn-outline btn-lg" href="https://www.apdaparkinson.org/community/rhode-island/" target="_blank" rel="noopener">Otrzymuj wiadomości APDA RI</a></p>
       </div>
       <div class="rtr-lineup-block">
@@ -12949,7 +12931,39 @@
     </div>
   </section>
 
-  <section class="section" aria-label="Sponsoruj następny koncert">
+  <section class="section section-alt">
+    <div class="wrap">
+      <div class="prose">
+        <div class="rule" aria-hidden="true"></div>
+        <h2>Dlaczego to ważne</h2>
+        <p style="margin-top:14px"><strong>Rock the Resort: Concert for a Cure</strong> to koncert charytatywny Team Golomboski w <strong>The Last Resort</strong> — muzyka na żywo, dobre towarzystwo i społeczność jednocząca się dla rodzin z Rhode Island żyjących z chorobą Parkinsona.</p>
+        <p>Pierwszy koncert poszedł tak dobrze, że jest teraz <strong>corocznym wydarzeniem</strong> — jedno popołudnie w roku, gdy ta społeczność zamienia buty marszowe na buty do tańca, wszystko na rzecz oddziału APDA Rhode Island.</p>
+        <p>Każdy doroczny koncert wspiera tę samą misję co wszystko, co robi Team Golomboski — finansowanie lokalnych programów oddziału APDA RI, usług wsparcia i badań na rzecz leku.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="rule" aria-hidden="true"></div>
+        <h2>Inauguracyjny koncert — 26 kwietnia 2026</h2>
+        <p>Pierwszy Rock the Resort wypełnił The Last Resort <strong>26 kwietnia 2026</strong> i zebrał <strong>ponad $6,500</strong> na rzecz APDA Rhode Island. Oto dowód: 21 Guns na scenie i publiczność na nogach.</p>
+      </div>
+      <div class="beside">
+        <figure class="recap-photo beside-figure">
+          <img src="assets/21guns-rock-the-resort.jpg" alt="Pięcioosobowy zespół 21 Guns Band RI występujący na scenie z gitarami elektrycznymi, basem, perkusją i wokalem przed banerem Rock the Resort „Concert for a Cure”" width="2048" height="1366" loading="lazy" decoding="async" />
+          <figcaption>21 Guns Band RI występuje na Rock the Resort 2026 — The Last Resort, Smithfield, 26 kwietnia 2026.</figcaption>
+        </figure>
+        <figure class="recap-photo beside-figure">
+          <img src="assets/rock-resort-crowd.jpg" alt="Tłum koncertowy z rękami uniesionymi w stronę sceny na Rock the Resort 2026." width="1079" height="723" loading="lazy" decoding="async" />
+          <figcaption>Ręce w górze — tłum na Rock the Resort 2026.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
     <div class="wrap">
       <div class="section-head">
         <div class="rule" aria-hidden="true"></div>
@@ -12975,15 +12989,33 @@
           <p class="sponsor-card-note">Następny koncert: niedziela, 11 kwietnia 2027 o 12:00.</p>
         </aside>
       </div>
+      <div style="margin-top:48px">
+      <div class="section-head">
+        <div class="rule" aria-hidden="true"></div>
+        <h2>Dziękujemy naszym sponsorom 2026</h2>
+        <p>Pierwszy Rock the Resort — Concert for a Cure był możliwy dzięki tym lokalnym firmom i zwolennikom. Dziękujemy za stanie przy rodzinach z Rhode Island żyjących z chorobą Parkinsona.</p>
+      </div>
+      <div class="sponsor-grid">
+        <div class="sponsor-tile sponsor-tile-tiered"><span class="sponsor-tier">Sponsor miejsca</span><a class="sponsor-link" href="https://www.thelastresortri.com/" target="_blank" rel="noopener">The Last Resort</a></div>
+        <div class="sponsor-tile sponsor-tile-tiered"><span class="sponsor-tier">VIP za kulisami</span><a class="sponsor-link" href="https://oakleyhomeaccess.com" target="_blank" rel="noopener">Oakley Home Access</a></div>
+        <div class="sponsor-tile sponsor-tile-tiered"><span class="sponsor-tier">VIP za kulisami</span><a class="sponsor-link" href="https://heavymetalmuscleco.com" target="_blank" rel="noopener">The Heavy Metal Muscle Co.</a></div>
+        <div class="sponsor-tile sponsor-tile-tiered"><span class="sponsor-tier">Akt otwarcia</span>Anthony Golomboski of RE/MAX 1st Choice</div>
+        <div class="sponsor-tile sponsor-tile-tiered"><span class="sponsor-tier">Akt otwarcia</span><a class="sponsor-link" href="https://www.themusiccomplexri.com/" target="_blank" rel="noopener">The Music Complex RI</a></div>
+        <div class="sponsor-tile sponsor-tile-tiered"><span class="sponsor-tier">Superfan</span><a class="sponsor-link" href="https://hurdermillwork.com/" target="_blank" rel="noopener">Hurder Millwork Corporation</a></div>
+        <div class="sponsor-tile sponsor-tile-tiered"><span class="sponsor-tier">Superfan</span><a class="sponsor-link" href="https://joesnsonsservice.com/" target="_blank" rel="noopener">Joe &amp; Son&rsquo;s Auto Service</a></div>
+        <div class="sponsor-tile sponsor-tile-tiered"><span class="sponsor-tier">Superfan</span><a class="sponsor-link" href="https://www.stacysmithstudios.com/" target="_blank" rel="noopener">Stacy Smith Studios Photography</a></div>
+        <div class="sponsor-tile sponsor-tile-tiered"><span class="sponsor-tier">Superfan</span><a class="sponsor-link" href="https://www.martonegroup.com/agents/338535-Paul-Harrison/" target="_blank" rel="noopener">Paul Harrison Realtor</a> (Ku pamięci George'a Younga)</div>
+      </div>
+      </div>
     </div>
   </section>
 
-  <section class="section section-alt">
+  <section class="section">
     <div class="wrap">
-      <div class="section-head">
+      <div class="prose">
         <div class="rule" aria-hidden="true"></div>
-        <h2>Inauguracyjny koncert — 26 kwietnia 2026</h2>
-        <p>Pierwszy w historii Rock the Resort odbył się <strong>26 kwietnia 2026</strong> w The Last Resort — wieczór muzyki na żywo wspierający społeczność osób z chorobą Parkinsona.</p>
+        <h2>Tradycja trwa</h2>
+        <p style="margin-top:14px">Rock the Resort jest teraz coroczną tradycją — popołudniem, na które ta społeczność może czekać każdego roku. Niesie tego samego ducha co dzień marszu: sąsiedzi, muzyka i obecność dla rodzin z Rhode Island żyjących z chorobą Parkinsona.</p>
       </div>
       <div class="event-list">
         <article class="event-card">
@@ -13078,11 +13110,7 @@
           <li><a href="#/galleries#gallery-rock-the-resort-2026">Galerie zdjęć</a><span class="learn-more-why">Zobacz wieczór na zdjęciach — pełny album Rock the Resort 2026.</span></li>
         </ul>
       </aside>
-    </div>
-  </section>
-
-  <section class="section" aria-label="Oficjalna playlista Spotify">
-    <div class="wrap">
+      <div style="margin-top:48px">
       <article class="spotify-card">
         <div class="spotify-icon" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12s5.37 12 12 12 12-5.37 12-12S18.63 0 12 0zm5.52 17.34a.75.75 0 0 1-1.03.25c-2.82-1.72-6.37-2.11-10.55-1.16a.75.75 0 1 1-.33-1.46c4.57-1.04 8.48-.6 11.66 1.34.35.21.46.68.25 1.03zm1.47-3.27a.94.94 0 0 1-1.29.31c-3.23-1.98-8.15-2.56-11.97-1.41a.94.94 0 0 1-.54-1.8c4.37-1.32 9.8-.67 13.49 1.61.43.27.57.86.31 1.29zm.13-3.41C15.28 8.36 8.8 8.26 5.16 9.35a1.13 1.13 0 1 1-.65-2.16c4.18-1.26 11.24-1.13 15.94 1.67a1.13 1.13 0 0 1-1.16 1.94z"/></svg>
@@ -13094,26 +13122,6 @@
           <a class="btn btn-spotify" href="https://open.spotify.com/playlist/3hizfTbhLeLEOgd8L1SuKl" target="_blank" rel="noopener">Słuchaj na Spotify</a>
         </div>
       </article>
-    </div>
-  </section>
-
-  <section class="section section-alt" aria-label="Podziękowania dla naszych sponsorów 2026">
-    <div class="wrap">
-      <div class="section-head">
-        <div class="rule" aria-hidden="true"></div>
-        <h2>Dziękujemy naszym sponsorom 2026</h2>
-        <p>Pierwszy Rock the Resort — Concert for a Cure był możliwy dzięki tym lokalnym firmom i zwolennikom. Dziękujemy za stanie przy rodzinach z Rhode Island żyjących z chorobą Parkinsona.</p>
-      </div>
-      <div class="sponsor-grid">
-        <div class="sponsor-tile sponsor-tile-tiered"><span class="sponsor-tier">Sponsor miejsca</span><a class="sponsor-link" href="https://www.thelastresortri.com/" target="_blank" rel="noopener">The Last Resort</a></div>
-        <div class="sponsor-tile sponsor-tile-tiered"><span class="sponsor-tier">VIP za kulisami</span><a class="sponsor-link" href="https://oakleyhomeaccess.com" target="_blank" rel="noopener">Oakley Home Access</a></div>
-        <div class="sponsor-tile sponsor-tile-tiered"><span class="sponsor-tier">VIP za kulisami</span><a class="sponsor-link" href="https://heavymetalmuscleco.com" target="_blank" rel="noopener">The Heavy Metal Muscle Co.</a></div>
-        <div class="sponsor-tile sponsor-tile-tiered"><span class="sponsor-tier">Akt otwarcia</span>Anthony Golomboski of RE/MAX 1st Choice</div>
-        <div class="sponsor-tile sponsor-tile-tiered"><span class="sponsor-tier">Akt otwarcia</span><a class="sponsor-link" href="https://www.themusiccomplexri.com/" target="_blank" rel="noopener">The Music Complex RI</a></div>
-        <div class="sponsor-tile sponsor-tile-tiered"><span class="sponsor-tier">Superfan</span><a class="sponsor-link" href="https://hurdermillwork.com/" target="_blank" rel="noopener">Hurder Millwork Corporation</a></div>
-        <div class="sponsor-tile sponsor-tile-tiered"><span class="sponsor-tier">Superfan</span><a class="sponsor-link" href="https://joesnsonsservice.com/" target="_blank" rel="noopener">Joe &amp; Son&rsquo;s Auto Service</a></div>
-        <div class="sponsor-tile sponsor-tile-tiered"><span class="sponsor-tier">Superfan</span><a class="sponsor-link" href="https://www.stacysmithstudios.com/" target="_blank" rel="noopener">Stacy Smith Studios Photography</a></div>
-        <div class="sponsor-tile sponsor-tile-tiered"><span class="sponsor-tier">Superfan</span><a class="sponsor-link" href="https://www.martonegroup.com/agents/338535-Paul-Harrison/" target="_blank" rel="noopener">Paul Harrison Realtor</a> (Ku pamięci George'a Younga)</div>
       </div>
     </div>
   </section>
@@ -13127,7 +13135,7 @@
       <div class="page-hero-text">
       <div class="crumb"><a href="#/">Início</a> · Rock the Resort</div>
       <h1>Rock the Resort</h1>
-      <p>Concert for a Cure — uma tarde de música ao vivo no The Last Resort, e agora uma tradição anual da Team Golomboski.</p>
+      <p>Rock the Resort II — <strong>domingo, 11 de abril de 2027 às 12:00 PM</strong> no The Last Resort, Smithfield, RI. Concert for a Cure, no Dia Mundial da Doença de Parkinson.</p>
       <span class="event-badge event-badge-team" style="margin:18px 0 0">Evento da Team Golomboski</span>
       </div>
       <figure class="page-hero-photo">
@@ -13138,35 +13146,12 @@
 
   <section class="section">
     <div class="wrap">
-      <div class="beside">
-        <div class="prose beside-text">
+      <!-- rockflow -->
+      <div class="section-head">
         <div class="rule" aria-hidden="true"></div>
-        <h2>Um Concerto por uma Cura</h2>
-        <p style="margin-top:14px"><strong>Rock the Resort: Concert for a Cure</strong> é o concerto solidário da Team Golomboski no <strong>The Last Resort</strong> — música ao vivo, boa companhia e uma comunidade unida pelas famílias de Rhode Island que vivem com a doença de Parkinson.</p>
-        <p>O primeiro concerto correu tão bem que é agora um <strong>evento anual</strong> — uma tarde por ano em que esta comunidade troca os sapatos de caminhada por sapatos de dança, tudo em apoio ao Capítulo APDA Rhode Island.</p>
-        </div>
-        <figure class="recap-photo beside-figure">
-          <img src="assets/21guns-rock-the-resort.jpg" alt="A banda de cinco elementos 21 Guns Band RI a atuar no palco com guitarras elétricas, baixo, bateria e voz, em frente à faixa do Rock the Resort 'Concert for a Cure'" width="2048" height="1366" loading="lazy" decoding="async" />
-          <figcaption>21 Guns Band RI a atuar no Rock the Resort 2026 — The Last Resort, Smithfield, 26 de abril de 2026.</figcaption>
-        </figure>
-      </div>
-    </div>
-  </section>
-
-  <section class="section section-alt">
-    <div class="wrap">
-      <div class="beside beside-flip">
-        <div class="prose beside-text">
-        <div class="rule" aria-hidden="true"></div>
-        <h2>A Tradição Continua</h2>
-        <p style="margin-top:14px">O Rock the Resort é agora uma tradição anual — uma tarde que esta comunidade pode aguardar com expectativa todos os anos. Tem o mesmo espírito do dia da caminhada: vizinhos, música e estar presente pelas famílias de Rhode Island que vivem com Parkinson.</p>
-        <p>Cada concerto anual apoia a mesma missão de tudo o que a Team Golomboski faz — financiar os programas locais do Capítulo APDA RI, os serviços de apoio e a investigação em busca de uma cura.</p>
-        <p><strong>O Rock the Resort II está marcado para domingo, 11 de abril de 2027 às 12:00 PM — de volta ao The Last Resort, em Smithfield.</strong> O cartaz já está confirmado &mdash; veja abaixo.</p>
-        </div>
-        <figure class="recap-photo beside-figure">
-          <img src="assets/rock-resort-crowd.jpg" alt="Multidão do concerto com as mãos levantadas em direção ao palco no Rock the Resort 2026." width="1079" height="723" loading="lazy" decoding="async" />
-          <figcaption>Mãos no ar — a multidão no Rock the Resort 2026.</figcaption>
-        </figure>
+        <h2>Rock the Resort II</h2>
+        <p><strong>Domingo, 11 de abril de 2027 às 12:00 PM</strong> no <strong>The Last Resort</strong>, em Smithfield, RI — o Dia Mundial da Doença de Parkinson. Seis bandas, uma tarde, a beneficiar a APDA Rhode Island.</p>
+        <p>A nossa meta é <strong>$10,000</strong> — e uma sala cheia. Ajude-nos a encher o The Last Resort pelas famílias de Rhode Island que vivem com Parkinson.</p>
       </div>
       <div class="rtr-logo-block">
         <img src="assets/rock-the-resort-2-logo.png" alt="Rock the Resort 2 — A Concert for a Cure — Domingo, 11 de abril de 2027, The Last Resort, Smithfield, RI" width="1600" height="1600" loading="lazy" style="display:block;width:100%;max-width:360px;height:auto;margin:24px auto 4px" decoding="async" />
@@ -13176,7 +13161,7 @@
         <div class="rtr-ticket-widget"><givebutter-widget id="gOKZVD"></givebutter-widget></div>
         <p class="rtr-ticket-alt">O botão não carrega? <a href="https://givebutter.com/c/rock-the-resort-concert-for-a-cure-2" target="_blank" rel="noopener">Compre bilhetes no Givebutter</a></p>
       </div>
-        <p class="cal-btns" style="margin-top:20px"><a class="btn btn-green btn-lg" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Rock%20the%20Resort%20II%20%E2%80%94%20Concert%20for%20a%20Cure&amp;dates=20270411T120000/20270411T180000&amp;ctz=America/New_York&amp;details=Team%20Golomboski%27s%20annual%20Concert%20for%20a%20Cure%20benefiting%20the%20APDA%20Rhode%20Island%20Chapter.%20Event%20page%3A%20https%3A//teamgolomboski.com/%23/rock-the-resort&amp;location=The%20Last%20Resort%2C%20Smithfield%2C%20RI" target="_blank" rel="noopener">Adicionar ao Calendário</a> <a class="btn btn-outline btn-lg" href="assets/rock-the-resort-2.ics">Apple / Outlook (.ics)</a></p>
+        <p class="cal-btns" style="margin-top:20px"><a class="btn btn-green btn-lg" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Rock%20the%20Resort%20II%20%E2%80%94%20Concert%20for%20a%20Cure&amp;dates=20270411T120000/20270411T180000&amp;ctz=America/New_York&amp;details=Team%20Golomboski%27s%20annual%20Concert%20for%20a%20Cure%20benefiting%20the%20APDA%20Rhode%20Island%20Chapter.%20Event%20page%3A%20https%3A//teamgolomboski.com/%23/rock-the-resort&amp;location=The%20Last%20Resort%2C%20Smithfield%2C%20RI" target="_blank" rel="noopener">Adicionar ao Calendário</a> <a class="btn btn-outline btn-lg" href="assets/rock-the-resort-2.ics">Apple / Outlook (.ics)</a> <a class="btn btn-outline btn-lg" href="https://www.google.com/maps/dir/?api=1&amp;destination=The%20Last%20Resort%2C%20Smithfield%2C%20RI" target="_blank" rel="noopener">Como chegar</a></p>
         <p style="margin-top:20px"><a class="btn btn-outline btn-lg" href="https://www.apdaparkinson.org/community/rhode-island/" target="_blank" rel="noopener">Receber Notícias da APDA RI</a></p>
       </div>
       <div class="rtr-lineup-block">
@@ -13200,7 +13185,39 @@
     </div>
   </section>
 
-  <section class="section" aria-label="Patrocine o próximo concerto">
+  <section class="section section-alt">
+    <div class="wrap">
+      <div class="prose">
+        <div class="rule" aria-hidden="true"></div>
+        <h2>Porque é importante</h2>
+        <p style="margin-top:14px"><strong>Rock the Resort: Concert for a Cure</strong> é o concerto solidário da Team Golomboski no <strong>The Last Resort</strong> — música ao vivo, boa companhia e uma comunidade unida pelas famílias de Rhode Island que vivem com a doença de Parkinson.</p>
+        <p>O primeiro concerto correu tão bem que é agora um <strong>evento anual</strong> — uma tarde por ano em que esta comunidade troca os sapatos de caminhada por sapatos de dança, tudo em apoio ao Capítulo APDA Rhode Island.</p>
+        <p>Cada concerto anual apoia a mesma missão de tudo o que a Team Golomboski faz — financiar os programas locais do Capítulo APDA RI, os serviços de apoio e a investigação em busca de uma cura.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="rule" aria-hidden="true"></div>
+        <h2>O Concerto Inaugural — 26 de abril de 2026</h2>
+        <p>O primeiro Rock the Resort encheu o The Last Resort a <strong>26 de abril de 2026</strong> e angariou <strong>mais de $6,500</strong> para a APDA Rhode Island. Eis a prova: os 21 Guns em palco e um público de pé.</p>
+      </div>
+      <div class="beside">
+        <figure class="recap-photo beside-figure">
+          <img src="assets/21guns-rock-the-resort.jpg" alt="A banda de cinco elementos 21 Guns Band RI a atuar no palco com guitarras elétricas, baixo, bateria e voz, em frente à faixa do Rock the Resort 'Concert for a Cure'" width="2048" height="1366" loading="lazy" decoding="async" />
+          <figcaption>21 Guns Band RI a atuar no Rock the Resort 2026 — The Last Resort, Smithfield, 26 de abril de 2026.</figcaption>
+        </figure>
+        <figure class="recap-photo beside-figure">
+          <img src="assets/rock-resort-crowd.jpg" alt="Multidão do concerto com as mãos levantadas em direção ao palco no Rock the Resort 2026." width="1079" height="723" loading="lazy" decoding="async" />
+          <figcaption>Mãos no ar — a multidão no Rock the Resort 2026.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
     <div class="wrap">
       <div class="section-head">
         <div class="rule" aria-hidden="true"></div>
@@ -13226,15 +13243,33 @@
           <p class="sponsor-card-note">Próximo concerto: domingo, 11 de abril de 2027 às 12:00 PM.</p>
         </aside>
       </div>
+      <div style="margin-top:48px">
+      <div class="section-head">
+        <div class="rule" aria-hidden="true"></div>
+        <h2>Obrigado aos Nossos Patrocinadores de 2026</h2>
+        <p>O primeiro Rock the Resort — Concert for a Cure foi tornado possível por estas empresas e apoiantes locais. Obrigado por estarem ao lado das famílias de Rhode Island que vivem com Parkinson.</p>
+      </div>
+      <div class="sponsor-grid">
+        <div class="sponsor-tile sponsor-tile-tiered"><span class="sponsor-tier">Patrocinador do Local</span><a class="sponsor-link" href="https://www.thelastresortri.com/" target="_blank" rel="noopener">The Last Resort</a></div>
+        <div class="sponsor-tile sponsor-tile-tiered"><span class="sponsor-tier">VIP dos Bastidores</span><a class="sponsor-link" href="https://oakleyhomeaccess.com" target="_blank" rel="noopener">Oakley Home Access</a></div>
+        <div class="sponsor-tile sponsor-tile-tiered"><span class="sponsor-tier">VIP dos Bastidores</span><a class="sponsor-link" href="https://heavymetalmuscleco.com" target="_blank" rel="noopener">The Heavy Metal Muscle Co.</a></div>
+        <div class="sponsor-tile sponsor-tile-tiered"><span class="sponsor-tier">O Ato de Abertura</span>Anthony Golomboski of RE/MAX 1st Choice</div>
+        <div class="sponsor-tile sponsor-tile-tiered"><span class="sponsor-tier">O Ato de Abertura</span><a class="sponsor-link" href="https://www.themusiccomplexri.com/" target="_blank" rel="noopener">The Music Complex RI</a></div>
+        <div class="sponsor-tile sponsor-tile-tiered"><span class="sponsor-tier">Superfan</span><a class="sponsor-link" href="https://hurdermillwork.com/" target="_blank" rel="noopener">Hurder Millwork Corporation</a></div>
+        <div class="sponsor-tile sponsor-tile-tiered"><span class="sponsor-tier">Superfan</span><a class="sponsor-link" href="https://joesnsonsservice.com/" target="_blank" rel="noopener">Joe &amp; Son&rsquo;s Auto Service</a></div>
+        <div class="sponsor-tile sponsor-tile-tiered"><span class="sponsor-tier">Superfan</span><a class="sponsor-link" href="https://www.stacysmithstudios.com/" target="_blank" rel="noopener">Stacy Smith Studios Photography</a></div>
+        <div class="sponsor-tile sponsor-tile-tiered"><span class="sponsor-tier">Superfan</span><a class="sponsor-link" href="https://www.martonegroup.com/agents/338535-Paul-Harrison/" target="_blank" rel="noopener">Paul Harrison Realtor</a> (Em Memória de George Young)</div>
+      </div>
+      </div>
     </div>
   </section>
 
-  <section class="section section-alt">
+  <section class="section">
     <div class="wrap">
-      <div class="section-head">
+      <div class="prose">
         <div class="rule" aria-hidden="true"></div>
-        <h2>O Concerto Inaugural — 26 de abril de 2026</h2>
-        <p>O primeiro Rock the Resort teve lugar a <strong>26 de abril de 2026</strong> no The Last Resort — uma noite de música ao vivo em apoio à comunidade do Parkinson.</p>
+        <h2>A Tradição Continua</h2>
+        <p style="margin-top:14px">O Rock the Resort é agora uma tradição anual — uma tarde que esta comunidade pode aguardar com expectativa todos os anos. Tem o mesmo espírito do dia da caminhada: vizinhos, música e estar presente pelas famílias de Rhode Island que vivem com Parkinson.</p>
       </div>
       <div class="event-list">
         <article class="event-card">
@@ -13329,11 +13364,7 @@
           <li><a href="#/galleries#gallery-rock-the-resort-2026">Galerias de Fotos</a><span class="learn-more-why">Veja a noite em fotografias — o álbum completo do Rock the Resort 2026.</span></li>
         </ul>
       </aside>
-    </div>
-  </section>
-
-  <section class="section" aria-label="Playlist Oficial do Spotify">
-    <div class="wrap">
+      <div style="margin-top:48px">
       <article class="spotify-card">
         <div class="spotify-icon" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12s5.37 12 12 12 12-5.37 12-12S18.63 0 12 0zm5.52 17.34a.75.75 0 0 1-1.03.25c-2.82-1.72-6.37-2.11-10.55-1.16a.75.75 0 1 1-.33-1.46c4.57-1.04 8.48-.6 11.66 1.34.35.21.46.68.25 1.03zm1.47-3.27a.94.94 0 0 1-1.29.31c-3.23-1.98-8.15-2.56-11.97-1.41a.94.94 0 0 1-.54-1.8c4.37-1.32 9.8-.67 13.49 1.61.43.27.57.86.31 1.29zm.13-3.41C15.28 8.36 8.8 8.26 5.16 9.35a1.13 1.13 0 1 1-.65-2.16c4.18-1.26 11.24-1.13 15.94 1.67a1.13 1.13 0 0 1-1.16 1.94z"/></svg>
@@ -13345,26 +13376,6 @@
           <a class="btn btn-spotify" href="https://open.spotify.com/playlist/3hizfTbhLeLEOgd8L1SuKl" target="_blank" rel="noopener">Ouvir no Spotify</a>
         </div>
       </article>
-    </div>
-  </section>
-
-  <section class="section section-alt" aria-label="Obrigado aos nossos patrocinadores de 2026">
-    <div class="wrap">
-      <div class="section-head">
-        <div class="rule" aria-hidden="true"></div>
-        <h2>Obrigado aos Nossos Patrocinadores de 2026</h2>
-        <p>O primeiro Rock the Resort — Concert for a Cure foi tornado possível por estas empresas e apoiantes locais. Obrigado por estarem ao lado das famílias de Rhode Island que vivem com Parkinson.</p>
-      </div>
-      <div class="sponsor-grid">
-        <div class="sponsor-tile sponsor-tile-tiered"><span class="sponsor-tier">Patrocinador do Local</span><a class="sponsor-link" href="https://www.thelastresortri.com/" target="_blank" rel="noopener">The Last Resort</a></div>
-        <div class="sponsor-tile sponsor-tile-tiered"><span class="sponsor-tier">VIP dos Bastidores</span><a class="sponsor-link" href="https://oakleyhomeaccess.com" target="_blank" rel="noopener">Oakley Home Access</a></div>
-        <div class="sponsor-tile sponsor-tile-tiered"><span class="sponsor-tier">VIP dos Bastidores</span><a class="sponsor-link" href="https://heavymetalmuscleco.com" target="_blank" rel="noopener">The Heavy Metal Muscle Co.</a></div>
-        <div class="sponsor-tile sponsor-tile-tiered"><span class="sponsor-tier">O Ato de Abertura</span>Anthony Golomboski of RE/MAX 1st Choice</div>
-        <div class="sponsor-tile sponsor-tile-tiered"><span class="sponsor-tier">O Ato de Abertura</span><a class="sponsor-link" href="https://www.themusiccomplexri.com/" target="_blank" rel="noopener">The Music Complex RI</a></div>
-        <div class="sponsor-tile sponsor-tile-tiered"><span class="sponsor-tier">Superfan</span><a class="sponsor-link" href="https://hurdermillwork.com/" target="_blank" rel="noopener">Hurder Millwork Corporation</a></div>
-        <div class="sponsor-tile sponsor-tile-tiered"><span class="sponsor-tier">Superfan</span><a class="sponsor-link" href="https://joesnsonsservice.com/" target="_blank" rel="noopener">Joe &amp; Son&rsquo;s Auto Service</a></div>
-        <div class="sponsor-tile sponsor-tile-tiered"><span class="sponsor-tier">Superfan</span><a class="sponsor-link" href="https://www.stacysmithstudios.com/" target="_blank" rel="noopener">Stacy Smith Studios Photography</a></div>
-        <div class="sponsor-tile sponsor-tile-tiered"><span class="sponsor-tier">Superfan</span><a class="sponsor-link" href="https://www.martonegroup.com/agents/338535-Paul-Harrison/" target="_blank" rel="noopener">Paul Harrison Realtor</a> (Em Memória de George Young)</div>
       </div>
     </div>
   </section>
@@ -16018,7 +16029,7 @@
             </figure>
             <figure class="gallery-tile">
               <button type="button" class="photo-open" aria-haspopup="dialog" aria-label="Enlarge photo: Team Golomboski with its Top Fundraising Team — 3rd Place certificate.">
-                <span class="tile-frame"><img src="assets/walk2025-third-place-thumb.jpg" data-full="assets/walk2025-third-place.jpg" loading="lazy" decoding="async" alt="Team Golomboski members under the pavilion holding the framed Top Fundraising Team — 3rd Place certificate, with two crowned pageant titleholders at the edges" width="2048" height="1366" /></span>
+                <span class="tile-frame"><img src="assets/walk2025-third-place-blur-thumb.jpg" data-full="assets/walk2025-third-place-blur.jpg" loading="lazy" decoding="async" alt="Team Golomboski members under the pavilion holding the framed Top Fundraising Team — 3rd Place certificate, with two crowned pageant titleholders at the edges" width="2048" height="1366" /></span>
               </button>
               <figcaption>Team Golomboski with its Top Fundraising Team — 3rd Place certificate.</figcaption>
             </figure>
@@ -19607,7 +19618,7 @@
             <article class="shelf-book">
               <a class="shelf-book-link" href="https://www.apdaparkinson.org/resources-support/download-publications/" target="_blank" rel="noopener">
                 <span class="shelf-stage">
-                  <span class="shelf-cover-wrap"><img class="shelf-cover shelf-cover-contain" src="assets/booklet-pd-overview.jpg" alt="Parkinson's Disease: An Overview cover (APDA)" width="460" height="595" loading="lazy" decoding="async" /></span>
+                  <span class="shelf-cover-wrap"><img class="shelf-cover shelf-cover-contain" src="assets/booklet-shelf-overview.jpg" alt="Parkinson's Disease: An Overview cover (APDA)" width="460" height="595" loading="lazy" decoding="async" /></span>
                 </span>
                 <span class="shelf-board" aria-hidden="true"></span>
                 <span class="shelf-info">
@@ -19619,7 +19630,7 @@
             <article class="shelf-book">
               <a class="shelf-book-link" href="https://www.apdaparkinson.org/resources-support/download-publications/" target="_blank" rel="noopener">
                 <span class="shelf-stage">
-                  <span class="shelf-cover-wrap"><img class="shelf-cover shelf-cover-contain" src="assets/booklet-living-well.jpg" alt="Living Well with Parkinson's Disease cover (APDA)" width="460" height="595" loading="lazy" decoding="async" /></span>
+                  <span class="shelf-cover-wrap"><img class="shelf-cover shelf-cover-contain" src="assets/booklet-shelf-living-well.jpg" alt="Living Well with Parkinson's Disease cover (APDA)" width="460" height="595" loading="lazy" decoding="async" /></span>
                 </span>
                 <span class="shelf-board" aria-hidden="true"></span>
                 <span class="shelf-info">
@@ -19631,7 +19642,7 @@
             <article class="shelf-book">
               <a class="shelf-book-link" href="https://www.apdaparkinson.org/resources-support/download-publications/" target="_blank" rel="noopener">
                 <span class="shelf-stage">
-                  <span class="shelf-cover-wrap"><img class="shelf-cover shelf-cover-contain" src="assets/booklet-caring.jpg" alt="Caring for a Person With Parkinson's Disease and Yourself cover (APDA)" width="460" height="595" loading="lazy" decoding="async" /></span>
+                  <span class="shelf-cover-wrap"><img class="shelf-cover shelf-cover-contain" src="assets/booklet-shelf-caring.jpg" alt="Caring for a Person With Parkinson's Disease and Yourself cover (APDA)" width="460" height="595" loading="lazy" decoding="async" /></span>
                 </span>
                 <span class="shelf-board" aria-hidden="true"></span>
                 <span class="shelf-info">
@@ -19643,7 +19654,7 @@
             <article class="shelf-book">
               <a class="shelf-book-link" href="https://d2icp22po6iej.cloudfront.net/wp-content/uploads/2020/01/PADRECC-WEB-Booklet-Final.pdf" target="_blank" rel="noopener">
                 <span class="shelf-stage">
-                  <span class="shelf-cover-wrap"><img class="shelf-cover shelf-cover-contain" src="assets/booklet-veterans.jpg" alt="Helping Those Who Serve: Parkinson's Disease Information for the Veterans Community cover (APDA)" width="460" height="711" loading="lazy" decoding="async" /></span>
+                  <span class="shelf-cover-wrap"><img class="shelf-cover shelf-cover-contain" src="assets/booklet-shelf-veterans.jpg" alt="Helping Those Who Serve: Parkinson's Disease Information for the Veterans Community cover (APDA)" width="460" height="711" loading="lazy" decoding="async" /></span>
                 </span>
                 <span class="shelf-board" aria-hidden="true"></span>
                 <span class="shelf-info">
@@ -19655,7 +19666,7 @@
             <article class="shelf-book">
               <a class="shelf-book-link" href="https://www.apdaparkinson.org/resources-support/download-publications/" target="_blank" rel="noopener">
                 <span class="shelf-stage">
-                  <span class="shelf-cover-wrap"><img class="shelf-cover shelf-cover-contain" src="assets/booklet-teen.jpg" alt="Talking to Your Teen About Parkinson's Disease cover (APDA)" width="460" height="595" loading="lazy" decoding="async" /></span>
+                  <span class="shelf-cover-wrap"><img class="shelf-cover shelf-cover-contain" src="assets/booklet-shelf-teen.jpg" alt="Talking to Your Teen About Parkinson's Disease cover (APDA)" width="460" height="595" loading="lazy" decoding="async" /></span>
                 </span>
                 <span class="shelf-board" aria-hidden="true"></span>
                 <span class="shelf-info">
@@ -19667,7 +19678,7 @@
             <article class="shelf-book">
               <a class="shelf-book-link" href="https://www.apdaparkinson.org/resources-support/download-publications/" target="_blank" rel="noopener">
                 <span class="shelf-stage">
-                  <span class="shelf-cover-wrap"><img class="shelf-cover shelf-cover-contain" src="assets/booklet-mommy.jpg" alt="My Mommy Has Parkinson's Disease cover (APDA)" width="460" height="298" loading="lazy" decoding="async" /></span>
+                  <span class="shelf-cover-wrap"><img class="shelf-cover shelf-cover-contain" src="assets/booklet-shelf-mommy.jpg" alt="My Mommy Has Parkinson's Disease cover (APDA)" width="460" height="298" loading="lazy" decoding="async" /></span>
                 </span>
                 <span class="shelf-board" aria-hidden="true"></span>
                 <span class="shelf-info">
@@ -19679,7 +19690,7 @@
             <article class="shelf-book">
               <a class="shelf-book-link" href="https://www.apdaparkinson.org/resources-support/download-publications/" target="_blank" rel="noopener">
                 <span class="shelf-stage">
-                  <span class="shelf-cover-wrap"><img class="shelf-cover shelf-cover-contain" src="assets/booklet-cognitive.jpg" alt="Cognitive Changes cover (APDA)" width="460" height="595" loading="lazy" decoding="async" /></span>
+                  <span class="shelf-cover-wrap"><img class="shelf-cover shelf-cover-contain" src="assets/booklet-shelf-cognitive.jpg" alt="Cognitive Changes cover (APDA)" width="460" height="595" loading="lazy" decoding="async" /></span>
                 </span>
                 <span class="shelf-board" aria-hidden="true"></span>
                 <span class="shelf-info">
@@ -19691,7 +19702,7 @@
             <article class="shelf-book">
               <a class="shelf-book-link" href="https://www.apdaparkinson.org/resources-support/download-publications/" target="_blank" rel="noopener">
                 <span class="shelf-stage">
-                  <span class="shelf-cover-wrap"><img class="shelf-cover shelf-cover-contain" src="assets/booklet-medications-avoid.jpg" alt="Medications to Avoid cover (APDA)" width="460" height="595" loading="lazy" decoding="async" /></span>
+                  <span class="shelf-cover-wrap"><img class="shelf-cover shelf-cover-contain" src="assets/booklet-shelf-medications.jpg" alt="Medications to Avoid cover (APDA)" width="460" height="595" loading="lazy" decoding="async" /></span>
                 </span>
                 <span class="shelf-board" aria-hidden="true"></span>
                 <span class="shelf-info">
@@ -19713,7 +19724,7 @@
           <div class="bookshelf">
             <article class="shelf-book">
               <div class="shelf-stage">
-                <div class="shelf-cover-wrap"><img class="shelf-cover" src="assets/book-ending-parkinsons.jpg" alt="Ending Parkinson's Disease book cover" width="323" height="500" loading="lazy" decoding="async" /></div>
+                <div class="shelf-cover-wrap"><img class="shelf-cover" src="assets/book-ending-pd.jpg" alt="Ending Parkinson's Disease book cover" width="323" height="500" loading="lazy" decoding="async" /></div>
               </div>
               <div class="shelf-board" aria-hidden="true"></div>
               <div class="shelf-info">
@@ -19725,7 +19736,7 @@
             </article>
             <article class="shelf-book">
               <div class="shelf-stage">
-                <div class="shelf-cover-wrap"><img class="shelf-cover shelf-cover-contain" src="assets/book-every-victory-counts.jpg" alt="Every Victory Counts book cover" width="308" height="400" loading="lazy" decoding="async" /></div>
+                <div class="shelf-cover-wrap"><img class="shelf-cover shelf-cover-contain" src="assets/book-cover-every-victory-counts.jpg" alt="Every Victory Counts book cover" width="308" height="400" loading="lazy" decoding="async" /></div>
               </div>
               <div class="shelf-board" aria-hidden="true"></div>
               <div class="shelf-info">
@@ -19737,7 +19748,7 @@
             </article>
             <article class="shelf-book">
               <div class="shelf-stage">
-                <div class="shelf-cover-wrap"><img class="shelf-cover shelf-cover-contain" src="assets/book-parkinsons-for-dummies.jpg" alt="Parkinson's Disease For Dummies book cover" width="500" height="628" loading="lazy" decoding="async" /></div>
+                <div class="shelf-cover-wrap"><img class="shelf-cover shelf-cover-contain" src="assets/book-cover-parkinsons-for-dummies.jpg" alt="Parkinson's Disease For Dummies book cover" width="500" height="628" loading="lazy" decoding="async" /></div>
               </div>
               <div class="shelf-board" aria-hidden="true"></div>
               <div class="shelf-info">
@@ -19749,7 +19760,7 @@
             </article>
             <article class="shelf-book">
               <div class="shelf-stage">
-                <div class="shelf-cover-wrap"><img class="shelf-cover" src="assets/book-parkinsons-treatment.jpg" alt="Parkinson's Treatment: 10 Secrets to a Happier Life book cover" width="333" height="500" loading="lazy" decoding="async" /></div>
+                <div class="shelf-cover-wrap"><img class="shelf-cover" src="assets/book-10-secrets.jpg" alt="Parkinson's Treatment: 10 Secrets to a Happier Life book cover" width="333" height="500" loading="lazy" decoding="async" /></div>
               </div>
               <div class="shelf-board" aria-hidden="true"></div>
               <div class="shelf-info">
@@ -19786,7 +19797,7 @@
             </article>
             <article class="shelf-book">
               <div class="shelf-stage">
-                <div class="shelf-cover-wrap"><img class="shelf-cover" src="assets/book-parkinsons-plan.jpg" alt="The Parkinson's Plan book cover" width="258" height="400" loading="lazy" decoding="async" /></div>
+                <div class="shelf-cover-wrap"><img class="shelf-cover" src="assets/book-cover-parkinsons-plan.jpg" alt="The Parkinson's Plan book cover" width="258" height="400" loading="lazy" decoding="async" /></div>
               </div>
               <div class="shelf-board" aria-hidden="true"></div>
               <div class="shelf-info">
@@ -19798,7 +19809,7 @@
             </article>
             <article class="shelf-book">
               <div class="shelf-stage">
-                <div class="shelf-cover-wrap"><img class="shelf-cover" src="assets/book-young-onset-parkinsons.jpg" alt="You Have Young Onset Parkinson's book cover" width="333" height="500" loading="lazy" decoding="async" /></div>
+                <div class="shelf-cover-wrap"><img class="shelf-cover" src="assets/book-cover-young-onset.jpg" alt="You Have Young Onset Parkinson's book cover" width="333" height="500" loading="lazy" decoding="async" /></div>
               </div>
               <div class="shelf-board" aria-hidden="true"></div>
               <div class="shelf-info">
@@ -19810,7 +19821,7 @@
             </article>
             <article class="shelf-book">
               <div class="shelf-stage">
-                <div class="shelf-cover-wrap"><img class="shelf-cover" src="assets/book-no-time-like-future.jpg" alt="No Time Like the Future book cover" width="329" height="500" loading="lazy" decoding="async" /></div>
+                <div class="shelf-cover-wrap"><img class="shelf-cover" src="assets/book-fox.jpg" alt="No Time Like the Future book cover" width="329" height="500" loading="lazy" decoding="async" /></div>
               </div>
               <div class="shelf-board" aria-hidden="true"></div>
               <div class="shelf-info">
@@ -19925,7 +19936,7 @@
             <article class="shelf-book">
               <a class="shelf-book-link" href="https://www.apdaparkinson.org/resources-support/download-publications/" target="_blank" rel="noopener">
                 <span class="shelf-stage">
-                  <span class="shelf-cover-wrap"><img class="shelf-cover shelf-cover-contain" src="assets/booklet-pd-overview.jpg" alt="Portada de Parkinson's Disease: An Overview (APDA)" width="460" height="595" loading="lazy" decoding="async" /></span>
+                  <span class="shelf-cover-wrap"><img class="shelf-cover shelf-cover-contain" src="assets/booklet-shelf-overview.jpg" alt="Portada de Parkinson's Disease: An Overview (APDA)" width="460" height="595" loading="lazy" decoding="async" /></span>
                 </span>
                 <span class="shelf-board" aria-hidden="true"></span>
                 <span class="shelf-info">
@@ -19937,7 +19948,7 @@
             <article class="shelf-book">
               <a class="shelf-book-link" href="https://www.apdaparkinson.org/resources-support/download-publications/" target="_blank" rel="noopener">
                 <span class="shelf-stage">
-                  <span class="shelf-cover-wrap"><img class="shelf-cover shelf-cover-contain" src="assets/booklet-living-well.jpg" alt="Portada de Living Well with Parkinson's Disease (APDA)" width="460" height="595" loading="lazy" decoding="async" /></span>
+                  <span class="shelf-cover-wrap"><img class="shelf-cover shelf-cover-contain" src="assets/booklet-shelf-living-well.jpg" alt="Portada de Living Well with Parkinson's Disease (APDA)" width="460" height="595" loading="lazy" decoding="async" /></span>
                 </span>
                 <span class="shelf-board" aria-hidden="true"></span>
                 <span class="shelf-info">
@@ -19949,7 +19960,7 @@
             <article class="shelf-book">
               <a class="shelf-book-link" href="https://www.apdaparkinson.org/resources-support/download-publications/" target="_blank" rel="noopener">
                 <span class="shelf-stage">
-                  <span class="shelf-cover-wrap"><img class="shelf-cover shelf-cover-contain" src="assets/booklet-caring.jpg" alt="Portada de Caring for a Person With Parkinson's Disease and Yourself (APDA)" width="460" height="595" loading="lazy" decoding="async" /></span>
+                  <span class="shelf-cover-wrap"><img class="shelf-cover shelf-cover-contain" src="assets/booklet-shelf-caring.jpg" alt="Portada de Caring for a Person With Parkinson's Disease and Yourself (APDA)" width="460" height="595" loading="lazy" decoding="async" /></span>
                 </span>
                 <span class="shelf-board" aria-hidden="true"></span>
                 <span class="shelf-info">
@@ -19961,7 +19972,7 @@
             <article class="shelf-book">
               <a class="shelf-book-link" href="https://d2icp22po6iej.cloudfront.net/wp-content/uploads/2020/01/PADRECC-WEB-Booklet-Final.pdf" target="_blank" rel="noopener">
                 <span class="shelf-stage">
-                  <span class="shelf-cover-wrap"><img class="shelf-cover shelf-cover-contain" src="assets/booklet-veterans.jpg" alt="Portada de Helping Those Who Serve: Parkinson's Disease Information for the Veterans Community (APDA)" width="460" height="711" loading="lazy" decoding="async" /></span>
+                  <span class="shelf-cover-wrap"><img class="shelf-cover shelf-cover-contain" src="assets/booklet-shelf-veterans.jpg" alt="Portada de Helping Those Who Serve: Parkinson's Disease Information for the Veterans Community (APDA)" width="460" height="711" loading="lazy" decoding="async" /></span>
                 </span>
                 <span class="shelf-board" aria-hidden="true"></span>
                 <span class="shelf-info">
@@ -19973,7 +19984,7 @@
             <article class="shelf-book">
               <a class="shelf-book-link" href="https://www.apdaparkinson.org/resources-support/download-publications/" target="_blank" rel="noopener">
                 <span class="shelf-stage">
-                  <span class="shelf-cover-wrap"><img class="shelf-cover shelf-cover-contain" src="assets/booklet-teen.jpg" alt="Portada de Talking to Your Teen About Parkinson's Disease (APDA)" width="460" height="595" loading="lazy" decoding="async" /></span>
+                  <span class="shelf-cover-wrap"><img class="shelf-cover shelf-cover-contain" src="assets/booklet-shelf-teen.jpg" alt="Portada de Talking to Your Teen About Parkinson's Disease (APDA)" width="460" height="595" loading="lazy" decoding="async" /></span>
                 </span>
                 <span class="shelf-board" aria-hidden="true"></span>
                 <span class="shelf-info">
@@ -19985,7 +19996,7 @@
             <article class="shelf-book">
               <a class="shelf-book-link" href="https://www.apdaparkinson.org/resources-support/download-publications/" target="_blank" rel="noopener">
                 <span class="shelf-stage">
-                  <span class="shelf-cover-wrap"><img class="shelf-cover shelf-cover-contain" src="assets/booklet-mommy.jpg" alt="Portada de My Mommy Has Parkinson's Disease (APDA)" width="460" height="298" loading="lazy" decoding="async" /></span>
+                  <span class="shelf-cover-wrap"><img class="shelf-cover shelf-cover-contain" src="assets/booklet-shelf-mommy.jpg" alt="Portada de My Mommy Has Parkinson's Disease (APDA)" width="460" height="298" loading="lazy" decoding="async" /></span>
                 </span>
                 <span class="shelf-board" aria-hidden="true"></span>
                 <span class="shelf-info">
@@ -19997,7 +20008,7 @@
             <article class="shelf-book">
               <a class="shelf-book-link" href="https://www.apdaparkinson.org/resources-support/download-publications/" target="_blank" rel="noopener">
                 <span class="shelf-stage">
-                  <span class="shelf-cover-wrap"><img class="shelf-cover shelf-cover-contain" src="assets/booklet-cognitive.jpg" alt="Portada de Cognitive Changes (APDA)" width="460" height="595" loading="lazy" decoding="async" /></span>
+                  <span class="shelf-cover-wrap"><img class="shelf-cover shelf-cover-contain" src="assets/booklet-shelf-cognitive.jpg" alt="Portada de Cognitive Changes (APDA)" width="460" height="595" loading="lazy" decoding="async" /></span>
                 </span>
                 <span class="shelf-board" aria-hidden="true"></span>
                 <span class="shelf-info">
@@ -20009,7 +20020,7 @@
             <article class="shelf-book">
               <a class="shelf-book-link" href="https://www.apdaparkinson.org/resources-support/download-publications/" target="_blank" rel="noopener">
                 <span class="shelf-stage">
-                  <span class="shelf-cover-wrap"><img class="shelf-cover shelf-cover-contain" src="assets/booklet-medications-avoid.jpg" alt="Portada de Medications to Avoid (APDA)" width="460" height="595" loading="lazy" decoding="async" /></span>
+                  <span class="shelf-cover-wrap"><img class="shelf-cover shelf-cover-contain" src="assets/booklet-shelf-medications.jpg" alt="Portada de Medications to Avoid (APDA)" width="460" height="595" loading="lazy" decoding="async" /></span>
                 </span>
                 <span class="shelf-board" aria-hidden="true"></span>
                 <span class="shelf-info">
@@ -20031,7 +20042,7 @@
           <div class="bookshelf">
             <article class="shelf-book">
               <div class="shelf-stage">
-                <div class="shelf-cover-wrap"><img class="shelf-cover" src="assets/book-ending-parkinsons.jpg" alt="Portada del libro Ending Parkinson's Disease" width="323" height="500" loading="lazy" decoding="async" /></div>
+                <div class="shelf-cover-wrap"><img class="shelf-cover" src="assets/book-ending-pd.jpg" alt="Portada del libro Ending Parkinson's Disease" width="323" height="500" loading="lazy" decoding="async" /></div>
               </div>
               <div class="shelf-board" aria-hidden="true"></div>
               <div class="shelf-info">
@@ -20043,7 +20054,7 @@
             </article>
             <article class="shelf-book">
               <div class="shelf-stage">
-                <div class="shelf-cover-wrap"><img class="shelf-cover shelf-cover-contain" src="assets/book-every-victory-counts.jpg" alt="Portada del libro Every Victory Counts" width="308" height="400" loading="lazy" decoding="async" /></div>
+                <div class="shelf-cover-wrap"><img class="shelf-cover shelf-cover-contain" src="assets/book-cover-every-victory-counts.jpg" alt="Portada del libro Every Victory Counts" width="308" height="400" loading="lazy" decoding="async" /></div>
               </div>
               <div class="shelf-board" aria-hidden="true"></div>
               <div class="shelf-info">
@@ -20055,7 +20066,7 @@
             </article>
             <article class="shelf-book">
               <div class="shelf-stage">
-                <div class="shelf-cover-wrap"><img class="shelf-cover shelf-cover-contain" src="assets/book-parkinsons-for-dummies.jpg" alt="Portada del libro Parkinson's Disease For Dummies" width="500" height="628" loading="lazy" decoding="async" /></div>
+                <div class="shelf-cover-wrap"><img class="shelf-cover shelf-cover-contain" src="assets/book-cover-parkinsons-for-dummies.jpg" alt="Portada del libro Parkinson's Disease For Dummies" width="500" height="628" loading="lazy" decoding="async" /></div>
               </div>
               <div class="shelf-board" aria-hidden="true"></div>
               <div class="shelf-info">
@@ -20067,7 +20078,7 @@
             </article>
             <article class="shelf-book">
               <div class="shelf-stage">
-                <div class="shelf-cover-wrap"><img class="shelf-cover" src="assets/book-parkinsons-treatment.jpg" alt="Portada del libro Parkinson's Treatment: 10 Secrets to a Happier Life" width="333" height="500" loading="lazy" decoding="async" /></div>
+                <div class="shelf-cover-wrap"><img class="shelf-cover" src="assets/book-10-secrets.jpg" alt="Portada del libro Parkinson's Treatment: 10 Secrets to a Happier Life" width="333" height="500" loading="lazy" decoding="async" /></div>
               </div>
               <div class="shelf-board" aria-hidden="true"></div>
               <div class="shelf-info">
@@ -20104,7 +20115,7 @@
             </article>
             <article class="shelf-book">
               <div class="shelf-stage">
-                <div class="shelf-cover-wrap"><img class="shelf-cover" src="assets/book-parkinsons-plan.jpg" alt="Portada del libro The Parkinson's Plan" width="258" height="400" loading="lazy" decoding="async" /></div>
+                <div class="shelf-cover-wrap"><img class="shelf-cover" src="assets/book-cover-parkinsons-plan.jpg" alt="Portada del libro The Parkinson's Plan" width="258" height="400" loading="lazy" decoding="async" /></div>
               </div>
               <div class="shelf-board" aria-hidden="true"></div>
               <div class="shelf-info">
@@ -20116,7 +20127,7 @@
             </article>
             <article class="shelf-book">
               <div class="shelf-stage">
-                <div class="shelf-cover-wrap"><img class="shelf-cover" src="assets/book-young-onset-parkinsons.jpg" alt="Portada del libro You Have Young Onset Parkinson's" width="333" height="500" loading="lazy" decoding="async" /></div>
+                <div class="shelf-cover-wrap"><img class="shelf-cover" src="assets/book-cover-young-onset.jpg" alt="Portada del libro You Have Young Onset Parkinson's" width="333" height="500" loading="lazy" decoding="async" /></div>
               </div>
               <div class="shelf-board" aria-hidden="true"></div>
               <div class="shelf-info">
@@ -20128,7 +20139,7 @@
             </article>
             <article class="shelf-book">
               <div class="shelf-stage">
-                <div class="shelf-cover-wrap"><img class="shelf-cover" src="assets/book-no-time-like-future.jpg" alt="Portada del libro No Time Like the Future" width="329" height="500" loading="lazy" decoding="async" /></div>
+                <div class="shelf-cover-wrap"><img class="shelf-cover" src="assets/book-fox.jpg" alt="Portada del libro No Time Like the Future" width="329" height="500" loading="lazy" decoding="async" /></div>
               </div>
               <div class="shelf-board" aria-hidden="true"></div>
               <div class="shelf-info">
@@ -20243,7 +20254,7 @@
             <article class="shelf-book">
               <a class="shelf-book-link" href="https://www.apdaparkinson.org/resources-support/download-publications/" target="_blank" rel="noopener">
                 <span class="shelf-stage">
-                  <span class="shelf-cover-wrap"><img class="shelf-cover shelf-cover-contain" src="assets/booklet-pd-overview.jpg" alt="Okładka Parkinson's Disease: An Overview (APDA)" width="460" height="595" loading="lazy" decoding="async" /></span>
+                  <span class="shelf-cover-wrap"><img class="shelf-cover shelf-cover-contain" src="assets/booklet-shelf-overview.jpg" alt="Okładka Parkinson's Disease: An Overview (APDA)" width="460" height="595" loading="lazy" decoding="async" /></span>
                 </span>
                 <span class="shelf-board" aria-hidden="true"></span>
                 <span class="shelf-info">
@@ -20255,7 +20266,7 @@
             <article class="shelf-book">
               <a class="shelf-book-link" href="https://www.apdaparkinson.org/resources-support/download-publications/" target="_blank" rel="noopener">
                 <span class="shelf-stage">
-                  <span class="shelf-cover-wrap"><img class="shelf-cover shelf-cover-contain" src="assets/booklet-living-well.jpg" alt="Okładka Living Well with Parkinson's Disease (APDA)" width="460" height="595" loading="lazy" decoding="async" /></span>
+                  <span class="shelf-cover-wrap"><img class="shelf-cover shelf-cover-contain" src="assets/booklet-shelf-living-well.jpg" alt="Okładka Living Well with Parkinson's Disease (APDA)" width="460" height="595" loading="lazy" decoding="async" /></span>
                 </span>
                 <span class="shelf-board" aria-hidden="true"></span>
                 <span class="shelf-info">
@@ -20267,7 +20278,7 @@
             <article class="shelf-book">
               <a class="shelf-book-link" href="https://www.apdaparkinson.org/resources-support/download-publications/" target="_blank" rel="noopener">
                 <span class="shelf-stage">
-                  <span class="shelf-cover-wrap"><img class="shelf-cover shelf-cover-contain" src="assets/booklet-caring.jpg" alt="Okładka Caring for a Person With Parkinson's Disease and Yourself (APDA)" width="460" height="595" loading="lazy" decoding="async" /></span>
+                  <span class="shelf-cover-wrap"><img class="shelf-cover shelf-cover-contain" src="assets/booklet-shelf-caring.jpg" alt="Okładka Caring for a Person With Parkinson's Disease and Yourself (APDA)" width="460" height="595" loading="lazy" decoding="async" /></span>
                 </span>
                 <span class="shelf-board" aria-hidden="true"></span>
                 <span class="shelf-info">
@@ -20279,7 +20290,7 @@
             <article class="shelf-book">
               <a class="shelf-book-link" href="https://d2icp22po6iej.cloudfront.net/wp-content/uploads/2020/01/PADRECC-WEB-Booklet-Final.pdf" target="_blank" rel="noopener">
                 <span class="shelf-stage">
-                  <span class="shelf-cover-wrap"><img class="shelf-cover shelf-cover-contain" src="assets/booklet-veterans.jpg" alt="Okładka Helping Those Who Serve: Parkinson's Disease Information for the Veterans Community (APDA)" width="460" height="711" loading="lazy" decoding="async" /></span>
+                  <span class="shelf-cover-wrap"><img class="shelf-cover shelf-cover-contain" src="assets/booklet-shelf-veterans.jpg" alt="Okładka Helping Those Who Serve: Parkinson's Disease Information for the Veterans Community (APDA)" width="460" height="711" loading="lazy" decoding="async" /></span>
                 </span>
                 <span class="shelf-board" aria-hidden="true"></span>
                 <span class="shelf-info">
@@ -20291,7 +20302,7 @@
             <article class="shelf-book">
               <a class="shelf-book-link" href="https://www.apdaparkinson.org/resources-support/download-publications/" target="_blank" rel="noopener">
                 <span class="shelf-stage">
-                  <span class="shelf-cover-wrap"><img class="shelf-cover shelf-cover-contain" src="assets/booklet-teen.jpg" alt="Okładka Talking to Your Teen About Parkinson's Disease (APDA)" width="460" height="595" loading="lazy" decoding="async" /></span>
+                  <span class="shelf-cover-wrap"><img class="shelf-cover shelf-cover-contain" src="assets/booklet-shelf-teen.jpg" alt="Okładka Talking to Your Teen About Parkinson's Disease (APDA)" width="460" height="595" loading="lazy" decoding="async" /></span>
                 </span>
                 <span class="shelf-board" aria-hidden="true"></span>
                 <span class="shelf-info">
@@ -20303,7 +20314,7 @@
             <article class="shelf-book">
               <a class="shelf-book-link" href="https://www.apdaparkinson.org/resources-support/download-publications/" target="_blank" rel="noopener">
                 <span class="shelf-stage">
-                  <span class="shelf-cover-wrap"><img class="shelf-cover shelf-cover-contain" src="assets/booklet-mommy.jpg" alt="Okładka My Mommy Has Parkinson's Disease (APDA)" width="460" height="298" loading="lazy" decoding="async" /></span>
+                  <span class="shelf-cover-wrap"><img class="shelf-cover shelf-cover-contain" src="assets/booklet-shelf-mommy.jpg" alt="Okładka My Mommy Has Parkinson's Disease (APDA)" width="460" height="298" loading="lazy" decoding="async" /></span>
                 </span>
                 <span class="shelf-board" aria-hidden="true"></span>
                 <span class="shelf-info">
@@ -20315,7 +20326,7 @@
             <article class="shelf-book">
               <a class="shelf-book-link" href="https://www.apdaparkinson.org/resources-support/download-publications/" target="_blank" rel="noopener">
                 <span class="shelf-stage">
-                  <span class="shelf-cover-wrap"><img class="shelf-cover shelf-cover-contain" src="assets/booklet-cognitive.jpg" alt="Okładka Cognitive Changes (APDA)" width="460" height="595" loading="lazy" decoding="async" /></span>
+                  <span class="shelf-cover-wrap"><img class="shelf-cover shelf-cover-contain" src="assets/booklet-shelf-cognitive.jpg" alt="Okładka Cognitive Changes (APDA)" width="460" height="595" loading="lazy" decoding="async" /></span>
                 </span>
                 <span class="shelf-board" aria-hidden="true"></span>
                 <span class="shelf-info">
@@ -20327,7 +20338,7 @@
             <article class="shelf-book">
               <a class="shelf-book-link" href="https://www.apdaparkinson.org/resources-support/download-publications/" target="_blank" rel="noopener">
                 <span class="shelf-stage">
-                  <span class="shelf-cover-wrap"><img class="shelf-cover shelf-cover-contain" src="assets/booklet-medications-avoid.jpg" alt="Okładka Medications to Avoid (APDA)" width="460" height="595" loading="lazy" decoding="async" /></span>
+                  <span class="shelf-cover-wrap"><img class="shelf-cover shelf-cover-contain" src="assets/booklet-shelf-medications.jpg" alt="Okładka Medications to Avoid (APDA)" width="460" height="595" loading="lazy" decoding="async" /></span>
                 </span>
                 <span class="shelf-board" aria-hidden="true"></span>
                 <span class="shelf-info">
@@ -20349,7 +20360,7 @@
           <div class="bookshelf">
             <article class="shelf-book">
               <div class="shelf-stage">
-                <div class="shelf-cover-wrap"><img class="shelf-cover" src="assets/book-ending-parkinsons.jpg" alt="Okładka książki Ending Parkinson's Disease" width="323" height="500" loading="lazy" decoding="async" /></div>
+                <div class="shelf-cover-wrap"><img class="shelf-cover" src="assets/book-ending-pd.jpg" alt="Okładka książki Ending Parkinson's Disease" width="323" height="500" loading="lazy" decoding="async" /></div>
               </div>
               <div class="shelf-board" aria-hidden="true"></div>
               <div class="shelf-info">
@@ -20361,7 +20372,7 @@
             </article>
             <article class="shelf-book">
               <div class="shelf-stage">
-                <div class="shelf-cover-wrap"><img class="shelf-cover shelf-cover-contain" src="assets/book-every-victory-counts.jpg" alt="Okładka książki Every Victory Counts" width="308" height="400" loading="lazy" decoding="async" /></div>
+                <div class="shelf-cover-wrap"><img class="shelf-cover shelf-cover-contain" src="assets/book-cover-every-victory-counts.jpg" alt="Okładka książki Every Victory Counts" width="308" height="400" loading="lazy" decoding="async" /></div>
               </div>
               <div class="shelf-board" aria-hidden="true"></div>
               <div class="shelf-info">
@@ -20373,7 +20384,7 @@
             </article>
             <article class="shelf-book">
               <div class="shelf-stage">
-                <div class="shelf-cover-wrap"><img class="shelf-cover shelf-cover-contain" src="assets/book-parkinsons-for-dummies.jpg" alt="Okładka książki Parkinson's Disease For Dummies" width="500" height="628" loading="lazy" decoding="async" /></div>
+                <div class="shelf-cover-wrap"><img class="shelf-cover shelf-cover-contain" src="assets/book-cover-parkinsons-for-dummies.jpg" alt="Okładka książki Parkinson's Disease For Dummies" width="500" height="628" loading="lazy" decoding="async" /></div>
               </div>
               <div class="shelf-board" aria-hidden="true"></div>
               <div class="shelf-info">
@@ -20385,7 +20396,7 @@
             </article>
             <article class="shelf-book">
               <div class="shelf-stage">
-                <div class="shelf-cover-wrap"><img class="shelf-cover" src="assets/book-parkinsons-treatment.jpg" alt="Okładka książki Parkinson's Treatment: 10 Secrets to a Happier Life" width="333" height="500" loading="lazy" decoding="async" /></div>
+                <div class="shelf-cover-wrap"><img class="shelf-cover" src="assets/book-10-secrets.jpg" alt="Okładka książki Parkinson's Treatment: 10 Secrets to a Happier Life" width="333" height="500" loading="lazy" decoding="async" /></div>
               </div>
               <div class="shelf-board" aria-hidden="true"></div>
               <div class="shelf-info">
@@ -20422,7 +20433,7 @@
             </article>
             <article class="shelf-book">
               <div class="shelf-stage">
-                <div class="shelf-cover-wrap"><img class="shelf-cover" src="assets/book-parkinsons-plan.jpg" alt="Okładka książki The Parkinson's Plan" width="258" height="400" loading="lazy" decoding="async" /></div>
+                <div class="shelf-cover-wrap"><img class="shelf-cover" src="assets/book-cover-parkinsons-plan.jpg" alt="Okładka książki The Parkinson's Plan" width="258" height="400" loading="lazy" decoding="async" /></div>
               </div>
               <div class="shelf-board" aria-hidden="true"></div>
               <div class="shelf-info">
@@ -20434,7 +20445,7 @@
             </article>
             <article class="shelf-book">
               <div class="shelf-stage">
-                <div class="shelf-cover-wrap"><img class="shelf-cover" src="assets/book-young-onset-parkinsons.jpg" alt="Okładka książki You Have Young Onset Parkinson's" width="333" height="500" loading="lazy" decoding="async" /></div>
+                <div class="shelf-cover-wrap"><img class="shelf-cover" src="assets/book-cover-young-onset.jpg" alt="Okładka książki You Have Young Onset Parkinson's" width="333" height="500" loading="lazy" decoding="async" /></div>
               </div>
               <div class="shelf-board" aria-hidden="true"></div>
               <div class="shelf-info">
@@ -20446,7 +20457,7 @@
             </article>
             <article class="shelf-book">
               <div class="shelf-stage">
-                <div class="shelf-cover-wrap"><img class="shelf-cover" src="assets/book-no-time-like-future.jpg" alt="Okładka książki No Time Like the Future" width="329" height="500" loading="lazy" decoding="async" /></div>
+                <div class="shelf-cover-wrap"><img class="shelf-cover" src="assets/book-fox.jpg" alt="Okładka książki No Time Like the Future" width="329" height="500" loading="lazy" decoding="async" /></div>
               </div>
               <div class="shelf-board" aria-hidden="true"></div>
               <div class="shelf-info">
@@ -20561,7 +20572,7 @@
             <article class="shelf-book">
               <a class="shelf-book-link" href="https://www.apdaparkinson.org/resources-support/download-publications/" target="_blank" rel="noopener">
                 <span class="shelf-stage">
-                  <span class="shelf-cover-wrap"><img class="shelf-cover shelf-cover-contain" src="assets/booklet-pd-overview.jpg" alt="Capa do Parkinson's Disease: An Overview (APDA)" width="460" height="595" loading="lazy" decoding="async" /></span>
+                  <span class="shelf-cover-wrap"><img class="shelf-cover shelf-cover-contain" src="assets/booklet-shelf-overview.jpg" alt="Capa do Parkinson's Disease: An Overview (APDA)" width="460" height="595" loading="lazy" decoding="async" /></span>
                 </span>
                 <span class="shelf-board" aria-hidden="true"></span>
                 <span class="shelf-info">
@@ -20573,7 +20584,7 @@
             <article class="shelf-book">
               <a class="shelf-book-link" href="https://www.apdaparkinson.org/resources-support/download-publications/" target="_blank" rel="noopener">
                 <span class="shelf-stage">
-                  <span class="shelf-cover-wrap"><img class="shelf-cover shelf-cover-contain" src="assets/booklet-living-well.jpg" alt="Capa do Living Well with Parkinson's Disease (APDA)" width="460" height="595" loading="lazy" decoding="async" /></span>
+                  <span class="shelf-cover-wrap"><img class="shelf-cover shelf-cover-contain" src="assets/booklet-shelf-living-well.jpg" alt="Capa do Living Well with Parkinson's Disease (APDA)" width="460" height="595" loading="lazy" decoding="async" /></span>
                 </span>
                 <span class="shelf-board" aria-hidden="true"></span>
                 <span class="shelf-info">
@@ -20585,7 +20596,7 @@
             <article class="shelf-book">
               <a class="shelf-book-link" href="https://www.apdaparkinson.org/resources-support/download-publications/" target="_blank" rel="noopener">
                 <span class="shelf-stage">
-                  <span class="shelf-cover-wrap"><img class="shelf-cover shelf-cover-contain" src="assets/booklet-caring.jpg" alt="Capa do Caring for a Person With Parkinson's Disease and Yourself (APDA)" width="460" height="595" loading="lazy" decoding="async" /></span>
+                  <span class="shelf-cover-wrap"><img class="shelf-cover shelf-cover-contain" src="assets/booklet-shelf-caring.jpg" alt="Capa do Caring for a Person With Parkinson's Disease and Yourself (APDA)" width="460" height="595" loading="lazy" decoding="async" /></span>
                 </span>
                 <span class="shelf-board" aria-hidden="true"></span>
                 <span class="shelf-info">
@@ -20597,7 +20608,7 @@
             <article class="shelf-book">
               <a class="shelf-book-link" href="https://d2icp22po6iej.cloudfront.net/wp-content/uploads/2020/01/PADRECC-WEB-Booklet-Final.pdf" target="_blank" rel="noopener">
                 <span class="shelf-stage">
-                  <span class="shelf-cover-wrap"><img class="shelf-cover shelf-cover-contain" src="assets/booklet-veterans.jpg" alt="Capa do Helping Those Who Serve: Parkinson's Disease Information for the Veterans Community (APDA)" width="460" height="711" loading="lazy" decoding="async" /></span>
+                  <span class="shelf-cover-wrap"><img class="shelf-cover shelf-cover-contain" src="assets/booklet-shelf-veterans.jpg" alt="Capa do Helping Those Who Serve: Parkinson's Disease Information for the Veterans Community (APDA)" width="460" height="711" loading="lazy" decoding="async" /></span>
                 </span>
                 <span class="shelf-board" aria-hidden="true"></span>
                 <span class="shelf-info">
@@ -20609,7 +20620,7 @@
             <article class="shelf-book">
               <a class="shelf-book-link" href="https://www.apdaparkinson.org/resources-support/download-publications/" target="_blank" rel="noopener">
                 <span class="shelf-stage">
-                  <span class="shelf-cover-wrap"><img class="shelf-cover shelf-cover-contain" src="assets/booklet-teen.jpg" alt="Capa do Talking to Your Teen About Parkinson's Disease (APDA)" width="460" height="595" loading="lazy" decoding="async" /></span>
+                  <span class="shelf-cover-wrap"><img class="shelf-cover shelf-cover-contain" src="assets/booklet-shelf-teen.jpg" alt="Capa do Talking to Your Teen About Parkinson's Disease (APDA)" width="460" height="595" loading="lazy" decoding="async" /></span>
                 </span>
                 <span class="shelf-board" aria-hidden="true"></span>
                 <span class="shelf-info">
@@ -20621,7 +20632,7 @@
             <article class="shelf-book">
               <a class="shelf-book-link" href="https://www.apdaparkinson.org/resources-support/download-publications/" target="_blank" rel="noopener">
                 <span class="shelf-stage">
-                  <span class="shelf-cover-wrap"><img class="shelf-cover shelf-cover-contain" src="assets/booklet-mommy.jpg" alt="Capa do My Mommy Has Parkinson's Disease (APDA)" width="460" height="298" loading="lazy" decoding="async" /></span>
+                  <span class="shelf-cover-wrap"><img class="shelf-cover shelf-cover-contain" src="assets/booklet-shelf-mommy.jpg" alt="Capa do My Mommy Has Parkinson's Disease (APDA)" width="460" height="298" loading="lazy" decoding="async" /></span>
                 </span>
                 <span class="shelf-board" aria-hidden="true"></span>
                 <span class="shelf-info">
@@ -20633,7 +20644,7 @@
             <article class="shelf-book">
               <a class="shelf-book-link" href="https://www.apdaparkinson.org/resources-support/download-publications/" target="_blank" rel="noopener">
                 <span class="shelf-stage">
-                  <span class="shelf-cover-wrap"><img class="shelf-cover shelf-cover-contain" src="assets/booklet-cognitive.jpg" alt="Capa do Cognitive Changes (APDA)" width="460" height="595" loading="lazy" decoding="async" /></span>
+                  <span class="shelf-cover-wrap"><img class="shelf-cover shelf-cover-contain" src="assets/booklet-shelf-cognitive.jpg" alt="Capa do Cognitive Changes (APDA)" width="460" height="595" loading="lazy" decoding="async" /></span>
                 </span>
                 <span class="shelf-board" aria-hidden="true"></span>
                 <span class="shelf-info">
@@ -20645,7 +20656,7 @@
             <article class="shelf-book">
               <a class="shelf-book-link" href="https://www.apdaparkinson.org/resources-support/download-publications/" target="_blank" rel="noopener">
                 <span class="shelf-stage">
-                  <span class="shelf-cover-wrap"><img class="shelf-cover shelf-cover-contain" src="assets/booklet-medications-avoid.jpg" alt="Capa do Medications to Avoid (APDA)" width="460" height="595" loading="lazy" decoding="async" /></span>
+                  <span class="shelf-cover-wrap"><img class="shelf-cover shelf-cover-contain" src="assets/booklet-shelf-medications.jpg" alt="Capa do Medications to Avoid (APDA)" width="460" height="595" loading="lazy" decoding="async" /></span>
                 </span>
                 <span class="shelf-board" aria-hidden="true"></span>
                 <span class="shelf-info">
@@ -20667,7 +20678,7 @@
           <div class="bookshelf">
             <article class="shelf-book">
               <div class="shelf-stage">
-                <div class="shelf-cover-wrap"><img class="shelf-cover" src="assets/book-ending-parkinsons.jpg" alt="Capa do livro Ending Parkinson's Disease" width="323" height="500" loading="lazy" decoding="async" /></div>
+                <div class="shelf-cover-wrap"><img class="shelf-cover" src="assets/book-ending-pd.jpg" alt="Capa do livro Ending Parkinson's Disease" width="323" height="500" loading="lazy" decoding="async" /></div>
               </div>
               <div class="shelf-board" aria-hidden="true"></div>
               <div class="shelf-info">
@@ -20679,7 +20690,7 @@
             </article>
             <article class="shelf-book">
               <div class="shelf-stage">
-                <div class="shelf-cover-wrap"><img class="shelf-cover shelf-cover-contain" src="assets/book-every-victory-counts.jpg" alt="Capa do livro Every Victory Counts" width="308" height="400" loading="lazy" decoding="async" /></div>
+                <div class="shelf-cover-wrap"><img class="shelf-cover shelf-cover-contain" src="assets/book-cover-every-victory-counts.jpg" alt="Capa do livro Every Victory Counts" width="308" height="400" loading="lazy" decoding="async" /></div>
               </div>
               <div class="shelf-board" aria-hidden="true"></div>
               <div class="shelf-info">
@@ -20691,7 +20702,7 @@
             </article>
             <article class="shelf-book">
               <div class="shelf-stage">
-                <div class="shelf-cover-wrap"><img class="shelf-cover shelf-cover-contain" src="assets/book-parkinsons-for-dummies.jpg" alt="Capa do livro Parkinson's Disease For Dummies" width="500" height="628" loading="lazy" decoding="async" /></div>
+                <div class="shelf-cover-wrap"><img class="shelf-cover shelf-cover-contain" src="assets/book-cover-parkinsons-for-dummies.jpg" alt="Capa do livro Parkinson's Disease For Dummies" width="500" height="628" loading="lazy" decoding="async" /></div>
               </div>
               <div class="shelf-board" aria-hidden="true"></div>
               <div class="shelf-info">
@@ -20703,7 +20714,7 @@
             </article>
             <article class="shelf-book">
               <div class="shelf-stage">
-                <div class="shelf-cover-wrap"><img class="shelf-cover" src="assets/book-parkinsons-treatment.jpg" alt="Capa do livro Parkinson's Treatment: 10 Secrets to a Happier Life" width="333" height="500" loading="lazy" decoding="async" /></div>
+                <div class="shelf-cover-wrap"><img class="shelf-cover" src="assets/book-10-secrets.jpg" alt="Capa do livro Parkinson's Treatment: 10 Secrets to a Happier Life" width="333" height="500" loading="lazy" decoding="async" /></div>
               </div>
               <div class="shelf-board" aria-hidden="true"></div>
               <div class="shelf-info">
@@ -20740,7 +20751,7 @@
             </article>
             <article class="shelf-book">
               <div class="shelf-stage">
-                <div class="shelf-cover-wrap"><img class="shelf-cover" src="assets/book-parkinsons-plan.jpg" alt="Capa do livro The Parkinson's Plan" width="258" height="400" loading="lazy" decoding="async" /></div>
+                <div class="shelf-cover-wrap"><img class="shelf-cover" src="assets/book-cover-parkinsons-plan.jpg" alt="Capa do livro The Parkinson's Plan" width="258" height="400" loading="lazy" decoding="async" /></div>
               </div>
               <div class="shelf-board" aria-hidden="true"></div>
               <div class="shelf-info">
@@ -20752,7 +20763,7 @@
             </article>
             <article class="shelf-book">
               <div class="shelf-stage">
-                <div class="shelf-cover-wrap"><img class="shelf-cover" src="assets/book-young-onset-parkinsons.jpg" alt="Capa do livro You Have Young Onset Parkinson's" width="333" height="500" loading="lazy" decoding="async" /></div>
+                <div class="shelf-cover-wrap"><img class="shelf-cover" src="assets/book-cover-young-onset.jpg" alt="Capa do livro You Have Young Onset Parkinson's" width="333" height="500" loading="lazy" decoding="async" /></div>
               </div>
               <div class="shelf-board" aria-hidden="true"></div>
               <div class="shelf-info">
@@ -20764,7 +20775,7 @@
             </article>
             <article class="shelf-book">
               <div class="shelf-stage">
-                <div class="shelf-cover-wrap"><img class="shelf-cover" src="assets/book-no-time-like-future.jpg" alt="Capa do livro No Time Like the Future" width="329" height="500" loading="lazy" decoding="async" /></div>
+                <div class="shelf-cover-wrap"><img class="shelf-cover" src="assets/book-fox.jpg" alt="Capa do livro No Time Like the Future" width="329" height="500" loading="lazy" decoding="async" /></div>
               </div>
               <div class="shelf-board" aria-hidden="true"></div>
               <div class="shelf-info">
@@ -20998,7 +21009,7 @@
       <p>When someone you love has Parkinson's, you live with it too. Here is APDA's guidance for care partners — and Rhode Island support that starts with a group led by our own chapter.</p>
       </div>
       <figure class="page-hero-photo">
-        <img src="assets/walk2021-frame-trio.jpg" alt="Joseph Golomboski (right) with friends behind the APDA photo frame at the 2021 Rhode Island Optimism Walk" width="1345" height="2017" loading="lazy" decoding="async" />
+        <img src="assets/walk2021-frame-trio.jpg" alt="Joseph Golomboski (right) with friends behind the APDA photo frame at the 2021 Rhode Island Optimism Walk" width="2690" height="4034" loading="lazy" decoding="async" />
       </figure>
     </div>
   </section>
@@ -26015,15 +26026,15 @@
 </script>
 
 <script>
-  // Skip link: a bare "#app" href would be read by the hash
-  // router as a route change, so intercept the click and move
-  // focus to <main> directly instead.
+  // Skip link: move keyboard focus to the main content without
+  // changing the URL — the hash router would read a bare #app
+  // hash as a route and send the reader home.
   (function () {
     var link = document.querySelector(".skip-link");
     var main = document.getElementById("app");
     if (!link || !main) { return; }
-    link.addEventListener("click", function (event) {
-      event.preventDefault();
+    link.addEventListener("click", function (e) {
+      e.preventDefault();
       main.focus({ preventScroll: true });
       main.scrollIntoView();
     });
@@ -28529,9 +28540,9 @@
     };
     var MONTHS = { january: 1, february: 2, march: 3, april: 4, may: 5, june: 6, july: 7, august: 8, september: 9, october: 10, november: 11, december: 12 };
     var ICS_FILES = {
-      "20261201": "assets/giving-tuesday-2026.ics",
-      "20261205": "assets/apponaug-winterfest-2026.ics",
-      "20270312": "assets/magic-of-hope-gala-2027.ics"
+      "20261201": "assets/giving-tuesday.ics",
+      "20261205": "assets/apponaug-winterfest.ics",
+      "20270312": "assets/magic-of-hope-gala.ics"
     };
     var PLACES = {
       "The Last Resort": "The Last Resort, Smithfield, RI",
