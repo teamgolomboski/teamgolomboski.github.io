@@ -17,6 +17,40 @@
 <meta name="twitter:image" content="https://teamgolomboski.com/assets/hero-walk-2026.jpg" />
 <title>Team Golomboski | Rhode Island Parkinson's Fundraising</title>
 <link rel="icon" type="image/png" href="assets/favicon-g.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "name": "Team Golomboski",
+   "url": "https://teamgolomboski.com/",
+   "logo": "https://teamgolomboski.com/assets/favicon-g.png",
+   "email": "teamgolomboski@gmail.com",
+   "telephone": "+1-401-258-4957",
+   "foundingDate": "2014",
+   "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "296 Warwick Neck Avenue",
+    "addressLocality": "Warwick",
+    "addressRegion": "RI",
+    "postalCode": "02889",
+    "addressCountry": "US"
+   },
+   "sameAs": [
+    "https://www.facebook.com/TeamGolomboski",
+    "https://www.instagram.com/teamgolomboski"
+   ]
+  },
+  {
+   "@type": "WebSite",
+   "name": "Team Golomboski",
+   "url": "https://teamgolomboski.com/"
+  }
+ ]
+}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Newsreader:ital,opsz,wght@1,6..72,500&display=swap" rel="stylesheet">
@@ -3902,10 +3936,9 @@
 </style>
 <style>
   /* ==========================================================
-     HOLIDAY COVER (Dec 6, 2026) — for the holidays the home
-     hero photo itself is Warwick City Hall in Apponaug with
-     snow in the air (assets/christmas-city-hall.jpg) on all
-     four language home twins. Everything else about the
+     ROCK HERO COVER (Dec 28, 2026) — home hero photo is the
+     Rock the Resort crowd (assets/rock-resort-crowd.jpg,
+     hands raised toward the band) on all four home twins. Everything else about the
      hero — headline, founded line, buttons, navy overlay —
      is the standard hero; the seasonal greeting itself lives
      in the holiday pop-up (next block), not on the cover.
@@ -3917,81 +3950,9 @@
      near-square, the full height shows, and the horizontal
      crop is centered so the tower and both clocks stay in.
      ========================================================== */
-  .hero img.hero-bg-seasonal{object-position:50% 16%}
+  .hero img.hero-bg-seasonal{object-position:50% 35%}
   @media (max-width:768px){
-    .hero img.hero-bg-seasonal{object-position:56% 50%}
-  }
-</style>
-<style>
-  /* ==========================================================
-     HOLIDAY POP-UP + SNOW (Dec 6, 2026) — a once-per-visitor
-     greeting card on the homepage only (one twin per home
-     language, inside each home page block), carrying the
-     family-with-Santa photo and the seasonal greeting, plus
-     a falling-snow layer in exactly two places: over the
-     home hero's City Hall cover photo and over the pop-up's
-     photo. The snow is tiled flake layers moved by transform
-     only, clipped to its element, paused off-screen by the
-     script at the end of <body>, and hidden entirely under
-     calm motion (html.tg-motion) or prefers-reduced-motion.
-     Palette is navy / green / white only — no orange.
-     ========================================================== */
-  .tg-snow{position:absolute;inset:0;overflow:hidden;pointer-events:none}
-  .hero .tg-snow{z-index:1}
-  .tg-snow-layer{position:absolute;left:0;right:0;bottom:0;background-repeat:repeat;will-change:transform}
-  .tg-snow-far{top:-180px;background-size:180px 180px;opacity:.55;animation:tg-snow-fall-far 15s linear infinite;
-    background-image:
-      radial-gradient(circle at 22px 30px,rgba(255,255,255,.95) 0 1.4px,transparent 2.4px),
-      radial-gradient(circle at 74px 96px,rgba(255,255,255,.9) 0 1.2px,transparent 2.2px),
-      radial-gradient(circle at 128px 52px,rgba(255,255,255,.95) 0 1.5px,transparent 2.5px),
-      radial-gradient(circle at 160px 138px,rgba(255,255,255,.85) 0 1.2px,transparent 2.2px),
-      radial-gradient(circle at 46px 158px,rgba(255,255,255,.9) 0 1.3px,transparent 2.3px),
-      radial-gradient(circle at 102px 168px,rgba(255,255,255,.85) 0 1.1px,transparent 2.1px)}
-  .tg-snow-mid{top:-260px;background-size:260px 260px;opacity:.75;animation:tg-snow-fall-mid 10.5s linear infinite;
-    background-image:
-      radial-gradient(circle at 36px 44px,rgba(255,255,255,.95) 0 2.2px,transparent 3.4px),
-      radial-gradient(circle at 118px 130px,rgba(255,255,255,.9) 0 2px,transparent 3.2px),
-      radial-gradient(circle at 196px 70px,rgba(255,255,255,.95) 0 2.4px,transparent 3.6px),
-      radial-gradient(circle at 232px 204px,rgba(255,255,255,.9) 0 2px,transparent 3.2px),
-      radial-gradient(circle at 70px 222px,rgba(255,255,255,.92) 0 2.1px,transparent 3.3px),
-      radial-gradient(circle at 162px 246px,rgba(255,255,255,.88) 0 1.9px,transparent 3.1px)}
-  .tg-snow-near{top:-340px;background-size:340px 340px;opacity:.9;animation:tg-snow-fall-near 7.5s linear infinite;
-    background-image:
-      radial-gradient(circle at 52px 60px,rgba(255,255,255,.95) 0 3.2px,transparent 5px),
-      radial-gradient(circle at 170px 170px,rgba(255,255,255,.9) 0 2.8px,transparent 4.6px),
-      radial-gradient(circle at 268px 96px,rgba(255,255,255,.95) 0 3.4px,transparent 5.2px),
-      radial-gradient(circle at 308px 272px,rgba(255,255,255,.88) 0 2.7px,transparent 4.5px),
-      radial-gradient(circle at 96px 296px,rgba(255,255,255,.92) 0 3px,transparent 4.8px)}
-  @keyframes tg-snow-fall-far{from{transform:translate3d(0,0,0)}to{transform:translate3d(0,180px,0)}}
-  @keyframes tg-snow-fall-mid{from{transform:translate3d(0,0,0)}to{transform:translate3d(0,260px,0)}}
-  @keyframes tg-snow-fall-near{from{transform:translate3d(0,0,0)}to{transform:translate3d(0,340px,0)}}
-  .tg-snow.tg-snow-paused .tg-snow-layer{animation-play-state:paused}
-  html.tg-motion .tg-snow{display:none}
-  @media (prefers-reduced-motion: reduce){ .tg-snow{display:none} }
-
-  .holiday-popup{position:fixed;inset:0;z-index:130;display:grid;place-items:center;padding:20px;background:rgba(7,26,48,.72);animation:holiday-popup-fade .35s ease}
-  .holiday-popup[hidden]{display:none}
-  @keyframes holiday-popup-fade{from{opacity:0}to{opacity:1}}
-  html.tg-motion .holiday-popup{animation:none}
-  @media (prefers-reduced-motion: reduce){ .holiday-popup{animation:none} }
-  .holiday-popup-card{position:relative;width:100%;max-width:760px;max-height:calc(100dvh - 40px);overflow-y:auto;background:#fff;border:1px solid #d3dde7;border-radius:var(--radius);box-shadow:0 24px 60px rgba(3,12,24,.45);display:grid;grid-template-columns:340px 1fr}
-  .holiday-popup-photo{position:relative;margin:0;overflow:hidden;border-radius:var(--radius) 0 0 var(--radius)}
-  .holiday-popup-photo img{width:100%;height:auto;display:block}
-  .holiday-popup-text{padding:38px 40px 38px 36px;display:flex;flex-direction:column;justify-content:center}
-  .holiday-popup-rule{width:56px;height:4px;border-radius:99px;background:var(--green);margin-bottom:18px}
-  .holiday-popup-title{font-family:"Archivo",system-ui,sans-serif;font-size:clamp(1.65rem,4vw,2.15rem);font-weight:900;line-height:1.12;letter-spacing:-.01em;color:#0a2340;margin:0}
-  .holiday-popup-body{font-size:1.08rem;line-height:1.6;color:#33475c;margin:16px 0 0}
-  .holiday-popup-close{position:absolute;top:12px;right:12px;z-index:2;width:48px;height:48px;border-radius:50%;border:2px solid #0a2340;background:#fff;color:#0a2340;font-size:1.55rem;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0 0 3px;box-shadow:0 4px 14px rgba(3,12,24,.25)}
-  .holiday-popup-close:hover{background:#eef3f8}
-  .holiday-popup-close:focus-visible{outline:3px solid #005eb8;outline-offset:2px}
-  body.holiday-popup-lock{overflow:hidden}
-  @media (max-width:640px){
-    .holiday-popup{padding:16px}
-    .holiday-popup-card{grid-template-columns:1fr;max-width:420px;max-height:calc(100dvh - 32px)}
-    .holiday-popup-photo{border-radius:var(--radius) var(--radius) 0 0}
-    .holiday-popup-text{padding:26px 26px 30px}
-    .holiday-popup-title{font-size:1.6rem}
-    .holiday-popup-body{font-size:1.02rem;margin-top:12px}
+    .hero img.hero-bg-seasonal{object-position:50% 30%}
   }
 </style>
 <script>
@@ -4357,9 +4318,8 @@
 
   <section class="hero" aria-label="Introduction">
     <div class="hero-slides">
-      <img class="hero-bg is-active hero-bg-seasonal" src="assets/christmas-city-hall.jpg" alt="Warwick City Hall in Apponaug, with snow in the air" loading="eager" fetchpriority="high" decoding="async" />
+      <img class="hero-bg is-active hero-bg-seasonal" src="assets/rock-resort-crowd.jpg" alt="The crowd with hands raised for the band at Rock the Resort" loading="eager" fetchpriority="high" decoding="async" />
     </div>
-    <div class="tg-snow" aria-hidden="true"><span class="tg-snow-layer tg-snow-far"></span><span class="tg-snow-layer tg-snow-mid"></span><span class="tg-snow-layer tg-snow-near"></span></div>
     <div class="wrap">
       <div class="hero-inner">
         <h1>Standing Strong<br>Against <span class="accent">Parkinson's<br>Disease</span></h1>
@@ -4473,6 +4433,14 @@
         <h2>Upcoming Events</h2>
       </div>
       <div class="gift-grid gift-grid-2 home-events-grid">
+        <article class="gift-card">
+          <div class="gift-body">
+            <span class="event-badge event-badge-chapter">APDA Rhode Island Chapter Event</span>
+            <h3>Warwick Mall Expo</h3>
+            <p>APDA Rhode Island information table — Saturday, January 9, 2027, 11:00 AM–4:00 PM at Warwick Mall, Warwick. Stop by for Parkinson's resources and information. No sales — just education and support.</p>
+            <p style="margin-top:10px">Add to calendar: <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Warwick%20Mall%20Expo&dates=20270109T110000/20270109T160000&ctz=America/New_York&details=APDA%20Rhode%20Island%20education%20and%20information%20table.%20No%20sales.%20Event%20page%3A%20https%3A//teamgolomboski.com/%23/events&location=Warwick%20Mall%2C%20Warwick%2C%20RI" target="_blank" rel="noopener">Google</a> &middot; <a href="assets/warwick-mall-expo.ics">Apple / Outlook</a> &middot; <a href="https://www.google.com/maps/dir/?api=1&destination=Warwick%20Mall%2C%20Warwick%2C%20RI" target="_blank" rel="noopener">Get Directions</a></p>
+          </div>
+        </article>
         <article class="gift-card">
           <div class="gift-body">
             <span class="event-badge event-badge-chapter">APDA Rhode Island Chapter Event</span>
@@ -4928,30 +4896,14 @@
   <!-- Holiday greeting pop-up (EN twin): shown once per
        visitor on the homepage only; see the script at the end of
        <body>. The photo is shown whole at its square aspect. -->
-  <div class="holiday-popup" id="holidayPopup" data-holiday-lang="en" hidden>
-    <div class="holiday-popup-card" role="dialog" aria-modal="true" aria-labelledby="holidayPopupTitle">
-      <button type="button" class="holiday-popup-close" aria-label="Close">&times;</button>
-      <figure class="holiday-popup-photo">
-        <img src="assets/family-santa-visit.jpg" alt="The Golomboski family with Santa" width="898" height="898" loading="lazy" decoding="async" />
-        <div class="tg-snow" aria-hidden="true"><span class="tg-snow-layer tg-snow-far"></span><span class="tg-snow-layer tg-snow-mid"></span><span class="tg-snow-layer tg-snow-near"></span></div>
-      </figure>
-      <div class="holiday-popup-text">
-        <div class="holiday-popup-rule" aria-hidden="true"></div>
-        <h2 class="holiday-popup-title" id="holidayPopupTitle">Happy Holidays! from Team Golomboski</h2>
-        <p class="holiday-popup-body">Wishing you health, hope &amp; happiness this season</p>
-      </div>
-    </div>
-  </div>
-
 </div><!-- /page home -->
 
 <div class="page page-es" data-page="home" lang="es">
 
   <section class="hero" aria-label="Introducción">
     <div class="hero-slides">
-      <img class="hero-bg is-active hero-bg-seasonal" src="assets/christmas-city-hall.jpg" alt="El Ayuntamiento de Warwick en Apponaug, con nieve en el aire" loading="eager" fetchpriority="high" decoding="async" />
+      <img class="hero-bg is-active hero-bg-seasonal" src="assets/rock-resort-crowd.jpg" alt="El público con las manos en alto para la banda en Rock the Resort" loading="eager" fetchpriority="high" decoding="async" />
     </div>
-    <div class="tg-snow" aria-hidden="true"><span class="tg-snow-layer tg-snow-far"></span><span class="tg-snow-layer tg-snow-mid"></span><span class="tg-snow-layer tg-snow-near"></span></div>
     <div class="wrap">
       <div class="hero-inner">
         <h1>Firmes y fuertes<br>contra la <span class="accent">enfermedad<br>de Parkinson</span></h1>
@@ -5064,6 +5016,14 @@
         <h2>Próximos eventos</h2>
       </div>
       <div class="gift-grid gift-grid-2 home-events-grid">
+        <article class="gift-card">
+          <div class="gift-body">
+            <span class="event-badge event-badge-chapter">Evento del capítulo APDA Rhode Island</span>
+            <h3>Warwick Mall Expo</h3>
+            <p>Mesa de información de APDA Rhode Island — sábado 9 de enero de 2027, 11:00 AM–4:00 PM en Warwick Mall, Warwick. Pase por recursos e información sobre el Parkinson. Sin ventas: solo educación y apoyo.</p>
+            <p style="margin-top:10px">Agregar al calendario: <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Warwick%20Mall%20Expo&dates=20270109T110000/20270109T160000&ctz=America/New_York&details=APDA%20Rhode%20Island%20education%20and%20information%20table.%20No%20sales.%20Event%20page%3A%20https%3A//teamgolomboski.com/%23/events&location=Warwick%20Mall%2C%20Warwick%2C%20RI" target="_blank" rel="noopener">Google</a> &middot; <a href="assets/warwick-mall-expo.ics">Apple / Outlook</a> &middot; <a href="https://www.google.com/maps/dir/?api=1&destination=Warwick%20Mall%2C%20Warwick%2C%20RI" target="_blank" rel="noopener">Cómo llegar</a></p>
+          </div>
+        </article>
         <article class="gift-card">
           <div class="gift-body">
             <span class="event-badge event-badge-chapter">Evento del capítulo APDA Rhode Island</span>
@@ -5519,30 +5479,14 @@
   <!-- Holiday greeting pop-up (ES twin): shown once per
        visitor on the homepage only; see the script at the end of
        <body>. The photo is shown whole at its square aspect. -->
-  <div class="holiday-popup" id="holidayPopupEs" data-holiday-lang="es" hidden>
-    <div class="holiday-popup-card" role="dialog" aria-modal="true" aria-labelledby="holidayPopupTitleEs">
-      <button type="button" class="holiday-popup-close" aria-label="Cerrar">&times;</button>
-      <figure class="holiday-popup-photo">
-        <img src="assets/family-santa-visit.jpg" alt="La familia Golomboski con Santa Claus" width="898" height="898" loading="lazy" decoding="async" />
-        <div class="tg-snow" aria-hidden="true"><span class="tg-snow-layer tg-snow-far"></span><span class="tg-snow-layer tg-snow-mid"></span><span class="tg-snow-layer tg-snow-near"></span></div>
-      </figure>
-      <div class="holiday-popup-text">
-        <div class="holiday-popup-rule" aria-hidden="true"></div>
-        <h2 class="holiday-popup-title" id="holidayPopupTitleEs">¡Felices Fiestas! de parte de Team Golomboski</h2>
-        <p class="holiday-popup-body">Les deseamos salud, esperanza y felicidad en estas fiestas</p>
-      </div>
-    </div>
-  </div>
-
 </div><!-- /page home (es) -->
 
 <div class="page page-pl" data-page="home" lang="pl">
 
   <section class="hero" aria-label="Wprowadzenie">
     <div class="hero-slides">
-      <img class="hero-bg is-active hero-bg-seasonal" src="assets/christmas-city-hall.jpg" alt="Warwick City Hall w Apponaug ze śniegiem w powietrzu" loading="eager" fetchpriority="high" decoding="async" />
+      <img class="hero-bg is-active hero-bg-seasonal" src="assets/rock-resort-crowd.jpg" alt="Tłum z rękami uniesionymi dla zespołu na Rock the Resort" loading="eager" fetchpriority="high" decoding="async" />
     </div>
-    <div class="tg-snow" aria-hidden="true"><span class="tg-snow-layer tg-snow-far"></span><span class="tg-snow-layer tg-snow-mid"></span><span class="tg-snow-layer tg-snow-near"></span></div>
     <div class="wrap">
       <div class="hero-inner">
         <h1>Stoimy mocno<br>przeciw <span class="accent">chorobie<br>Parkinsona</span></h1>
@@ -5655,6 +5599,14 @@
         <h2>Nadchodzące wydarzenia</h2>
       </div>
       <div class="gift-grid gift-grid-2 home-events-grid">
+        <article class="gift-card">
+          <div class="gift-body">
+            <span class="event-badge event-badge-chapter">Wydarzenie oddziału APDA Rhode Island</span>
+            <h3>Warwick Mall Expo</h3>
+            <p>Stoisko informacyjne APDA Rhode Island — sobota, 9 stycznia 2027, 11:00–16:00 w Warwick Mall w Warwick. Zapraszamy po materiały i informacje o chorobie Parkinsona. Bez sprzedaży — tylko edukacja i wsparcie.</p>
+            <p style="margin-top:10px">Dodaj do kalendarza: <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Warwick%20Mall%20Expo&dates=20270109T110000/20270109T160000&ctz=America/New_York&details=APDA%20Rhode%20Island%20education%20and%20information%20table.%20No%20sales.%20Event%20page%3A%20https%3A//teamgolomboski.com/%23/events&location=Warwick%20Mall%2C%20Warwick%2C%20RI" target="_blank" rel="noopener">Google</a> &middot; <a href="assets/warwick-mall-expo.ics">Apple / Outlook</a> &middot; <a href="https://www.google.com/maps/dir/?api=1&destination=Warwick%20Mall%2C%20Warwick%2C%20RI" target="_blank" rel="noopener">Wskazówki dojazdu</a></p>
+          </div>
+        </article>
         <article class="gift-card">
           <div class="gift-body">
             <span class="event-badge event-badge-chapter">Wydarzenie oddziału APDA Rhode Island</span>
@@ -6110,30 +6062,14 @@
   <!-- Holiday greeting pop-up (PL twin): shown once per
        visitor on the homepage only; see the script at the end of
        <body>. The photo is shown whole at its square aspect. -->
-  <div class="holiday-popup" id="holidayPopupPl" data-holiday-lang="pl" hidden>
-    <div class="holiday-popup-card" role="dialog" aria-modal="true" aria-labelledby="holidayPopupTitlePl">
-      <button type="button" class="holiday-popup-close" aria-label="Zamknij">&times;</button>
-      <figure class="holiday-popup-photo">
-        <img src="assets/family-santa-visit.jpg" alt="Rodzina Golomboski z Mikołajem" width="898" height="898" loading="lazy" decoding="async" />
-        <div class="tg-snow" aria-hidden="true"><span class="tg-snow-layer tg-snow-far"></span><span class="tg-snow-layer tg-snow-mid"></span><span class="tg-snow-layer tg-snow-near"></span></div>
-      </figure>
-      <div class="holiday-popup-text">
-        <div class="holiday-popup-rule" aria-hidden="true"></div>
-        <h2 class="holiday-popup-title" id="holidayPopupTitlePl">Wesołych Świąt! od Team Golomboski</h2>
-        <p class="holiday-popup-body">Życzymy Państwu zdrowia, nadziei i szczęścia w te święta</p>
-      </div>
-    </div>
-  </div>
-
 </div><!-- /page home (pl) -->
 
 <div class="page page-pt" data-page="home" lang="pt">
 
   <section class="hero" aria-label="Introdução">
     <div class="hero-slides">
-      <img class="hero-bg is-active hero-bg-seasonal" src="assets/christmas-city-hall.jpg" alt="A Câmara Municipal de Warwick em Apponaug, com neve no ar" loading="eager" fetchpriority="high" decoding="async" />
+      <img class="hero-bg is-active hero-bg-seasonal" src="assets/rock-resort-crowd.jpg" alt="A multidão com as mãos levantadas para a banda no Rock the Resort" loading="eager" fetchpriority="high" decoding="async" />
     </div>
-    <div class="tg-snow" aria-hidden="true"><span class="tg-snow-layer tg-snow-far"></span><span class="tg-snow-layer tg-snow-mid"></span><span class="tg-snow-layer tg-snow-near"></span></div>
     <div class="wrap">
       <div class="hero-inner">
         <h1>Firmes<br>Contra a <span class="accent">Doença de<br>Parkinson</span></h1>
@@ -6246,6 +6182,14 @@
         <h2>Próximos Eventos</h2>
       </div>
       <div class="gift-grid gift-grid-2 home-events-grid">
+        <article class="gift-card">
+          <div class="gift-body">
+            <span class="event-badge event-badge-chapter">Evento do Capítulo APDA Rhode Island</span>
+            <h3>Warwick Mall Expo</h3>
+            <p>Mesa de informações da APDA Rhode Island — sábado, 9 de janeiro de 2027, 11:00 AM–4:00 PM no Warwick Mall, Warwick. Passe para obter recursos e informações sobre Parkinson. Sem vendas — apenas educação e apoio.</p>
+            <p style="margin-top:10px">Adicionar ao calendário: <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Warwick%20Mall%20Expo&dates=20270109T110000/20270109T160000&ctz=America/New_York&details=APDA%20Rhode%20Island%20education%20and%20information%20table.%20No%20sales.%20Event%20page%3A%20https%3A//teamgolomboski.com/%23/events&location=Warwick%20Mall%2C%20Warwick%2C%20RI" target="_blank" rel="noopener">Google</a> &middot; <a href="assets/warwick-mall-expo.ics">Apple / Outlook</a> &middot; <a href="https://www.google.com/maps/dir/?api=1&destination=Warwick%20Mall%2C%20Warwick%2C%20RI" target="_blank" rel="noopener">Direções</a></p>
+          </div>
+        </article>
         <article class="gift-card">
           <div class="gift-body">
             <span class="event-badge event-badge-chapter">Evento do Capítulo APDA Rhode Island</span>
@@ -6701,21 +6645,6 @@
   <!-- Holiday greeting pop-up (PT twin): shown once per
        visitor on the homepage only; see the script at the end of
        <body>. The photo is shown whole at its square aspect. -->
-  <div class="holiday-popup" id="holidayPopupPt" data-holiday-lang="pt" hidden>
-    <div class="holiday-popup-card" role="dialog" aria-modal="true" aria-labelledby="holidayPopupTitlePt">
-      <button type="button" class="holiday-popup-close" aria-label="Fechar">&times;</button>
-      <figure class="holiday-popup-photo">
-        <img src="assets/family-santa-visit.jpg" alt="A família Golomboski com o Pai Natal" width="898" height="898" loading="lazy" decoding="async" />
-        <div class="tg-snow" aria-hidden="true"><span class="tg-snow-layer tg-snow-far"></span><span class="tg-snow-layer tg-snow-mid"></span><span class="tg-snow-layer tg-snow-near"></span></div>
-      </figure>
-      <div class="holiday-popup-text">
-        <div class="holiday-popup-rule" aria-hidden="true"></div>
-        <h2 class="holiday-popup-title" id="holidayPopupTitlePt">Boas Festas! da Team Golomboski</h2>
-        <p class="holiday-popup-body">Desejamos-lhe saúde, esperança e felicidade nesta época festiva</p>
-      </div>
-    </div>
-  </div>
-
 </div><!-- /page home (pt) -->
 
 <!-- ============================================================
@@ -11082,7 +11011,7 @@
       <div class="page-hero-text">
       <div class="crumb"><a href="#/">Home</a> · Events</div>
       <h1>Events</h1>
-      <p>A look back at the walks, concerts, and community nights this team has shared — and the people who made each one happen.</p>
+      <p>Upcoming walks, concerts, expos, and community events — plus a look back at the ones this team has shared.</p>
       <p class="events-note">Some events are run by the APDA Rhode Island Chapter. Others are run by Team Golomboski to benefit the chapter — each event is labeled so you know which is which.</p>
       <p class="events-note" style="margin-top:14px">Dates are still being set — leave your email and we&rsquo;ll send a note when a date is announced. No newsletter, just event announcements.</p>
       <p style="margin-top:16px"><a class="btn btn-green" href="https://docs.google.com/forms/d/e/1FAIpQLSc4xazZ-3OW2oWdp5_9vxeTJaGT3rVONodd4uWya2_wjun0_w/viewform" target="_blank" rel="noopener">Get Event Notifications →</a></p>
@@ -11109,6 +11038,7 @@
           <select class="gal-filter-select" id="eventMonthSelect">
             <option value="all">All months</option>
             <option value="tba">Date to be announced</option>
+            <option value="january">January</option>
             <option value="march">March</option>
             <option value="april">April</option>
             <option value="may">May</option>
@@ -11136,12 +11066,27 @@
             <option value="bingo">Bingo</option>
             <option value="fundraiser">Fundraiser</option>
             <option value="awareness">Awareness Month</option>
+            <option value="expo">Community Expo</option>
           </select>
         </div>
         <button type="button" class="event-filter-clear" id="eventFilterClear" hidden>Clear filters</button>
       </div>
       <p class="event-filter-empty" id="eventFilterEmpty" hidden>No events match those filters — try clearing one.</p>
       <div class="event-list" id="eventsList">
+
+        <article class="event-card" data-event-type="chapter" data-event-status="upcoming" data-event-month="january" data-event-category="expo">
+          <div class="event-when">
+            <div class="mo">Jan 9</div>
+            <div class="yr">2027</div>
+            <div class="where">Warwick Mall</div>
+          </div>
+          <div class="event-body">
+            <span class="event-badge event-badge-chapter">APDA Rhode Island Chapter Event</span>
+            <h3>Warwick Mall Expo</h3>
+            <p>APDA Rhode Island information table — Saturday, January 9, 2027, 11:00 AM–4:00 PM at Warwick Mall, Warwick. Stop by for Parkinson's resources and information. No sales — just education and support.</p>
+            <p style="margin-top:14px">Add to calendar: <a class="more-link" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Warwick%20Mall%20Expo&amp;dates=20270109T110000/20270109T160000&amp;ctz=America/New_York&amp;details=APDA%20Rhode%20Island%20education%20and%20information%20table.%20No%20sales.%20Event%20page%3A%20https%3A//teamgolomboski.com/%23/events&amp;location=Warwick%20Mall%2C%20Warwick%2C%20RI" target="_blank" rel="noopener">Google Calendar</a> &middot; <a class="more-link" href="assets/warwick-mall-expo.ics">Apple / Outlook (.ics)</a></p>
+          </div>
+        </article>
 
         <article class="event-card" data-event-type="chapter" data-event-status="upcoming" data-event-month="march" data-event-category="gala">
           <div class="event-when">
@@ -11404,7 +11349,7 @@
       <div class="page-hero-text">
       <div class="crumb"><a href="#/">Inicio</a> · Eventos</div>
       <h1>Eventos</h1>
-      <p>Un repaso a las caminatas, los conciertos y las noches comunitarias que este equipo ha compartido — y las personas que hicieron posible cada uno.</p>
+      <p>Próximas caminatas, conciertos, expos y eventos comunitarios, además de un repaso a los que este equipo ha compartido.</p>
       <p class="events-note">Algunos eventos los organiza el capítulo APDA Rhode Island. Otros los organiza Team Golomboski a beneficio del capítulo — cada evento está etiquetado para que usted sepa cuál es cuál.</p>
       <p class="events-note" style="margin-top:14px">Las fechas aún se están definiendo — deje su correo electrónico y le avisaremos cuando se anuncie una fecha. Sin boletín, solo anuncios de eventos.</p>
       <p style="margin-top:16px"><a class="btn btn-green" href="https://docs.google.com/forms/d/e/1FAIpQLSc4xazZ-3OW2oWdp5_9vxeTJaGT3rVONodd4uWya2_wjun0_w/viewform" target="_blank" rel="noopener">Recibir avisos de eventos →</a></p>
@@ -11431,6 +11376,7 @@
           <select class="gal-filter-select" id="eventMonthSelectEs">
             <option value="all">Todos los meses</option>
             <option value="tba">Fecha por anunciar</option>
+            <option value="january">Enero</option>
             <option value="march">Marzo</option>
             <option value="april">Abril</option>
             <option value="may">Mayo</option>
@@ -11458,12 +11404,27 @@
             <option value="bingo">Bingo</option>
             <option value="fundraiser">Recaudación de fondos</option>
             <option value="awareness">Mes de concientización</option>
+            <option value="expo">Expo comunitaria</option>
           </select>
         </div>
         <button type="button" class="event-filter-clear" id="eventFilterClearEs" hidden>Borrar filtros</button>
       </div>
       <p class="event-filter-empty" id="eventFilterEmptyEs" hidden>Ningún evento coincide con esos filtros — pruebe borrando uno.</p>
       <div class="event-list" id="eventsListEs">
+
+        <article class="event-card" data-event-type="chapter" data-event-status="upcoming" data-event-month="january" data-event-category="expo">
+          <div class="event-when">
+            <div class="mo">9 ene</div>
+            <div class="yr">2027</div>
+            <div class="where">Warwick Mall</div>
+          </div>
+          <div class="event-body">
+            <span class="event-badge event-badge-chapter">Evento del capítulo APDA Rhode Island</span>
+            <h3>Warwick Mall Expo</h3>
+            <p>Mesa de información de APDA Rhode Island — sábado 9 de enero de 2027, 11:00 AM–4:00 PM en Warwick Mall, Warwick. Pase por recursos e información sobre el Parkinson. Sin ventas: solo educación y apoyo.</p>
+            <p style="margin-top:14px">Agregar al calendario: <a class="more-link" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Warwick%20Mall%20Expo&amp;dates=20270109T110000/20270109T160000&amp;ctz=America/New_York&amp;details=APDA%20Rhode%20Island%20education%20and%20information%20table.%20No%20sales.%20Event%20page%3A%20https%3A//teamgolomboski.com/%23/events&amp;location=Warwick%20Mall%2C%20Warwick%2C%20RI" target="_blank" rel="noopener">Google Calendar</a> &middot; <a class="more-link" href="assets/warwick-mall-expo.ics">Apple / Outlook (.ics)</a></p>
+          </div>
+        </article>
 
         <article class="event-card" data-event-type="chapter" data-event-status="upcoming" data-event-month="march" data-event-category="gala">
           <div class="event-when">
@@ -11726,7 +11687,7 @@
       <div class="page-hero-text">
       <div class="crumb"><a href="#/">Strona główna</a> · Wydarzenia</div>
       <h1>Wydarzenia</h1>
-      <p>Spojrzenie wstecz na marsze, koncerty i wieczory społeczne, które ten zespół dzielił — oraz na ludzi, którzy sprawili, że każde z nich się odbyło.</p>
+      <p>Nadchodzące marsze, koncerty, targi i wydarzenia społeczne — oraz spojrzenie wstecz na te, które ten zespół już dzielił.</p>
       <p class="events-note">Niektóre wydarzenia prowadzi oddział APDA Rhode Island. Inne prowadzi Team Golomboski na rzecz oddziału — każde wydarzenie jest oznaczone, abyś wiedział, które jest które.</p>
       <p class="events-note" style="margin-top:14px">Daty są jeszcze ustalane — zostaw swój adres e-mail, a wyślemy wiadomość, gdy data zostanie ogłoszona. Żadnego newslettera, tylko ogłoszenia o wydarzeniach.</p>
       <p style="margin-top:16px"><a class="btn btn-green" href="https://docs.google.com/forms/d/e/1FAIpQLSc4xazZ-3OW2oWdp5_9vxeTJaGT3rVONodd4uWya2_wjun0_w/viewform" target="_blank" rel="noopener">Otrzymuj powiadomienia o wydarzeniach →</a></p>
@@ -11753,6 +11714,7 @@
           <select class="gal-filter-select" id="eventMonthSelectPl">
             <option value="all">Wszystkie miesiące</option>
             <option value="tba">Data zostanie ogłoszona</option>
+            <option value="january">Styczeń</option>
             <option value="march">Marzec</option>
             <option value="april">Kwiecień</option>
             <option value="may">Maj</option>
@@ -11780,12 +11742,27 @@
             <option value="bingo">Bingo</option>
             <option value="fundraiser">Zbiórka</option>
             <option value="awareness">Miesiąc świadomości</option>
+            <option value="expo">Expo społeczne</option>
           </select>
         </div>
         <button type="button" class="event-filter-clear" id="eventFilterClearPl" hidden>Wyczyść filtry</button>
       </div>
       <p class="event-filter-empty" id="eventFilterEmptyPl" hidden>Żadne wydarzenie nie pasuje do tych filtrów — spróbuj wyczyścić jeden z nich.</p>
       <div class="event-list" id="eventsListPl">
+
+        <article class="event-card" data-event-type="chapter" data-event-status="upcoming" data-event-month="january" data-event-category="expo">
+          <div class="event-when">
+            <div class="mo">9 sty</div>
+            <div class="yr">2027</div>
+            <div class="where">Warwick Mall</div>
+          </div>
+          <div class="event-body">
+            <span class="event-badge event-badge-chapter">Wydarzenie oddziału APDA Rhode Island</span>
+            <h3>Warwick Mall Expo</h3>
+            <p>Stoisko informacyjne APDA Rhode Island — sobota, 9 stycznia 2027, 11:00–16:00 w Warwick Mall w Warwick. Zapraszamy po materiały i informacje o chorobie Parkinsona. Bez sprzedaży — tylko edukacja i wsparcie.</p>
+            <p style="margin-top:14px">Dodaj do kalendarza: <a class="more-link" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Warwick%20Mall%20Expo&amp;dates=20270109T110000/20270109T160000&amp;ctz=America/New_York&amp;details=APDA%20Rhode%20Island%20education%20and%20information%20table.%20No%20sales.%20Event%20page%3A%20https%3A//teamgolomboski.com/%23/events&amp;location=Warwick%20Mall%2C%20Warwick%2C%20RI" target="_blank" rel="noopener">Kalendarz Google</a> &middot; <a class="more-link" href="assets/warwick-mall-expo.ics">Apple / Outlook (.ics)</a></p>
+          </div>
+        </article>
 
         <article class="event-card" data-event-type="chapter" data-event-status="upcoming" data-event-month="march" data-event-category="gala">
           <div class="event-when">
@@ -12048,7 +12025,7 @@
       <div class="page-hero-text">
       <div class="crumb"><a href="#/">Início</a> · Eventos</div>
       <h1>Eventos</h1>
-      <p>Um olhar para trás, para as caminhadas, concertos e noites comunitárias que esta equipa partilhou — e para as pessoas que tornaram cada um possível.</p>
+      <p>Próximas caminhadas, concertos, expos e eventos comunitários — e um olhar para trás, para os que esta equipa já partilhou.</p>
       <p class="events-note">Alguns eventos são organizados pelo Capítulo APDA Rhode Island. Outros são organizados pela Team Golomboski em benefício do capítulo — cada evento está assinalado para saber qual é qual.</p>
       <p class="events-note" style="margin-top:14px">As datas ainda estão a ser definidas — deixe o seu e-mail e enviaremos uma nota quando uma data for anunciada. Sem newsletter, apenas anúncios de eventos.</p>
       <p style="margin-top:16px"><a class="btn btn-green" href="https://docs.google.com/forms/d/e/1FAIpQLSc4xazZ-3OW2oWdp5_9vxeTJaGT3rVONodd4uWya2_wjun0_w/viewform" target="_blank" rel="noopener">Receber Notificações de Eventos →</a></p>
@@ -12075,6 +12052,7 @@
           <select class="gal-filter-select" id="eventMonthSelectPt">
             <option value="all">Todos os meses</option>
             <option value="tba">Data a anunciar</option>
+            <option value="january">Janeiro</option>
             <option value="march">Março</option>
             <option value="april">Abril</option>
             <option value="may">Maio</option>
@@ -12102,12 +12080,27 @@
             <option value="bingo">Bingo</option>
             <option value="fundraiser">Angariação de Fundos</option>
             <option value="awareness">Mês de Sensibilização</option>
+            <option value="expo">Expo comunitária</option>
           </select>
         </div>
         <button type="button" class="event-filter-clear" id="eventFilterClearPt" hidden>Limpar filtros</button>
       </div>
       <p class="event-filter-empty" id="eventFilterEmptyPt" hidden>Nenhum evento corresponde a esses filtros — experimente limpar um deles.</p>
       <div class="event-list" id="eventsListPt">
+
+        <article class="event-card" data-event-type="chapter" data-event-status="upcoming" data-event-month="january" data-event-category="expo">
+          <div class="event-when">
+            <div class="mo">9 jan</div>
+            <div class="yr">2027</div>
+            <div class="where">Warwick Mall</div>
+          </div>
+          <div class="event-body">
+            <span class="event-badge event-badge-chapter">Evento do Capítulo APDA Rhode Island</span>
+            <h3>Warwick Mall Expo</h3>
+            <p>Mesa de informações da APDA Rhode Island — sábado, 9 de janeiro de 2027, 11:00 AM–4:00 PM no Warwick Mall, Warwick. Passe para obter recursos e informações sobre Parkinson. Sem vendas — apenas educação e apoio.</p>
+            <p style="margin-top:14px">Adicionar ao calendário: <a class="more-link" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Warwick%20Mall%20Expo&amp;dates=20270109T110000/20270109T160000&amp;ctz=America/New_York&amp;details=APDA%20Rhode%20Island%20education%20and%20information%20table.%20No%20sales.%20Event%20page%3A%20https%3A//teamgolomboski.com/%23/events&amp;location=Warwick%20Mall%2C%20Warwick%2C%20RI" target="_blank" rel="noopener">Google Calendar</a> &middot; <a class="more-link" href="assets/warwick-mall-expo.ics">Apple / Outlook (.ics)</a></p>
+          </div>
+        </article>
 
         <article class="event-card" data-event-type="chapter" data-event-status="upcoming" data-event-month="march" data-event-category="gala">
           <div class="event-when">
@@ -12527,7 +12520,7 @@
       </div>
       <div class="sponsor-layout">
         <div class="sponsor-copy">
-          <p>Partnering with Rock the Resort puts your business <strong>in front of hundreds of local music fans</strong> while supporting the <strong>APDA RI Chapter</strong> — a great night of music that does real good close to home.</p>
+          <p>Partnering with Rock the Resort puts your business <strong>in front of hundreds of local music fans</strong> while supporting the <strong>APDA RI Chapter</strong> — a great afternoon of music that does real good close to home.</p>
           <p>Net proceeds from the concert benefit <strong>support groups, research, and wellness programs</strong> for Rhode Island families living with Parkinson's disease.</p>
           <ul class="sponsor-benefits">
             <li><span class="sponsor-check" aria-hidden="true">✓</span><span><strong>A room full of local fans:</strong> your business in front of hundreds of concertgoers from across the community.</span></li>
@@ -12790,7 +12783,7 @@
       </div>
       <div class="sponsor-layout">
         <div class="sponsor-copy">
-          <p>Asociarse con Rock the Resort pone a su negocio <strong>frente a cientos de aficionados locales a la música</strong> mientras apoya al <strong>capítulo APDA RI</strong> — una gran noche de música que hace un bien real cerca de casa.</p>
+          <p>Asociarse con Rock the Resort pone a su negocio <strong>frente a cientos de aficionados locales a la música</strong> mientras apoya al <strong>capítulo APDA RI</strong> — una gran tarde de música que hace un bien real cerca de casa.</p>
           <p>Los ingresos netos del concierto benefician <strong>grupos de apoyo, investigación y programas de bienestar</strong> para las familias de Rhode Island que viven con la enfermedad de Parkinson.</p>
           <ul class="sponsor-benefits">
             <li><span class="sponsor-check" aria-hidden="true">✓</span><span><strong>Una sala llena de aficionados locales:</strong> su negocio frente a cientos de asistentes de toda la comunidad.</span></li>
@@ -13053,7 +13046,7 @@
       </div>
       <div class="sponsor-layout">
         <div class="sponsor-copy">
-          <p>Partnerstwo z Rock the Resort stawia twoją firmę <strong>przed setkami lokalnych fanów muzyki</strong>, wspierając jednocześnie <strong>oddział APDA RI</strong> — wspaniały wieczór muzyki, który robi prawdziwe dobro blisko domu.</p>
+          <p>Partnerstwo z Rock the Resort stawia twoją firmę <strong>przed setkami lokalnych fanów muzyki</strong>, wspierając jednocześnie <strong>oddział APDA RI</strong> — wspaniałe popołudnie z muzyką, który robi prawdziwe dobro blisko domu.</p>
           <p>Dochód netto z koncertu zasila <strong>grupy wsparcia, badania i programy dobrego samopoczucia</strong> dla rodzin z Rhode Island żyjących z chorobą Parkinsona.</p>
           <ul class="sponsor-benefits">
             <li><span class="sponsor-check" aria-hidden="true">✓</span><span><strong>Sala pełna lokalnych fanów:</strong> twoja firma przed setkami uczestników koncertu z całej społeczności.</span></li>
@@ -13316,7 +13309,7 @@
       </div>
       <div class="sponsor-layout">
         <div class="sponsor-copy">
-          <p>Ser parceiro do Rock the Resort coloca a sua empresa <strong>perante centenas de fãs locais de música</strong> ao mesmo tempo que apoia o <strong>Capítulo APDA RI</strong> — uma grande noite de música que faz um bem real perto de casa.</p>
+          <p>Ser parceiro do Rock the Resort coloca a sua empresa <strong>perante centenas de fãs locais de música</strong> ao mesmo tempo que apoia o <strong>Capítulo APDA RI</strong> — uma grande tarde de música que faz um bem real perto de casa.</p>
           <p>As receitas líquidas do concerto revertem para <strong>grupos de apoio, investigação e programas de bem-estar</strong> para as famílias de Rhode Island que vivem com a doença de Parkinson.</p>
           <ul class="sponsor-benefits">
             <li><span class="sponsor-check" aria-hidden="true">✓</span><span><strong>Uma sala cheia de fãs locais:</strong> a sua empresa perante centenas de espectadores de toda a comunidade.</span></li>
@@ -14489,7 +14482,7 @@
       <h1>Photo Galleries</h1>
       <p>Photos from the days that built this team. Pick an event and look around — tap any photo to see it larger.</p>
       <p style="margin-top:20px"><a class="btn btn-green" href="https://docs.google.com/forms/d/1_N_JHip9MBmxFSo-G_uxVvmnk9a6cCn0f6lwMW2hR4Q/viewform" target="_blank" rel="noopener">Share Your Photos</a></p>
-      <p class="share-photos-note">Have photos from a walk year or team event? Send them in — every submission is reviewed by the team before anything is posted.</p>
+      <p class="share-photos-note">Have photos from a walk year or team event? Send them in — every submission is reviewed by the team before anything is posted. Google sign-in is required to upload photos.</p>
       </div>
       <figure class="page-hero-photo">
         <img class="ph-faces" src="assets/walk2017-team-group-wide-thumb.jpg" loading="lazy" decoding="async" alt="The whole Team Golomboski at Goddard Memorial State Park — 2017 Rhode Island Optimism Walk" width="1500" height="1450" />
@@ -22487,6 +22480,7 @@
         <a class="btn btn-orange" href="https://www.apdaparkinson.org/community/rhode-island/ways-donate/donate/" target="_blank" rel="noopener">Donate to APDA RI</a>
         <a class="btn btn-green" href="https://docs.google.com/forms/d/1_N_JHip9MBmxFSo-G_uxVvmnk9a6cCn0f6lwMW2hR4Q/viewform" target="_blank" rel="noopener">Share Your Photos</a>
       </div>
+      <p class="share-photos-note">Google sign-in is required to upload photos.</p>
     </div>
   </section>
 
@@ -22580,7 +22574,7 @@
         <div class="rule" aria-hidden="true"></div>
         <h2>Photos &amp; Assets</h2>
       </div>
-      <p>Team photos, walk-day images, and logos are <strong>available on request</strong> — email the media contact above and we'll send what you need for your story or segment.</p>
+      <p>Team photos, walk-day images, and logos are <strong>available on request</strong> — email the media contact below and we'll send what you need for your story or segment.</p>
       <p>For past coverage, see the <a href="#/in-the-news">In the News archive</a>.</p>
       <p>Browse event photos in our <a href="#/galleries">Photo Galleries</a>.</p>
     </div>
@@ -28578,12 +28572,14 @@
     var ICS_FILES = {
       "20261201": "assets/giving-tuesday.ics",
       "20261205": "assets/apponaug-winterfest.ics",
+      "20270109": "assets/warwick-mall-expo.ics",
       "20270312": "assets/magic-of-hope-gala.ics"
     };
     var PLACES = {
       "The Last Resort": "The Last Resort, Smithfield, RI",
       "Omni Providence": "Omni Providence, 1 West Exchange Street, Providence, RI",
-      "Apponaug Village, Warwick": "Apponaug Village, Warwick, RI"
+      "Apponaug Village, Warwick": "Apponaug Village, Warwick, RI",
+      "Warwick Mall": "Warwick Mall, Warwick, RI"
     };
     function pad(n) { return (n < 10 ? "0" : "") + n; }
     function clean(el) { return el ? el.textContent.replace(/\s+/g, " ").replace(/^\s+|\s+$/g, "") : ""; }
@@ -28734,124 +28730,6 @@
         }
       })(pages[p]);
     }
-  })();
-</script>
-<script>
-  // ================================================================
-  // HOLIDAY POP-UP + SNOW (Dec 6, 2026) — homepage only.
-  // The greeting card (one twin per home language, inside each
-  // home page block) appears once per visitor: the localStorage
-  // flag "tg-holiday-popup-2026" is set the moment it is shown,
-  // and a visitor carrying the flag never sees it. It opens about
-  // a second after the homepage becomes the page on screen, and
-  // dismisses by its close button, the Escape key, or a click on
-  // the dimmed backdrop; focus moves to the close button on open
-  // and back to where it was on close, and the page behind is
-  // scroll-locked while it is open. The snow layers (home hero
-  // cover + pop-up photo) pause whenever their element is off
-  // screen; calm motion hides them in CSS.
-  // ================================================================
-  (function () {
-    // Snow: pause each layer stack while it is off screen (the
-    // hidden language twins and the closed pop-up included).
-    var snowStacks = document.querySelectorAll(".tg-snow");
-    if ("IntersectionObserver" in window) {
-      var snowObserver = new IntersectionObserver(function (entries) {
-        for (var i = 0; i < entries.length; i++) {
-          entries[i].target.classList.toggle("tg-snow-paused", !entries[i].isIntersecting);
-        }
-      }, { threshold: 0.01 });
-      for (var n = 0; n < snowStacks.length; n++) { snowObserver.observe(snowStacks[n]); }
-    }
-
-    var FLAG = "tg-holiday-popup-2026";
-    var shown = false;
-    var openPopup = null;
-    var lastFocus = null;
-    var timer = null;
-
-    function flagSet() {
-      try { return !!window.localStorage.getItem(FLAG); }
-      catch (e) { return false; }
-    }
-    function setFlag() {
-      try { window.localStorage.setItem(FLAG, "1"); }
-      catch (e) { /* storage unavailable: shown still guards this visit */ }
-    }
-    function currentRoute() {
-      var parts = window.location.hash.split("#");
-      var routePart = (parts[1] || "").replace(/^\//, "").replace(/\/$/, "");
-      return routePart || "home";
-    }
-    function currentLang() {
-      if (document.body.classList.contains("lang-es")) { return "es"; }
-      if (document.body.classList.contains("lang-pl")) { return "pl"; }
-      if (document.body.classList.contains("lang-pt")) { return "pt"; }
-      return "en";
-    }
-    function otherModalOpen() {
-      return !!document.querySelector(".flipbook.open, .walk-viewer.open");
-    }
-
-    function open() {
-      timer = null;
-      if (shown || openPopup || flagSet() || currentRoute() !== "home") { return; }
-      if (otherModalOpen()) { timer = window.setTimeout(open, 1000); return; }
-      var popup = document.querySelector('.holiday-popup[data-holiday-lang="' + currentLang() + '"]');
-      if (!popup) { return; }
-      shown = true;
-      setFlag();
-      openPopup = popup;
-      lastFocus = document.activeElement;
-      popup.hidden = false;
-      document.body.classList.add("holiday-popup-lock");
-      var closeBtn = popup.querySelector(".holiday-popup-close");
-      if (closeBtn) { closeBtn.focus(); }
-    }
-    function close() {
-      if (!openPopup) { return; }
-      openPopup.hidden = true;
-      openPopup = null;
-      document.body.classList.remove("holiday-popup-lock");
-      if (lastFocus && lastFocus.focus && document.contains(lastFocus)) { lastFocus.focus(); }
-      lastFocus = null;
-    }
-    function schedule() {
-      if (shown || openPopup || flagSet() || currentRoute() !== "home") { return; }
-      if (timer) { window.clearTimeout(timer); }
-      timer = window.setTimeout(open, 1000);
-    }
-
-    var popups = document.querySelectorAll(".holiday-popup");
-    for (var i = 0; i < popups.length; i++) {
-      (function (popup) {
-        popup.addEventListener("click", function (event) {
-          if (event.target === popup) { close(); }
-        });
-        var closeBtn = popup.querySelector(".holiday-popup-close");
-        if (closeBtn) { closeBtn.addEventListener("click", close); }
-      })(popups[i]);
-    }
-    document.addEventListener("keydown", function (event) {
-      if (!openPopup) { return; }
-      if (event.key === "Escape" || event.key === "Esc") { close(); }
-      else if (event.key === "Tab") {
-        // The close button is the dialog's only control: keep
-        // focus inside the dialog while it is open.
-        event.preventDefault();
-        var closeBtn = openPopup.querySelector(".holiday-popup-close");
-        if (closeBtn) { closeBtn.focus(); }
-      }
-    });
-    window.addEventListener("hashchange", function () {
-      if (currentRoute() !== "home") {
-        if (timer) { window.clearTimeout(timer); timer = null; }
-        close();
-      } else {
-        schedule();
-      }
-    });
-    schedule();
   })();
 </script>
 
