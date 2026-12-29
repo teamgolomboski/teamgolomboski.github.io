@@ -463,6 +463,23 @@
      other page's hero keeps the standard 4:3 cover treatment. */
   [data-page="famous-faces"] .page-hero-photo img{aspect-ratio:auto;height:auto;max-height:none;object-fit:contain}
   [data-page="famous-faces"] .page-hero-photo figcaption{margin-top:12px;font-size:.92rem;color:#c9d6e4;line-height:1.5}
+  /* Press Kit hero ONLY (Dec 28, 2026): the hero photo is Joseph's
+     square headshot (joseph-profile, 500x500) whose face spans
+     roughly 7%-82% of the frame height, so the shared 4:3 cover
+     crop (desktop) and the phone 16:9 crop band the photo and cut
+     his mouth/chin at any object position (ph-upper center 22%
+     showed only down to ~66% on phones). This page therefore frames
+     the hero at the photo's own 1:1 ratio so his WHOLE face stays
+     in frame on desktop and phone alike; on phones the figure is
+     capped at 320px and centered so the square headshot does not
+     push the page content too far down. The higher specificity
+     (0-2-1) also beats the phone rule below that forces page-hero
+     photos to 16:9 / max-height 210px. Every other page's hero
+     keeps the standard 4:3 cover treatment. */
+  [data-page="press-kit"] .page-hero-photo img{aspect-ratio:1/1;height:auto;max-height:none;object-fit:cover;object-position:center}
+  @media (max-width:768px){
+    [data-page="press-kit"] .page-hero-photo{width:100%;max-width:320px;margin:0 auto}
+  }
   @media (max-width:980px){
     .page-hero .wrap{grid-template-columns:minmax(0,1fr) 300px;gap:28px}
   }
@@ -640,11 +657,11 @@
      tulips crop away. */
   .gift-card img.crop-exercise{object-position:50% 32%}
   .gift-card img.crop-research{object-position:50% 35%}
-  /* Financial Assistance (Donate): the 2026 walk sign-group photo is
-     wide (2048x1365), so the 190px card crop window sits at 38% —
-     keeping the group's faces and the APDA letters of the yard sign
-     in frame together. */
-  .gift-card img.crop-assist{object-position:50% 38%}
+  /* Financial Assistance (Donate): the Team Golomboski #STANDSTRONG
+     team photo is wide (1600x895), so the 190px card crop window
+     sits at 8% — keeping the standing team's faces and the
+     #STANDSTRONG sign Joseph holds in frame together. */
+  .gift-card img.crop-assist{object-position:50% 8%}
   .gift-figure{margin:0}
   .gift-figure figcaption{padding:10px 22px 0;font-size:.85rem;color:var(--muted);line-height:1.5}
   .gift-body{padding:22px 22px 26px;display:flex;flex-direction:column;gap:10px;flex:1}
@@ -18502,8 +18519,8 @@
         </article>
         <article class="gift-card">
           <figure class="gift-figure">
-            <img class="crop-assist" src="assets/walk2026-sign-group.jpg" alt="A large group of chapter members and friends standing behind the APDA RI yard sign with its sunflower decorations" width="1600" height="1066" loading="lazy" decoding="async" />
-            <figcaption>Chapter members and friends at the 2026 Optimism Walk.</figcaption>
+            <img class="crop-assist" src="assets/hero-standstrong-team.jpg" alt="Team Golomboski in light-blue Optimism Walk shirts at Warwick City Park, with Joseph holding the team's #STANDSTRONG sign" width="1600" height="895" loading="lazy" decoding="async" />
+            <figcaption>Team Golomboski at the Optimism Walk in Warwick City Park.</figcaption>
           </figure>
           <div class="gift-body">
             <h3>Financial Assistance</h3>
