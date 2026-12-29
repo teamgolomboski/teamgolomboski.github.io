@@ -101,4 +101,6 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
+  <url><loc>https://teamgolomboski.com/privacy/</loc></url>
+  <url><loc>https://teamgolomboski.com/accessibility/</loc></url>
 </urlset>
