@@ -463,20 +463,20 @@
      other page's hero keeps the standard 4:3 cover treatment. */
   [data-page="famous-faces"] .page-hero-photo img{aspect-ratio:auto;height:auto;max-height:none;object-fit:contain}
   [data-page="famous-faces"] .page-hero-photo figcaption{margin-top:12px;font-size:.92rem;color:#c9d6e4;line-height:1.5}
-  /* Press Kit hero ONLY (Dec 28, 2026): the hero photo is Joseph's
-     square headshot (joseph-profile, 500x500) whose face spans
-     roughly 7%-82% of the frame height, so the shared 4:3 cover
-     crop (desktop) and the phone 16:9 crop band the photo and cut
-     his mouth/chin at any object position (ph-upper center 22%
-     showed only down to ~66% on phones). This page therefore frames
-     the hero at the photo's own 1:1 ratio so his WHOLE face stays
-     in frame on desktop and phone alike; on phones the figure is
-     capped at 320px and centered so the square headshot does not
-     push the page content too far down. The higher specificity
-     (0-2-1) also beats the phone rule below that forces page-hero
-     photos to 16:9 / max-height 210px. Every other page's hero
-     keeps the standard 4:3 cover treatment. */
+  /* Press Kit hero ONLY (Dec 28, 2026): Joseph chose the photo of
+     himself with Barbara Morse of NBC 10 WJAR
+     (wrapped-nbc10-joseph-barbara, 945x944, essentially square).
+     The shared 4:3 cover crop (desktop) and phone 16:9 crop would
+     band it and cut faces, so this page frames the hero at the
+     photo's own 1:1 ratio: both faces stay fully in frame on
+     desktop and phone alike. On phones the figure is capped at
+     320px and centered so the square photo does not push page
+     content too far down. The higher specificity (0-2-1) also
+     beats the phone rule below that forces page-hero photos to
+     16:9 / max-height 210px. Every other page's hero keeps the
+     standard 4:3 cover treatment. */
   [data-page="press-kit"] .page-hero-photo img{aspect-ratio:1/1;height:auto;max-height:none;object-fit:cover;object-position:center}
+  [data-page="press-kit"] .page-hero-photo figcaption{margin-top:12px;font-size:.92rem;color:#c9d6e4;line-height:1.5}
   @media (max-width:768px){
     [data-page="press-kit"] .page-hero-photo{width:100%;max-width:320px;margin:0 auto}
   }
@@ -3564,6 +3564,12 @@
   .gala-strip-text strong{color:#0a2340;font-weight:800}
   .gala-strip .btn{flex:none;padding:9px 18px;font-size:.92rem;justify-content:center;background:#0a2340;color:#fff;border-color:#0a2340}
   .gala-strip .btn:hover{background:#0e2f56;border-color:#0e2f56;color:#fff}
+  /* Dec 29, 2026 swap (Joseph): strip keeps the same size/format,
+     now Rock the Resort 2 with See the Concert + Spotify buttons
+     side by side; Spotify keeps green/black, other button navy. */
+  .gala-strip-actions{display:flex;gap:10px;flex:none;flex-wrap:wrap;justify-content:center}
+  .gala-strip .btn-spotify{background:#1db954;color:#000;border-color:#1db954}
+  .gala-strip .btn-spotify:hover{background:#169c46;border-color:#169c46;color:#000}
   @media (max-width:640px){
     .gala-strip-inner{flex-direction:column;align-items:stretch;text-align:center;gap:12px;padding:16px 16px}
     /* Mobile only (Joseph, Dec 5, 2026): the Tickets & Details
@@ -3572,6 +3578,8 @@
        comfortable ~46px tap height. Desktop unchanged; covers
        all 4 language twins, which share .gala-strip .btn. */
     .gala-strip .btn{width:auto;max-width:100%;align-self:center;box-sizing:border-box;padding:12px 40px;min-height:50px;line-height:1.2;text-align:center}
+    .gala-strip-actions{flex-direction:row;justify-content:center}
+    .gala-strip-actions .btn{padding:12px 16px}
   }
 </style>
 <style>
@@ -4350,10 +4358,10 @@
     </div>
   </section>
 
-  <section class="gala-strip" aria-label="2027 Rhode Island Parkinson's Magic of Hope Gala &amp; Auction">
+  <section class="gala-strip" aria-label="Rock the Resort 2 — Concert for a Cure">
     <div class="wrap gala-strip-inner">
-      <p class="gala-strip-text"><strong>2027 Rhode Island Parkinson&rsquo;s Magic of Hope Gala &amp; Auction</strong> &mdash; Friday, March 12, 2027 &middot; Omni Providence &middot; Cocktails at 6:00 PM &middot; Black-tie optional</p>
-      <a class="btn btn-outline" href="https://secure.qgiv.com/event/2027-rhode-island-gala-auction-parkinsons/" target="_blank" rel="noopener">Tickets &amp; Details</a>
+      <p class="gala-strip-text"><strong>Rock the Resort 2 &mdash; Concert for a Cure</strong> &mdash; Sunday, April 11, 2027 &middot; 12:00 PM &middot; The Last Resort, Smithfield &middot; $25 advance</p>
+      <div class="gala-strip-actions"><a class="btn btn-outline" href="#/rock-the-resort">See the Concert</a> <a class="btn btn-spotify" href="https://open.spotify.com/playlist/3hizfTbhLeLEOgd8L1SuKl" target="_blank" rel="noopener">Listen on Spotify</a></div>
     </div>
   </section>
 
@@ -4430,15 +4438,15 @@
       <div class="recap-grid recap-photo-grid recap-photo-grid-flip">
         <div class="recap-copy">
           <div class="rule" aria-hidden="true"></div>
-          <span class="event-badge event-badge-team">Team Golomboski Event</span>
-          <h2>Rock the Resort</h2>
-          <p style="margin-top:14px">Our annual <strong>Concert for a Cure</strong> — an afternoon of live music for APDA RI, with Joseph Sr.'s portrait watching over the show.</p>
-          <p>The first concert packed <strong>The Last Resort</strong> in Smithfield on <strong>April 26, 2026</strong>. <strong>Rock the Resort 2</strong> returns <strong>Sunday, April 11, 2027 at 12:00 PM</strong>.</p>
-          <p style="margin-top:18px;display:flex;gap:12px;flex-wrap:wrap"><a class="btn btn-outline btn-outline-surface" href="#/rock-the-resort">See the Concert</a> <a class="btn btn-spotify" href="https://open.spotify.com/playlist/3hizfTbhLeLEOgd8L1SuKl" target="_blank" rel="noopener">Listen on Spotify</a></p>
+          <span class="event-badge event-badge-chapter">APDA Rhode Island Chapter Event</span>
+          <h2>Magic of Hope Gala &amp; Auction</h2>
+          <p style="margin-top:14px">The APDA RI Chapter&rsquo;s <strong>3rd Annual Magic of Hope Gala &amp; Auction</strong> &mdash; an evening of cocktails, dinner, and live and silent auctions in downtown Providence.</p>
+          <p>Join us at the <strong>Omni Providence</strong> on <strong>Friday, March 12, 2027</strong>. Cocktails at 6:00 PM &middot; Black-tie optional.</p>
+          <p style="margin-top:18px;display:flex;gap:12px;flex-wrap:wrap"><a class="btn btn-outline btn-outline-surface" href="https://secure.qgiv.com/event/2027-rhode-island-gala-auction-parkinsons/" target="_blank" rel="noopener">Tickets &amp; Details</a></p>
         </div>
         <figure class="recap-photo">
-          <img src="assets/rock-the-resort-team.webp" alt="Joseph Golomboski with Team Golomboski members and friends at a table at Rock the Resort, The Last Resort, Smithfield." width="1600" height="1067" loading="lazy" decoding="async" />
-          <figcaption>Team Golomboski and friends at Rock the Resort — The Last Resort, Smithfield, April 26, 2026.</figcaption>
+          <img src="assets/siblings-apda-event.jpg" alt="Joseph Golomboski Jr. and Alicia Golomboski at the APDA Massachusetts Annual Magic of Hope Gala." width="2048" height="1536" loading="lazy" decoding="async" />
+          <figcaption>Joseph and Alicia Golomboski at the APDA Massachusetts Annual Magic of Hope Gala.</figcaption>
         </figure>
       </div>
     </div>
@@ -4906,10 +4914,10 @@
     </div>
   </section>
 
-  <section class="gala-strip" aria-label="2027 Rhode Island Parkinson's Magic of Hope Gala &amp; Auction">
+  <section class="gala-strip" aria-label="Rock the Resort 2 — Concert for a Cure">
     <div class="wrap gala-strip-inner">
-      <p class="gala-strip-text"><strong>2027 Rhode Island Parkinson&rsquo;s Magic of Hope Gala &amp; Auction</strong> &mdash; viernes 12 de marzo de 2027 &middot; Omni Providence &middot; Cóctel a las 6:00 PM &middot; Etiqueta formal opcional</p>
-      <a class="btn btn-outline" href="https://secure.qgiv.com/event/2027-rhode-island-gala-auction-parkinsons/" target="_blank" rel="noopener">Boletos y detalles</a>
+      <p class="gala-strip-text"><strong>Rock the Resort 2 &mdash; Concert for a Cure</strong> &mdash; domingo 11 de abril de 2027 &middot; 12:00 PM &middot; The Last Resort, Smithfield &middot; $25 anticipado</p>
+      <div class="gala-strip-actions"><a class="btn btn-outline" href="#/rock-the-resort">Ver el concierto</a> <a class="btn btn-spotify" href="https://open.spotify.com/playlist/3hizfTbhLeLEOgd8L1SuKl" target="_blank" rel="noopener">Escuchar en Spotify</a></div>
     </div>
   </section>
 
@@ -4985,15 +4993,15 @@
       <div class="recap-grid recap-photo-grid recap-photo-grid-flip">
         <div class="recap-copy">
           <div class="rule" aria-hidden="true"></div>
-          <span class="event-badge event-badge-team">Evento de Team Golomboski</span>
-          <h2>Rock the Resort</h2>
-          <p style="margin-top:14px">Nuestro <strong>Concert for a Cure</strong> anual — una tarde de música en vivo para APDA RI, con el retrato de Joseph Sr. velando por el espectáculo.</p>
-          <p>El primer concierto llenó <strong>The Last Resort</strong> en Smithfield el <strong>26 de abril de 2026</strong>. Rock the Resort 2 regresa el <strong>domingo 11 de abril de 2027 a las 12:00 PM</strong>.</p>
-          <p style="margin-top:18px;display:flex;gap:12px;flex-wrap:wrap"><a class="btn btn-outline btn-outline-surface" href="#/rock-the-resort">Ver el concierto</a> <a class="btn btn-spotify" href="https://open.spotify.com/playlist/3hizfTbhLeLEOgd8L1SuKl" target="_blank" rel="noopener">Escuchar en Spotify</a></p>
+          <span class="event-badge event-badge-chapter">Evento del capítulo APDA Rhode Island</span>
+          <h2>Magic of Hope Gala &amp; Auction</h2>
+          <p style="margin-top:14px">La <strong>3.ª Gala y Subasta Anual Magic of Hope</strong> del capítulo APDA RI &mdash; una noche de cócteles, cena y subastas en vivo y silenciosas en el centro de Providence.</p>
+          <p>Acompáñenos en el <strong>Omni Providence</strong> el <strong>viernes 12 de marzo de 2027</strong>. Cóctel a las 6:00 PM &middot; Etiqueta formal opcional.</p>
+          <p style="margin-top:18px;display:flex;gap:12px;flex-wrap:wrap"><a class="btn btn-outline btn-outline-surface" href="https://secure.qgiv.com/event/2027-rhode-island-gala-auction-parkinsons/" target="_blank" rel="noopener">Boletos y detalles</a></p>
         </div>
         <figure class="recap-photo">
-          <img src="assets/rock-the-resort-team.webp" alt="Joseph Golomboski con miembros y amigos de Team Golomboski en una mesa en Rock the Resort, The Last Resort, Smithfield." width="1600" height="1067" loading="lazy" decoding="async" />
-          <figcaption>Team Golomboski y amigos en Rock the Resort — The Last Resort, Smithfield, 26 de abril de 2026.</figcaption>
+          <img src="assets/siblings-apda-event.jpg" alt="Joseph Golomboski Jr. y Alicia Golomboski en la Gala Anual Magic of Hope de APDA Massachusetts." width="2048" height="1536" loading="lazy" decoding="async" />
+          <figcaption>Joseph y Alicia Golomboski en la Gala Anual Magic of Hope de APDA Massachusetts.</figcaption>
         </figure>
       </div>
     </div>
@@ -5461,10 +5469,10 @@
     </div>
   </section>
 
-  <section class="gala-strip" aria-label="2027 Rhode Island Parkinson's Magic of Hope Gala &amp; Auction">
+  <section class="gala-strip" aria-label="Rock the Resort 2 — Concert for a Cure">
     <div class="wrap gala-strip-inner">
-      <p class="gala-strip-text"><strong>2027 Rhode Island Parkinson&rsquo;s Magic of Hope Gala &amp; Auction</strong> &mdash; piątek, 12 marca 2027 &middot; Omni Providence &middot; Koktajle o 18:00 &middot; Strój wieczorowy opcjonalny</p>
-      <a class="btn btn-outline" href="https://secure.qgiv.com/event/2027-rhode-island-gala-auction-parkinsons/" target="_blank" rel="noopener">Bilety i szczegóły</a>
+      <p class="gala-strip-text"><strong>Rock the Resort 2 &mdash; Concert for a Cure</strong> &mdash; niedziela, 11 kwietnia 2027 &middot; 12:00 &middot; The Last Resort, Smithfield &middot; $25 w przedsprzedaży</p>
+      <div class="gala-strip-actions"><a class="btn btn-outline" href="#/rock-the-resort">Zobacz koncert</a> <a class="btn btn-spotify" href="https://open.spotify.com/playlist/3hizfTbhLeLEOgd8L1SuKl" target="_blank" rel="noopener">Słuchaj na Spotify</a></div>
     </div>
   </section>
 
@@ -5540,15 +5548,15 @@
       <div class="recap-grid recap-photo-grid recap-photo-grid-flip">
         <div class="recap-copy">
           <div class="rule" aria-hidden="true"></div>
-          <span class="event-badge event-badge-team">Wydarzenie Team Golomboski</span>
-          <h2>Rock the Resort</h2>
-          <p style="margin-top:14px">Nasz coroczny <strong>Concert for a Cure</strong> — popołudnie z muzyką na żywo dla APDA RI, z portretem Josepha Sr. czuwającym nad koncertem.</p>
-          <p>Pierwszy koncert wypełnił po brzegi <strong>The Last Resort</strong> w Smithfield <strong>26 kwietnia 2026</strong>. Rock the Resort 2 powraca w <strong>niedzielę, 11 kwietnia 2027 o 12:00</strong>.</p>
-          <p style="margin-top:18px;display:flex;gap:12px;flex-wrap:wrap"><a class="btn btn-outline btn-outline-surface" href="#/rock-the-resort">Zobacz koncert</a> <a class="btn btn-spotify" href="https://open.spotify.com/playlist/3hizfTbhLeLEOgd8L1SuKl" target="_blank" rel="noopener">Słuchaj na Spotify</a></p>
+          <span class="event-badge event-badge-chapter">Wydarzenie oddziału APDA Rhode Island</span>
+          <h2>Magic of Hope Gala &amp; Auction</h2>
+          <p style="margin-top:14px"><strong>Trzecia doroczna Gala i Aukcja Magic of Hope</strong> oddziału APDA RI &mdash; wieczór koktajli, kolacji oraz aukcji na żywo i cichych w centrum Providence.</p>
+          <p>Dołącz do nas w <strong>Omni Providence</strong> w <strong>piątek, 12 marca 2027</strong>. Koktajle o 18:00 &middot; Strój wieczorowy opcjonalny.</p>
+          <p style="margin-top:18px;display:flex;gap:12px;flex-wrap:wrap"><a class="btn btn-outline btn-outline-surface" href="https://secure.qgiv.com/event/2027-rhode-island-gala-auction-parkinsons/" target="_blank" rel="noopener">Bilety i szczegóły</a></p>
         </div>
         <figure class="recap-photo">
-          <img src="assets/rock-the-resort-team.webp" alt="Joseph Golomboski z członkami i przyjaciółmi Team Golomboski przy stole na Rock the Resort, The Last Resort, Smithfield." width="1600" height="1067" loading="lazy" decoding="async" />
-          <figcaption>Team Golomboski i przyjaciele na Rock the Resort — The Last Resort, Smithfield, 26 kwietnia 2026.</figcaption>
+          <img src="assets/siblings-apda-event.jpg" alt="Joseph Golomboski Jr. i Alicia Golomboski na dorocznej Gali Magic of Hope APDA Massachusetts." width="2048" height="1536" loading="lazy" decoding="async" />
+          <figcaption>Joseph i Alicia Golomboski na dorocznej Gali Magic of Hope APDA Massachusetts.</figcaption>
         </figure>
       </div>
     </div>
@@ -6016,10 +6024,10 @@
     </div>
   </section>
 
-  <section class="gala-strip" aria-label="2027 Rhode Island Parkinson's Magic of Hope Gala &amp; Auction">
+  <section class="gala-strip" aria-label="Rock the Resort 2 — Concert for a Cure">
     <div class="wrap gala-strip-inner">
-      <p class="gala-strip-text"><strong>2027 Rhode Island Parkinson&rsquo;s Magic of Hope Gala &amp; Auction</strong> &mdash; sexta-feira, 12 de março de 2027 &middot; Omni Providence &middot; Cocktail às 6:00 PM &middot; Black-tie opcional</p>
-      <a class="btn btn-outline" href="https://secure.qgiv.com/event/2027-rhode-island-gala-auction-parkinsons/" target="_blank" rel="noopener">Bilhetes e Detalhes</a>
+      <p class="gala-strip-text"><strong>Rock the Resort 2 &mdash; Concert for a Cure</strong> &mdash; domingo, 11 de abril de 2027 &middot; 12:00 PM &middot; The Last Resort, Smithfield &middot; $25 antecipado</p>
+      <div class="gala-strip-actions"><a class="btn btn-outline" href="#/rock-the-resort">Ver o Concerto</a> <a class="btn btn-spotify" href="https://open.spotify.com/playlist/3hizfTbhLeLEOgd8L1SuKl" target="_blank" rel="noopener">Ouvir no Spotify</a></div>
     </div>
   </section>
 
@@ -6095,15 +6103,15 @@
       <div class="recap-grid recap-photo-grid recap-photo-grid-flip">
         <div class="recap-copy">
           <div class="rule" aria-hidden="true"></div>
-          <span class="event-badge event-badge-team">Evento da Team Golomboski</span>
-          <h2>Rock the Resort</h2>
-          <p style="margin-top:14px">O nosso <strong>Concert for a Cure</strong> anual — uma tarde de música ao vivo para a APDA RI, com o retrato de Joseph Sr. a olhar pelo espetáculo.</p>
-          <p>O primeiro concerto encheu o <strong>The Last Resort</strong>, em Smithfield, a <strong>26 de abril de 2026</strong>. O Rock the Resort 2 regressa no <strong>domingo, 11 de abril de 2027 às 12:00 PM</strong>.</p>
-          <p style="margin-top:18px;display:flex;gap:12px;flex-wrap:wrap"><a class="btn btn-outline btn-outline-surface" href="#/rock-the-resort">Ver o Concerto</a> <a class="btn btn-spotify" href="https://open.spotify.com/playlist/3hizfTbhLeLEOgd8L1SuKl" target="_blank" rel="noopener">Ouvir no Spotify</a></p>
+          <span class="event-badge event-badge-chapter">Evento do Capítulo APDA Rhode Island</span>
+          <h2>Magic of Hope Gala &amp; Auction</h2>
+          <p style="margin-top:14px">A <strong>3.ª Magic of Hope Gala &amp; Auction Anual</strong> do Capítulo APDA RI &mdash; uma noite de cocktails, jantar e leilões ao vivo e silenciosos no centro de Providence.</p>
+          <p>Junte-se a nós no <strong>Omni Providence</strong> na <strong>sexta-feira, 12 de março de 2027</strong>. Cocktail às 6:00 PM &middot; Black-tie opcional.</p>
+          <p style="margin-top:18px;display:flex;gap:12px;flex-wrap:wrap"><a class="btn btn-outline btn-outline-surface" href="https://secure.qgiv.com/event/2027-rhode-island-gala-auction-parkinsons/" target="_blank" rel="noopener">Bilhetes e Detalhes</a></p>
         </div>
         <figure class="recap-photo">
-          <img src="assets/rock-the-resort-team.webp" alt="Joseph Golomboski com membros e amigos da Team Golomboski numa mesa no Rock the Resort, The Last Resort, Smithfield." width="1600" height="1067" loading="lazy" decoding="async" />
-          <figcaption>Team Golomboski e amigos no Rock the Resort — The Last Resort, Smithfield, 26 de abril de 2026.</figcaption>
+          <img src="assets/siblings-apda-event.jpg" alt="Joseph Golomboski Jr. e Alicia Golomboski na APDA Massachusetts Annual Magic of Hope Gala." width="2048" height="1536" loading="lazy" decoding="async" />
+          <figcaption>Joseph e Alicia Golomboski na APDA Massachusetts Annual Magic of Hope Gala.</figcaption>
         </figure>
       </div>
     </div>
@@ -22127,7 +22135,8 @@
       <p>Everything a reporter, producer, or partner needs: who Team Golomboski is, the numbers that back it up, and who to contact.</p>
       </div>
       <figure class="page-hero-photo">
-        <img class="ph-upper" src="assets/joseph-profile.webp" alt="Joseph Golomboski Jr., Team Captain and President of the APDA Rhode Island Chapter board, at an Optimism Walk" width="500" height="500" loading="lazy" decoding="async" />
+        <img src="assets/wrapped-nbc10-joseph-barbara.jpg" alt="Joseph Golomboski with Barbara Morse of NBC 10 WJAR holding a Channel 10 microphone" width="945" height="944" loading="lazy" decoding="async" />
+        <figcaption>Joseph Golomboski with Barbara Morse of NBC 10 WJAR.</figcaption>
       </figure>
     </div>
   </section>
