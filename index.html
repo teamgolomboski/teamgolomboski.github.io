@@ -3829,6 +3829,8 @@
     background:#eef4fb;border-color:#005eb8;color:#0a3d66}
   .ev-pill:focus-visible{outline:3px solid #005eb8;outline-offset:2px}
   .ev-ico{width:15px;height:15px;flex:0 0 auto}
+  .ev-ico-pair{display:inline-flex;align-items:center;gap:4px;flex:0 0 auto}
+  .ev-ico-pair .ev-ico{width:13px;height:13px}
   .event-share-menu a{gap:10px}
   .event-share-menu .ev-ico{width:18px;height:18px}
   html.tg-contrast .ev-pill{border-color:#5b7a99}
@@ -28705,8 +28707,16 @@
         var k = kind(el);
         if (!k) { return; }
         var ids = ICONS[k];
-        for (var n = ids.length - 1; n >= 0; n--) {
-          el.insertBefore(icon(ids[n]), el.firstChild);
+        if (ids.length > 1) {
+          var pair = document.createElement("span");
+          pair.setAttribute("class", "ev-ico-pair");
+          pair.setAttribute("aria-hidden", "true");
+          for (var m = 0; m < ids.length; m++) {
+            pair.appendChild(icon(ids[m]));
+          }
+          el.insertBefore(pair, el.firstChild);
+        } else {
+          el.insertBefore(icon(ids[0]), el.firstChild);
         }
         if (el.closest && el.closest(".event-share-menu")) {
           el.classList.add("ev-share-item");
