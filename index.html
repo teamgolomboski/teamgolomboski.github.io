@@ -28643,6 +28643,119 @@
 </defs></svg>
 <script>
   // ================================================================
+  // HOMEPAGE EVENT SHARE MENU (Dec 31, 2026): the homepage
+  // Upcoming Events cards' Share pill was a Facebook-only link.
+  // It now matches the Events page exactly: a Share button that
+  // opens the native share sheet where the browser offers one,
+  // otherwise a small menu — Facebook / X / LinkedIn / Email /
+  // Text, with the pill enhancer's brand icons. The per-event
+  // stub URL and localized event text are read from the card's
+  // own Facebook link (u= / quote=) before it is replaced, so
+  // payloads stay identical to the Events page share. Runs
+  // before the pill enhancer so the button and menu items are
+  // decorated with icons like the Events ones. No-JS keeps the
+  // plain Facebook link.
+  // ================================================================
+  (function () {
+    var STR = {
+      "Share": { menuLabel: "Share this event", email: "Email", sms: "Text" },
+      "Compartir": { menuLabel: "Compartir este evento", email: "Correo electrónico", sms: "Mensaje de texto" },
+      "Udostępnij": { menuLabel: "Udostępnij to wydarzenie", email: "E-mail", sms: "Wiadomość tekstowa" },
+      "Partilhar": { menuLabel: "Partilhar este evento", email: "E-mail", sms: "Mensagem de texto" }
+    };
+    function clean(el) { return el ? el.textContent.replace(/\s+/g, " ").replace(/^\s+|\s+$/g, "") : ""; }
+    var anchors = document.querySelectorAll(
+      '.home-events-grid .gift-card a[href*="facebook.com/sharer"]');
+    for (var i = 0; i < anchors.length; i++) {
+      (function (a) {
+        var card = a.closest ? a.closest(".gift-card") : null;
+        var row = a.closest ? a.closest("p") : null;
+        if (!card || !row) { return; }
+        var label = clean(a);
+        var S = STR[label] || STR["Share"];
+        var title = clean(card.querySelector("h3"));
+        var sharePageUrl = "", shareText = "";
+        try {
+          var u = new URL(a.href);
+          sharePageUrl = u.searchParams.get("u") || "";
+          shareText = u.searchParams.get("quote") || "";
+        } catch (e) {}
+        if (!sharePageUrl) { return; }
+        if (!shareText) { shareText = title + " " + sharePageUrl; }
+        var sBtn = document.createElement("button");
+        sBtn.type = "button";
+        sBtn.className = "event-share-btn";
+        sBtn.setAttribute("aria-haspopup", "menu");
+        sBtn.setAttribute("aria-expanded", "false");
+        sBtn.textContent = label;
+        a.parentNode.replaceChild(sBtn, a);
+        var menu = document.createElement("div");
+        menu.className = "event-share-menu";
+        menu.setAttribute("role", "menu");
+        menu.setAttribute("aria-label", S.menuLabel);
+        menu.hidden = true;
+        var channels = [["facebook", "Facebook"], ["x", "X"], ["linkedin", "LinkedIn"], ["email", S.email], ["sms", S.sms]];
+        for (var k = 0; k < channels.length; k++) {
+          var link = document.createElement("a");
+          link.setAttribute("role", "menuitem");
+          link.setAttribute("data-share", channels[k][0]);
+          link.href = "#";
+          if (channels[k][0] === "facebook" || channels[k][0] === "x" || channels[k][0] === "linkedin") {
+            link.target = "_blank";
+            link.rel = "noopener";
+          }
+          link.textContent = channels[k][1];
+          menu.appendChild(link);
+        }
+        row.parentNode.insertBefore(menu, row.nextSibling);
+        function buildLinks() {
+          var url = encodeURIComponent(sharePageUrl);
+          var ttl = encodeURIComponent(title);
+          var txt = encodeURIComponent(shareText);
+          var links = menu.querySelectorAll("a[data-share]");
+          for (var n = 0; n < links.length; n++) {
+            var kind = links[n].getAttribute("data-share");
+            if (kind === "facebook") { links[n].href = "https://www.facebook.com/sharer/sharer.php?u=" + url + "&quote=" + txt; }
+            else if (kind === "x") { links[n].href = "https://twitter.com/intent/tweet?url=" + url + "&text=" + txt; }
+            else if (kind === "linkedin") { links[n].href = "https://www.linkedin.com/shareArticle?mini=true&url=" + url + "&title=" + ttl + "&summary=" + txt; }
+            else if (kind === "email") { links[n].href = "mailto:?subject=" + ttl + "&body=" + txt; }
+            else if (kind === "sms") { links[n].href = "sms:?&body=" + txt; }
+          }
+        }
+        function closeMenu() {
+          menu.hidden = true;
+          sBtn.setAttribute("aria-expanded", "false");
+        }
+        sBtn.addEventListener("click", function (event) {
+          event.stopPropagation();
+          if (navigator.share) {
+            navigator.share({ title: title, text: shareText, url: sharePageUrl }).catch(function () {});
+            return;
+          }
+          if (menu.hidden) { buildLinks(); menu.hidden = false; sBtn.setAttribute("aria-expanded", "true"); }
+          else { closeMenu(); }
+        });
+        menu.addEventListener("click", function (event) {
+          event.stopPropagation();
+          buildLinks();
+          closeMenu();
+        });
+        document.addEventListener("click", function () {
+          if (!menu.hidden) { closeMenu(); }
+        });
+        document.addEventListener("keydown", function (event) {
+          if ((event.key === "Escape" || event.key === "Esc") && !menu.hidden) {
+            closeMenu();
+            sBtn.focus();
+          }
+        });
+      })(anchors[i]);
+    }
+  })();
+</script>
+
+<script>
+  // ================================================================
   // EVENT-CARD ACTION PILLS (Dec 31, 2026): homepage upcoming cards
   // and Events-page cards — calendar / directions / share / tickets
   // links become small pill buttons with inline SVG brand icons
@@ -28700,6 +28813,7 @@
     }
     var els = document.querySelectorAll(
       ".home-events-grid .gift-card a, " +
+      ".home-events-grid .gift-card button.event-share-btn, " +
       '[data-page="events"] .event-card a, ' +
       '[data-page="events"] .event-card button.event-share-btn');
     for (var i = 0; i < els.length; i++) {
