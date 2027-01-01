@@ -1,0 +1,14 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Team Golomboski//Events//EN
+BEGIN:VEVENT
+UID:apda-massachusetts-optimism-walk-20270516@teamgolomboski.com
+DTSTAMP:20261231T000000Z
+DTSTART:20270516T150000Z
+DTEND:20270516T160000Z
+SUMMARY:41st Annual APDA Massachusetts Optimism Walk
+LOCATION:Bowditch Field\, 475 Union Ave\, Framingham\, MA
+DESCRIPTION:Check-in at 11:00 AM. Opening ceremony and walk at 12:00 PM. Register or donate: https://secure.qgiv.com/event/2027-apda-parkinsons-walk-framingham-ma
+URL:https://secure.qgiv.com/event/2027-apda-parkinsons-walk-framingham-ma
+END:VEVENT
+END:VCALENDAR
