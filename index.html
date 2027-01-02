@@ -3838,15 +3838,42 @@
   .event-card p a.ev-pill:hover,.event-card p button.ev-pill:hover,
   .event-actions a.ev-pill:hover,.event-actions button.ev-pill:hover{
     background:#dbe9f7;border-color:#005eb8;color:#0a3d66}
+  /* Primary text/icon white on navy: !important because the
+     in-copy link rule (.section a:not(.btn):not(...)...) has
+     higher specificity and painted it link-blue on navy
+     (Joseph phone screenshot Jan 1, 2027). Ticket icon is
+     stroke=currentColor, so it follows the white text. */
   .gift-card p a.ev-pill.ev-primary,.gift-card p button.ev-pill.ev-primary,
   .event-card p a.ev-pill.ev-primary,.event-card p button.ev-pill.ev-primary,
   .event-actions a.ev-pill.ev-primary,.event-actions button.ev-pill.ev-primary{
     grid-column:1/-1;background:#06283d;border-color:#06283d;
-    color:#fff;font-size:1rem;font-weight:750;min-height:48px}
-  .gift-card p a.ev-pill.ev-primary:hover,
-  .event-card p a.ev-pill.ev-primary:hover,
-  .event-actions a.ev-pill.ev-primary:hover{
-    background:#0a3d66;border-color:#0a3d66;color:#fff}
+    color:#fff !important;font-size:1rem;font-weight:750;min-height:48px}
+  .gift-card p a.ev-pill.ev-primary:hover,.gift-card p button.ev-pill.ev-primary:hover,
+  .event-card p a.ev-pill.ev-primary:hover,.event-card p button.ev-pill.ev-primary:hover,
+  .event-actions a.ev-pill.ev-primary:hover,.event-actions button.ev-pill.ev-primary:hover,
+  .gift-card p a.ev-pill.ev-primary:focus,.event-card p a.ev-pill.ev-primary:focus,
+  .event-actions a.ev-pill.ev-primary:focus,
+  .gift-card p a.ev-pill.ev-primary:visited,.event-card p a.ev-pill.ev-primary:visited,
+  .event-actions a.ev-pill.ev-primary:visited{
+    background:#0a3d66;border-color:#0a3d66;color:#fff !important}
+  .ev-pill.ev-primary .ev-ico{color:#fff}
+  /* Mobile compact (Joseph Jan 1, 2027): icon size is fine,
+     the buttons overall were too big — smaller font, padding
+     and gaps, labels fit on one/two lines, 44px tap target
+     kept as the floor. Icons stay 17px (pair 15px). */
+  @media (max-width:640px){
+    .ev-act-row{gap:6px}
+    .event-actions{gap:6px}
+    .gift-card p a.ev-pill,.gift-card p button.ev-pill,
+    .event-card p a.ev-pill,.event-card p button.ev-pill,
+    .event-actions a.ev-pill,.event-actions button.ev-pill{
+      min-height:44px;padding:4px 6px;gap:5px;
+      font-size:.8rem;line-height:1.1}
+    .gift-card p a.ev-pill.ev-primary,.gift-card p button.ev-pill.ev-primary,
+    .event-card p a.ev-pill.ev-primary,.event-card p button.ev-pill.ev-primary,
+    .event-actions a.ev-pill.ev-primary,.event-actions button.ev-pill.ev-primary{
+      min-height:44px;font-size:.9rem}
+  }
   .ev-act-row.ev-act-single .ev-pill{grid-column:1/-1}
   .event-actions.ev-act-single{display:grid;grid-template-columns:1fr 1fr;clear:both}
   .event-actions.ev-act-single .ev-pill{grid-column:1/-1}
