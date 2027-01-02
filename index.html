@@ -693,10 +693,27 @@
   .home-events-grid{align-items:stretch}
   .home-events-grid .gift-card{height:100%}
   .home-events-grid .gift-body{flex:1}
-  .home-events-grid .gift-body > p:last-child{margin-top:auto !important}
+  /* Round 2 (Jan 1, 2027, Joseph: main page still not fixed): the
+     share-menu script inserts its menu div AFTER the action row, so
+     p:last-child never matched the buttons and the bottom pin never
+     applied. Pin the action row itself, give it fixed row heights
+     (primary 48 + pair 44 + pair 44, 8px gaps = 152px), and reserve
+     a primary-height spacer row on cards with no primary button
+     (Expo) at two-column widths, so the primary row and both pairs
+     sit on the exact same lines across each row whatever the text
+     length. Single-column phones keep natural flow, no spacer. */
+  .home-events-grid .gift-body > p.ev-act-row{margin-top:auto !important}
+  .home-events-grid .ev-act-row{grid-template-rows:48px 44px 44px}
+  .home-events-grid .ev-act-row .ev-pill{height:100%}
+  @media (min-width:901px){
+    .home-events-grid .ev-act-row.ev-no-primary::before{
+      content:"";grid-column:1/-1;height:48px}
+  }
   @media (max-width:900px){
     .home-events-grid .gift-card{height:auto}
-    .home-events-grid .gift-body > p:last-child{margin-top:10px !important}
+  }
+  @media (max-width:640px){
+    .home-events-grid .ev-act-row{grid-template-rows:44px 44px 44px}
   }
   /* Events page upcoming cards: the "when" column carries the TBA
      phrase itself in place of a date, sized to fit its 150px column. */
@@ -28982,6 +28999,10 @@
         (pills[0].closest("p") || pills[0].closest(".event-actions")) : null;
       if (!row) { continue; }
       if (pills.length === 1) { row.classList.add("ev-act-single"); }
+      if (cards[ci].classList.contains("gift-card") &&
+          !cards[ci].querySelector(".ev-primary")) {
+        row.classList.add("ev-no-primary");
+      }
       var ordered = [], srcRows = [];
       for (var pi = 0; pi < pills.length; pi++) {
         ordered.push({ el: pills[pi], rank: RANK[kind(pills[pi])], idx: pi });
