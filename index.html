@@ -682,6 +682,22 @@
      stay in the markup but are hidden here, so the homepage always shows
      exactly the first six in order, however many events are listed. */
   .home-events-grid > .gift-card:nth-of-type(n+7){display:none}
+  /* Homepage Upcoming Events button alignment (Jan 1, 2027, Joseph:
+     "Make all the buttons align the same"): cards stretch to equal
+     height per row, the text body flexes, and the action row is
+     pinned to the card bottom so every button block ends on the
+     same level. Expo has no primary button, so its two pairs line
+     up with the pairs below the other cards' primary row. The
+     !important beats the inline margin-top on the Expo action row.
+     Single-column mobile returns to natural flow. */
+  .home-events-grid{align-items:stretch}
+  .home-events-grid .gift-card{height:100%}
+  .home-events-grid .gift-body{flex:1}
+  .home-events-grid .gift-body > p:last-child{margin-top:auto !important}
+  @media (max-width:900px){
+    .home-events-grid .gift-card{height:auto}
+    .home-events-grid .gift-body > p:last-child{margin-top:10px !important}
+  }
   /* Events page upcoming cards: the "when" column carries the TBA
      phrase itself in place of a date, sized to fit its 150px column. */
   .event-when .mo.tba{font-size:1.08rem;line-height:1.35}
