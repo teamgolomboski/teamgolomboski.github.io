@@ -1233,6 +1233,11 @@
 
   /* ---------- Events ---------- */
   .event-list{display:flex;flex-direction:column;gap:24px;max-width:880px}
+  /* Past Events section break (Option A, Jan 1 2027): heading with a
+     blue rule separating upcoming from past on the Events page.
+     Hidden by the filter script when no past card matches. */
+  .past-events-heading{font-family:"Archivo",sans-serif;font-weight:900;font-size:1.6rem;color:var(--navy);margin:18px 0 -6px;padding-bottom:10px;border-bottom:4px solid var(--blue)}
+  .past-events-heading[hidden]{display:none}
   /* Event ownership badges: BOTH types share one identical treatment —
      solid slate gray (#64748b) with white text — and the label text
      alone distinguishes a chapter event from a team event. Styled
@@ -11174,6 +11179,8 @@
         </article>
 
 
+        <h2 class="past-events-heading">Past Events</h2>
+
         <article class="event-card" data-event-type="chapter" data-event-status="past" data-event-month="december" data-event-category="fundraiser">
           <div class="event-when">
             <div class="mo">Dec 5</div>
@@ -11461,6 +11468,8 @@
           </div>
         </article>
 
+
+        <h2 class="past-events-heading">Eventos pasados</h2>
 
         <article class="event-card" data-event-type="chapter" data-event-status="past" data-event-month="december" data-event-category="fundraiser">
           <div class="event-when">
@@ -11750,6 +11759,8 @@
         </article>
 
 
+        <h2 class="past-events-heading">Minione wydarzenia</h2>
+
         <article class="event-card" data-event-type="chapter" data-event-status="past" data-event-month="december" data-event-category="fundraiser">
           <div class="event-when">
             <div class="mo">5 gru</div>
@@ -12037,6 +12048,8 @@
           </div>
         </article>
 
+
+        <h2 class="past-events-heading">Eventos passados</h2>
 
         <article class="event-card" data-event-type="chapter" data-event-status="past" data-event-month="december" data-event-category="fundraiser">
           <div class="event-when">
@@ -25448,6 +25461,7 @@
       var host = selects.host.value;
       var category = selects.category.value;
       var shown = 0;
+      var pastShown = 0;
       for (var i = 0; i < cards.length; i++) {
         var show =
           (status === "all" || cards[i].getAttribute("data-event-status") === status) &&
@@ -25455,9 +25469,11 @@
           (host === "all" || cards[i].getAttribute("data-event-type") === host) &&
           (category === "all" || cards[i].getAttribute("data-event-category") === category);
         cards[i].style.display = show ? "" : "none";
-        if (show) { shown++; }
+        if (show) { shown++; if (cards[i].getAttribute("data-event-status") === "past") { pastShown++; } }
       }
       if (empty) { empty.hidden = shown !== 0; }
+      var pastHead = list.querySelector(".past-events-heading");
+      if (pastHead) { pastHead.hidden = pastShown === 0; }
       if (clearBtn) {
         clearBtn.hidden = status === "all" && month === "all" && host === "all" && category === "all";
       }
@@ -26401,6 +26417,7 @@
         var host = selects.host.value;
         var category = selects.category.value;
         var shown = 0;
+        var pastShown = 0;
         for (var i = 0; i < cards.length; i++) {
           var show =
             (status === "all" || cards[i].getAttribute("data-event-status") === status) &&
@@ -26408,9 +26425,11 @@
             (host === "all" || cards[i].getAttribute("data-event-type") === host) &&
             (category === "all" || cards[i].getAttribute("data-event-category") === category);
           cards[i].style.display = show ? "" : "none";
-          if (show) { shown++; }
+          if (show) { shown++; if (cards[i].getAttribute("data-event-status") === "past") { pastShown++; } }
         }
         if (empty) { empty.hidden = shown !== 0; }
+        var pastHead = list.querySelector(".past-events-heading");
+        if (pastHead) { pastHead.hidden = pastShown === 0; }
         if (clearBtn) {
           clearBtn.hidden = status === "all" && month === "all" && host === "all" && category === "all";
         }
@@ -26597,6 +26616,7 @@
         var host = selects.host.value;
         var category = selects.category.value;
         var shown = 0;
+        var pastShown = 0;
         for (var i = 0; i < cards.length; i++) {
           var show =
             (status === "all" || cards[i].getAttribute("data-event-status") === status) &&
@@ -26604,9 +26624,11 @@
             (host === "all" || cards[i].getAttribute("data-event-type") === host) &&
             (category === "all" || cards[i].getAttribute("data-event-category") === category);
           cards[i].style.display = show ? "" : "none";
-          if (show) { shown++; }
+          if (show) { shown++; if (cards[i].getAttribute("data-event-status") === "past") { pastShown++; } }
         }
         if (empty) { empty.hidden = shown !== 0; }
+        var pastHead = list.querySelector(".past-events-heading");
+        if (pastHead) { pastHead.hidden = pastShown === 0; }
         if (clearBtn) {
           clearBtn.hidden = status === "all" && month === "all" && host === "all" && category === "all";
         }
@@ -26793,6 +26815,7 @@
         var host = selects.host.value;
         var category = selects.category.value;
         var shown = 0;
+        var pastShown = 0;
         for (var i = 0; i < cards.length; i++) {
           var show =
             (status === "all" || cards[i].getAttribute("data-event-status") === status) &&
@@ -26800,9 +26823,11 @@
             (host === "all" || cards[i].getAttribute("data-event-type") === host) &&
             (category === "all" || cards[i].getAttribute("data-event-category") === category);
           cards[i].style.display = show ? "" : "none";
-          if (show) { shown++; }
+          if (show) { shown++; if (cards[i].getAttribute("data-event-status") === "past") { pastShown++; } }
         }
         if (empty) { empty.hidden = shown !== 0; }
+        var pastHead = list.querySelector(".past-events-heading");
+        if (pastHead) { pastHead.hidden = pastShown === 0; }
         if (clearBtn) {
           clearBtn.hidden = status === "all" && month === "all" && host === "all" && category === "all";
         }
