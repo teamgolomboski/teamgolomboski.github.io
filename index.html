@@ -3815,24 +3815,46 @@
      same small visual size the text links had. Icons are a sprite
      (see the enhancer script before the header-panel script); no
      external assets. Rows wrap on phones. ---- */
-  .ev-act-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
-  .event-actions{gap:6px}
+  /* Option D (Jan 1, 2027, Joseph): filled navy primary
+     Tickets/Register full-width first, tinted pairs
+     Google|Apple-Outlook and Directions|Share below,
+     squared corners. Expo has no primary, pairs only;
+     past cards keep the same tinted style for Share.
+     Icons stay the proper sprite logos (Google G,
+     Apple + Outlook separated, pin, share, ticket). */
+  .ev-act-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;clear:both}
+  .event-actions{gap:8px}
   .event-actions>span{display:contents}
   .gift-card p a.ev-pill,.gift-card p button.ev-pill,
   .event-card p a.ev-pill,.event-card p button.ev-pill,
   .event-actions a.ev-pill,.event-actions button.ev-pill{
-    display:inline-flex;align-items:center;gap:6px;min-height:38px;
-    padding:5px 11px;border:1px solid #b9c9dc;border-radius:999px;
-    background:#fff;color:#0a3d66;font-size:.88rem;font-weight:650;
-    line-height:1.15;text-decoration:none;cursor:pointer;font:inherit;font-size:.88rem}
+    display:flex;align-items:center;justify-content:center;gap:7px;
+    min-height:44px;min-width:0;padding:8px 10px;
+    border:1px solid #b9c9dc;border-radius:10px;
+    background:#eaf2fa;color:#005eb8;font-weight:650;
+    line-height:1.15;text-align:center;text-decoration:none;
+    cursor:pointer;font:inherit;font-size:.92rem}
   .gift-card p a.ev-pill:hover,.gift-card p button.ev-pill:hover,
   .event-card p a.ev-pill:hover,.event-card p button.ev-pill:hover,
   .event-actions a.ev-pill:hover,.event-actions button.ev-pill:hover{
-    background:#eef4fb;border-color:#005eb8;color:#0a3d66}
+    background:#dbe9f7;border-color:#005eb8;color:#0a3d66}
+  .gift-card p a.ev-pill.ev-primary,.gift-card p button.ev-pill.ev-primary,
+  .event-card p a.ev-pill.ev-primary,.event-card p button.ev-pill.ev-primary,
+  .event-actions a.ev-pill.ev-primary,.event-actions button.ev-pill.ev-primary{
+    grid-column:1/-1;background:#06283d;border-color:#06283d;
+    color:#fff;font-size:1rem;font-weight:750;min-height:48px}
+  .gift-card p a.ev-pill.ev-primary:hover,
+  .event-card p a.ev-pill.ev-primary:hover,
+  .event-actions a.ev-pill.ev-primary:hover{
+    background:#0a3d66;border-color:#0a3d66;color:#fff}
+  .ev-act-row.ev-act-single .ev-pill{grid-column:1/-1}
+  .event-actions.ev-act-single{display:grid;grid-template-columns:1fr 1fr;clear:both}
+  .event-actions.ev-act-single .ev-pill{grid-column:1/-1}
+  .event-actions.ev-act-single .event-share-menu{grid-column:1/-1}
   .ev-pill:focus-visible{outline:3px solid #005eb8;outline-offset:2px}
-  .ev-ico{width:15px;height:15px;flex:0 0 auto}
-  .ev-ico-pair{display:inline-flex;align-items:center;gap:4px;flex:0 0 auto}
-  .ev-ico-pair .ev-ico{width:13px;height:13px}
+  .ev-ico{width:17px;height:17px;flex:0 0 auto}
+  .ev-ico-pair{display:inline-flex;align-items:center;gap:5px;flex:0 0 auto}
+  .ev-ico-pair .ev-ico{width:15px;height:15px}
   .event-share-menu a{gap:10px}
   .event-share-menu .ev-ico{width:18px;height:18px}
   html.tg-contrast .ev-pill{border-color:#5b7a99}
@@ -28867,6 +28889,8 @@
           el.classList.add("ev-share-item");
         } else {
           el.classList.add("ev-pill");
+          el.classList.add("ev-kind-" + k);
+          if (k === "ticket") { el.classList.add("ev-primary"); }
           tidyRow(el.closest ? el.closest("p") : null);
         }
       })(els[i]);
@@ -28885,9 +28909,11 @@
       '[data-page="events"] .event-card');
     for (var ci = 0; ci < cards.length; ci++) {
       var pills = cards[ci].querySelectorAll("a.ev-pill, button.ev-pill");
-      if (pills.length < 2) { continue; }
-      var row = pills[0].closest ? pills[0].closest("p") : null;
+      if (pills.length < 1) { continue; }
+      var row = pills[0].closest ?
+        (pills[0].closest("p") || pills[0].closest(".event-actions")) : null;
       if (!row) { continue; }
+      if (pills.length === 1) { row.classList.add("ev-act-single"); }
       var ordered = [], srcRows = [];
       for (var pi = 0; pi < pills.length; pi++) {
         ordered.push({ el: pills[pi], rank: RANK[kind(pills[pi])], idx: pi });
